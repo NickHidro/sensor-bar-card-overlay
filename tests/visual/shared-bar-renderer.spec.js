@@ -14,7 +14,7 @@ test('card and feature report unavailable history without legacy marker diagnost
     }
     card._update(); feature._requestUpdate(); await feature.updateComplete;
   });
-  for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+  for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
     const messages = host.locator('.sbcp-messages');
     await expect(messages).toBeVisible();
     await expect(messages).toContainText('sensor.power · Peak marker · Configured window: today');
@@ -35,7 +35,7 @@ test('invalid configured windows produce one error message with their configured
     await window.__sbcpRenderCard({ config: { ...config, entities: ['sensor.power'] }, states });
     await window.__sbcpRenderFeature({ config, states, context: { entity_id: 'sensor.power' } });
   });
-  for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+  for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
     const messages = host.locator('.sbcp-messages');
     await expect(messages.locator('.sbcp-message')).toHaveCount(1);
     await expect(messages.locator('.sbcp-message[data-severity="error"]')).toHaveCount(1);
@@ -130,7 +130,7 @@ for (const fillStyle of ['solid', 'bands', 'soft_bands', 'gradient', 'band_gradi
         stable: nodes.every((node, index) => node === container.querySelectorAll('*')[index]),
         needleStable: needleNodes.every((node, index) => node === needleHost.container.querySelectorAll('*')[index]),
         isolated,
-        cards: document.querySelectorAll('sensor-bar-card-plus').length,
+        cards: document.querySelectorAll('sensor-bar-card-overlay').length,
         labels: root.querySelectorAll('.bar-inner-label, .target-value-label, .generic-value-label').length,
       };
     }, fillStyle);
@@ -176,7 +176,7 @@ for (const markerType of ['target', 'generic']) {
         'sensor.marker_b': window.__sbcpCreateState('unknown'),
       };
       await window.__sbcpRenderCard({ width: 640, config: { entities: [rowConfig('a'), rowConfig('b')] }, states });
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       const row = card.shadowRoot.querySelector('.row[data-entity="sensor.a"]');
       const marker = row.querySelector(`.${markerType}-marker`);
       const label = row.querySelector(`.${markerType}-value-label`);

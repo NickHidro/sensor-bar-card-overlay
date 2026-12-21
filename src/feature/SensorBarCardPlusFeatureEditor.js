@@ -142,7 +142,7 @@ export class SensorBarCardPlusFeatureEditor extends HTMLElement {
   }
 
   setConfig(config) {
-    if (!isObject(config)) throw new Error('Invalid Sensor Bar Card Plus feature configuration');
+    if (!isObject(config)) throw new Error('Invalid Sensor Bar Card Overlay feature configuration');
     const changed = serializeConfig(config) !== serializeConfig(this._config);
     const migrated = migrateExtremaConfig(config);
     if (migrated) {

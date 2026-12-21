@@ -1,4 +1,4 @@
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: ''
 entities:
   - entity: sensor.dew_point_difference

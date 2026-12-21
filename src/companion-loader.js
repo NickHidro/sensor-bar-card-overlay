@@ -22,9 +22,9 @@ export function defineCompanion(id, {
     cacheKey,
     validate,
     messages: {
-      sourceMode: `Use the Sensor Bar Card Plus development server for source ${id} companions, then refresh Home Assistant.`,
-      updated: 'Sensor Bar Card Plus was updated. Refresh Home Assistant to load the matching companion.',
-      unavailable: `Unable to load the Sensor Bar Card Plus ${id} companion. Check connectivity, then refresh Home Assistant.`,
+      sourceMode: `Use the Sensor Bar Card Overlay development server for source ${id} companions, then refresh Home Assistant.`,
+      updated: 'Sensor Bar Card Overlay was updated. Refresh Home Assistant to load the matching companion.',
+      unavailable: `Unable to load the Sensor Bar Card Overlay ${id} companion. Check connectivity, then refresh Home Assistant.`,
       ...messages,
     },
     module: null,
@@ -36,7 +36,7 @@ export function defineCompanion(id, {
 
 function companion(id) {
   const entry = companions.get(id);
-  if (!entry) throw new Error(`Unknown Sensor Bar Card Plus companion: ${id}`);
+  if (!entry) throw new Error(`Unknown Sensor Bar Card Overlay companion: ${id}`);
   return entry;
 }
 

@@ -33,7 +33,7 @@ function createConnection(config = {}, subscribe = ({ stop }) => Promise.resolve
   return connection;
 }
 
-const card = paint => ({ type: 'custom:sensor-bar-card-plus', preset_library: { paint } });
+const card = paint => ({ type: 'custom:sensor-bar-card-overlay', preset_library: { paint } });
 const hassFor = connection => ({ connection, connected: true });
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
 
@@ -70,8 +70,8 @@ describe('dashboard paint preset registry', () => {
     const duplicate = JSON.parse('{"paint":{"__proto__":{"fill_style":"gradient","color":"#abcdef"}}}');
     const connection = createConnection({ views: [
       { cards: [
-        { type: 'custom:sensor-bar-card-plus', preset_library: library },
-        { type: 'custom:sensor-bar-card-plus', preset_library: duplicate },
+        { type: 'custom:sensor-bar-card-overlay', preset_library: library },
+        { type: 'custom:sensor-bar-card-overlay', preset_library: duplicate },
       ] },
     ] });
     const handle = subscribeDashboardPaintPresets(hassFor(connection), 'proto', () => {});
@@ -92,7 +92,7 @@ describe('dashboard paint preset registry', () => {
   it('uses the sole saved master library across views and nested cards, preserving unknown categories', async () => {
     const library = { paint: { warm: { fill_style: 'solid', color: '#ff9800', opacity: 80 } }, layout: { future: true } };
     const connection = createConnection({ views: [
-      { cards: [{ type: 'vertical-stack', cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: library }] }] },
+      { cards: [{ type: 'vertical-stack', cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: library }] }] },
       { cards: [] },
     ], sbcp_fragments: { paint_presets: { ignored: { color: 'red' } } } });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'dashboard-a', vi.fn());
@@ -104,10 +104,10 @@ describe('dashboard paint preset registry', () => {
 
   it('discovers masters in nested sections, headers, footers, and sidebar sections', async () => {
     const locations = [
-      { sections: [{ sections: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: {} }] }] }] },
-      { header: { card: { type: 'custom:sensor-bar-card-plus', preset_library: {} } } },
-      { footer: { card: { type: 'custom:sensor-bar-card-plus', preset_library: {} } } },
-      { sidebar: { sections: [{ sections: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: {} }] }] }] } },
+      { sections: [{ sections: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: {} }] }] }] },
+      { header: { card: { type: 'custom:sensor-bar-card-overlay', preset_library: {} } } },
+      { footer: { card: { type: 'custom:sensor-bar-card-overlay', preset_library: {} } } },
+      { sidebar: { sections: [{ sections: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: {} }] }] }] } },
     ];
     for (const [index, location] of locations.entries()) {
       const connection = createConnection({ views: [location] });
@@ -166,18 +166,18 @@ describe('dashboard paint preset registry', () => {
 
   it('ignores unrelated library category edits in the Paint-only registry snapshot', async () => {
     const changed = vi.fn();
-    const connection = createConnection({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: {}, layout: { version: 1 } } }] }] });
+    const connection = createConnection({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {}, layout: { version: 1 } } }] }] });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'category-changes', changed);
     await flush();
     const snapshot = consumer.getSnapshot();
     const notifications = changed.mock.calls.length;
-    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: {}, layout: { version: 2 }, future: { enabled: true } } }] }] });
+    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {}, layout: { version: 2 }, future: { enabled: true } } }] }] });
     connection.subscriptions[0].callback({ event_type: 'lovelace_updated' });
     await flush();
     expect(consumer.getSnapshot()).toBe(snapshot);
     expect(consumer.getSnapshot().revision).toBe(snapshot.revision);
 
-    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: {} } }] }] });
+    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {} } }] }] });
     connection.subscriptions[0].callback({ event_type: 'lovelace_updated' });
     await flush();
     expect(consumer.getSnapshot()).toBe(snapshot);
@@ -237,7 +237,7 @@ describe('dashboard paint preset registry', () => {
   });
 
   it('treats an empty master library as authoritative', async () => {
-    const connection = createConnection({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: {} }] }],
+    const connection = createConnection({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: {} }] }],
       sbcp_fragments: { paint_presets: { legacy: { color: 'red' } } } });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'empty-master', vi.fn());
     await flush();
@@ -246,13 +246,13 @@ describe('dashboard paint preset registry', () => {
   });
 
   it('publishes saved master updates after refresh but ignores unsaved local edits', async () => {
-    const saved = { type: 'custom:sensor-bar-card-plus', preset_library: { paint: { warm: { color: 'red' } } } };
+    const saved = { type: 'custom:sensor-bar-card-overlay', preset_library: { paint: { warm: { color: 'red' } } } };
     const connection = createConnection({ views: [{ cards: [saved] }] });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'master-updates', vi.fn());
     await flush();
     saved.preset_library.paint.warm.color = 'unsaved';
     expect(consumer.getSnapshot().presets.warm.color).toBe('red');
-    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus',
+    connection.setResponse({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay',
       preset_library: { paint: { warm: { color: 'blue' } } } }] }] });
     connection.subscriptions[0].callback({ event_type: 'lovelace_updated' });
     await flush();

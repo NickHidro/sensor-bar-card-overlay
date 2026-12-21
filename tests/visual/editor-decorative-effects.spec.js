@@ -3,7 +3,7 @@ const { expectEditorLayout } = require('./editor-visual-assertions.cjs');
 
 const dashboard = cards => ({ views: [{ cards }] });
 const editorConfig = (overrides = {}) => ({
-  type: 'custom:sensor-bar-card-plus',
+  type: 'custom:sensor-bar-card-overlay',
   entity: 'sensor.power',
   ...overrides,
 });
@@ -18,8 +18,8 @@ async function mountEditor(page, {
   if (clock) await page.clock.install({ time: new Date(clock) });
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ config, dashboardConfig, locale }) => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     window.__decorativeEffectsConfigs = [];
     editor.addEventListener('config-changed', event => {
       window.__decorativeEffectsConfigs.push(structuredClone(event.detail.config));
@@ -42,9 +42,9 @@ async function mountEditor(page, {
     mount.append(editor);
     await editor.updateComplete;
   }, { config, dashboardConfig, locale });
-  const editor = page.locator('sensor-bar-card-plus-editor');
+  const editor = page.locator('sensor-bar-card-overlay-editor');
   await page.waitForFunction(() => {
-    const element = document.querySelector('sensor-bar-card-plus-editor');
+    const element = document.querySelector('sensor-bar-card-overlay-editor');
     return element?._paintPresetRegistry?.status !== 'loading';
   });
   return editor;
@@ -88,7 +88,7 @@ for (const source of ['src', 'dist']) {
 
     await editor.locator('#decorative-effects-card-mode').selectOption('inherit');
     await expect.poll(() => lastConfig(page)).toEqual({
-      type: 'custom:sensor-bar-card-plus', entity: 'sensor.power', extra: { keep: true },
+      type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power', extra: { keep: true },
       dashboard_settings: { future: { keep: true } },
     });
     await editor.locator('#decorative-effects-card-mode').selectOption('random');
@@ -113,7 +113,7 @@ for (const source of ['src', 'dist']) {
 
     await checkbox.uncheck();
     await expect.poll(() => lastConfig(page)).toEqual({
-      type: 'custom:sensor-bar-card-plus', entity: 'sensor.power',
+      type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power',
       dashboard_settings: { future: { keep: true } },
     });
   });
@@ -122,7 +122,7 @@ for (const source of ['src', 'dist']) {
     const editor = await mountEditor(page, {
       source,
       dashboardConfig: dashboard([
-        { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'never' } },
+        { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'never' } },
       ]),
     });
     await expand(editor);
@@ -137,8 +137,8 @@ for (const source of ['src', 'dist']) {
     const conflictEditor = await mountEditor(page, {
       source,
       dashboardConfig: dashboard([
-        { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'never' } },
-        { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'random' } },
+        { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'never' } },
+        { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'random' } },
       ]),
     });
     await expand(conflictEditor);
@@ -227,7 +227,7 @@ for (const source of ['src', 'dist']) {
   test(`decorative effects: editor controls never request the seasonal companion (${source})`, async ({ page }) => {
     const seasonalRequests = [];
     page.on('request', request => {
-      if (new URL(request.url()).pathname.endsWith('/sensor-bar-card-plus-seasonal.js')) {
+      if (new URL(request.url()).pathname.endsWith('/sensor-bar-card-overlay-seasonal.js')) {
         seasonalRequests.push(request.url());
       }
     });

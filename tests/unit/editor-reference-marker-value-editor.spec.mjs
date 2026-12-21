@@ -4,7 +4,7 @@ import { normalizeGenericMarkerList } from '../../src/config/normalize.js';
 
 const cardScope = { type: 'card' };
 const entityScope = { type: 'entity', index: 0 };
-const type = 'custom:sensor-bar-card-plus-feature';
+const type = 'custom:sensor-bar-card-overlay-feature';
 
 async function createHost(host, config) {
   const classes = loadCardClass({ source: 'src' });
@@ -89,7 +89,7 @@ describe('Reference Marker value editor', () => {
   it('uses the same direct value and optional entity controls in the Feature editor', async () => {
     const { featureEditor: Editor } = loadCardClass({ source: 'src' });
     const editor = new Editor();
-    editor.setConfig({ type: 'custom:sensor-bar-card-plus-feature', markers: [{ at: 25 }] });
+    editor.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', markers: [{ at: 25 }] });
     await editor.updateComplete;
 
     const markup = editor._referenceMarkersSection.render(cardScope);

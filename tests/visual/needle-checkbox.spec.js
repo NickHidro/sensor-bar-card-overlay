@@ -4,11 +4,11 @@ async function mount(page, source, host) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host }) => {
     const feature = host === 'Feature';
-    const tag = feature ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = feature ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const config = {
-      ...(feature ? { type: 'custom:sensor-bar-card-plus-feature' } : { entities: [{ entity: 'sensor.power' }] }),
+      ...(feature ? { type: 'custom:sensor-bar-card-overlay-feature' } : { entities: [{ entity: 'sensor.power' }] }),
       bar: host === 'Entity'
         ? { needle: { show: true, color: '#d02070' } }
         : { needle: { show: false, color: '#123456' } },
@@ -31,7 +31,7 @@ async function mount(page, source, host) {
     window.__needleCheckboxFrame = frame;
     await editor.updateComplete;
   }, { host });
-  return page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Entity', 'Feature']) {

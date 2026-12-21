@@ -157,7 +157,7 @@ describe('paint bindings through existing editor mutation policies', () => {
   }
 
   it.each(['Card', 'Feature'])('uses the existing %s cleanup/emission and echo policy', async kind => {
-    const config = { type: kind === 'Card' ? 'custom:sensor-bar-card-plus' : 'custom:sensor-bar-card-plus-feature',
+    const config = { type: kind === 'Card' ? 'custom:sensor-bar-card-overlay' : 'custom:sensor-bar-card-overlay-feature',
       entity: 'sensor.power', min: 0, max: 100, extra: { keep: true }, bar: { color: 'red', extra: true } };
     const bound = await editorFor(kind, config), direct = await editorFor(kind, config);
     const binding = createPaintBindings(bound.context, { scope: root, path: ['bar'] });

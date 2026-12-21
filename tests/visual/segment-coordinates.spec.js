@@ -25,11 +25,11 @@ for (const fillStyle of ['bands', 'soft_bands', 'band_gradient']) {
       });
       await window.__sbcpRenderCard({
         width: 640,
-        config: { type: 'custom:sensor-bar-card-plus', entities: [row(), row('scale')] },
+        config: { type: 'custom:sensor-bar-card-overlay', entities: [row(), row('scale')] },
         states: { 'sensor.sbcp_playground_negative': window.__sbcpCreateState(-19) },
       });
     }, fillStyle);
-    const readPaint = () => page.locator('sensor-bar-card-plus').evaluate(card => (
+    const readPaint = () => page.locator('sensor-bar-card-overlay').evaluate(card => (
       [...card.shadowRoot.querySelectorAll('.row[data-row-index]')].map(row => {
         const track = row.querySelector('.bar-track');
         const paint = row.querySelector('.bar-paint-layer[data-layer="base"]');

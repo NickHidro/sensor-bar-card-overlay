@@ -22,12 +22,12 @@ for (const source of ['src', 'dist']) for (const preset of segmentPresetCases) {
         scale: { min: 0, max: 100 }, bar, entities: [{ entity }],
       } });
       await window.__sbcpRenderFeature({ hass, context: { entity_id: entity }, config: {
-        type: 'custom:sensor-bar-card-plus-feature', entity, scale: { min: 0, max: 100 }, bar,
+        type: 'custom:sensor-bar-card-overlay-feature', entity, scale: { min: 0, max: 100 }, bar,
       } });
     }, preset);
 
-    const cardLayer = page.locator('sensor-bar-card-plus .bar-paint-layer[data-layer="base"]').first();
-    const featureLayer = page.locator('sensor-bar-card-plus-feature .bar-paint-layer[data-layer="base"]').first();
+    const cardLayer = page.locator('sensor-bar-card-overlay .bar-paint-layer[data-layer="base"]').first();
+    const featureLayer = page.locator('sensor-bar-card-overlay-feature .bar-paint-layer[data-layer="base"]').first();
     if (preset.hasBands) {
       await expect(cardLayer).toHaveCSS('background-image', /linear-gradient/);
       await expect(featureLayer).toHaveCSS('background-image', /linear-gradient/);
@@ -87,17 +87,17 @@ for (const source of ['src', 'dist']) {
         entities: [{ entity: 'sensor.paint_runtime' }],
       };
       await window.__sbcpRenderCard({ config, hass });
-      await window.__sbcpRenderFeature({ config: { type: 'custom:sensor-bar-card-plus-feature',
+      await window.__sbcpRenderFeature({ config: { type: 'custom:sensor-bar-card-overlay-feature',
         entity: 'sensor.paint_runtime', scale: config.scale, bar: config.bar },
         context: { entity_id: 'sensor.paint_runtime' }, hass });
     });
-    const cardFill = page.locator('sensor-bar-card-plus .bar-paint-layer').first();
-    const featureFill = page.locator('sensor-bar-card-plus-feature .bar-paint-layer').first();
+    const cardFill = page.locator('sensor-bar-card-overlay .bar-paint-layer').first();
+    const featureFill = page.locator('sensor-bar-card-overlay-feature .bar-paint-layer').first();
     await expect(cardFill).toHaveAttribute('style', /#cc2200/i);
     await expect(featureFill).toHaveAttribute('style', /#cc2200/i);
     const initial = await page.evaluate(() => {
-      window.__paintRuntime.card = document.querySelector('sensor-bar-card-plus .bar-paint-layer');
-      window.__paintRuntime.feature = document.querySelector('sensor-bar-card-plus-feature .bar-paint-layer');
+      window.__paintRuntime.card = document.querySelector('sensor-bar-card-overlay .bar-paint-layer');
+      window.__paintRuntime.feature = document.querySelector('sensor-bar-card-overlay-feature .bar-paint-layer');
       return { fetches: window.__paintRuntime.connection.fetches,
         subscriptions: window.__paintRuntime.connection.eventSubscriptions };
     });
@@ -108,15 +108,15 @@ for (const source of ['src', 'dist']) {
     await expect(cardFill).toHaveAttribute('style', /#0055cc/i);
     await expect(featureFill).toHaveAttribute('style', /#0055cc/i);
     const patched = await page.evaluate(() => ({
-      cardSame: document.querySelector('sensor-bar-card-plus .bar-paint-layer') === window.__paintRuntime.card,
-      featureSame: document.querySelector('sensor-bar-card-plus-feature .bar-paint-layer') === window.__paintRuntime.feature,
+      cardSame: document.querySelector('sensor-bar-card-overlay .bar-paint-layer') === window.__paintRuntime.card,
+      featureSame: document.querySelector('sensor-bar-card-overlay-feature .bar-paint-layer') === window.__paintRuntime.feature,
       fetches: window.__paintRuntime.connection.fetches,
     }));
     expect(patched.fetches).toBe(2);
     expect(patched.cardSame).toBe(true);
     expect(patched.featureSame).toBe(true);
     const freshStyle = await page.evaluate(async () => {
-      const host = document.createElement('sensor-bar-card-plus');
+      const host = document.createElement('sensor-bar-card-overlay');
       host.setConfig({ scale: { min: 0, max: 100 }, bar: { animated: false, paint: { preset: 'house' } },
         entities: [{ entity: 'sensor.paint_runtime' }] });
       host.hass = window.__paintRuntime.hass;
@@ -131,8 +131,8 @@ for (const source of ['src', 'dist']) {
     await page.evaluate(() => {
       window.__paintRuntime.connection.presetByDashboard.energy = '#ee8800';
       history.pushState({}, '', '/energy/overview');
-      document.querySelector('sensor-bar-card-plus').hass = window.__paintRuntime.hass;
-      document.querySelector('sensor-bar-card-plus-feature').context = { entity_id: 'sensor.paint_runtime' };
+      document.querySelector('sensor-bar-card-overlay').hass = window.__paintRuntime.hass;
+      document.querySelector('sensor-bar-card-overlay-feature').context = { entity_id: 'sensor.paint_runtime' };
     });
     await expect(cardFill).toHaveAttribute('style', /#ee8800/i);
     await expect(featureFill).toHaveAttribute('style', /#ee8800/i);
@@ -151,18 +151,18 @@ for (const source of ['src', 'dist']) {
       const nextConnection = window.__paintRuntime.makeConnection('#8800bb');
       const hass = { ...window.__paintRuntime.hass, connection: nextConnection };
       window.__paintRuntime.replacementConnection = nextConnection;
-      document.querySelector('sensor-bar-card-plus').hass = hass;
-      document.querySelector('sensor-bar-card-plus-feature').hass = hass;
+      document.querySelector('sensor-bar-card-overlay').hass = hass;
+      document.querySelector('sensor-bar-card-overlay-feature').hass = hass;
     });
     await expect(cardFill).toHaveAttribute('style', /#8800bb/i);
     await expect(featureFill).toHaveAttribute('style', /#8800bb/i);
     await expect.poll(() => page.evaluate(() => window.__paintRuntime.replacementConnection.fetches)).toBe(1);
 
     await page.evaluate(() => {
-      window.__paintRuntime.card = document.querySelector('sensor-bar-card-plus .bar-paint-layer');
-      window.__paintRuntime.feature = document.querySelector('sensor-bar-card-plus-feature .bar-paint-layer');
-      document.querySelector('sensor-bar-card-plus').remove();
-      document.querySelector('sensor-bar-card-plus-feature').parentElement.remove();
+      window.__paintRuntime.card = document.querySelector('sensor-bar-card-overlay .bar-paint-layer');
+      window.__paintRuntime.feature = document.querySelector('sensor-bar-card-overlay-feature .bar-paint-layer');
+      document.querySelector('sensor-bar-card-overlay').remove();
+      document.querySelector('sensor-bar-card-overlay-feature').parentElement.remove();
     });
     await expect.poll(() => page.evaluate(() => window.__paintRuntime.replacementConnection.eventUnsubscriptions)).toBe(1);
   });
@@ -183,12 +183,12 @@ test('missing runtime preset falls back to normalized inherited paint in Card an
       entities: [{ entity: 'sensor.paint_fallback' }],
     } });
     await window.__sbcpRenderFeature({ hass, context: { entity_id: 'sensor.paint_fallback' }, config: {
-      type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.paint_fallback',
+      type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.paint_fallback',
       scale: { min: 0, max: 100 }, bar: { animated: false, paint: { preset: 'missing', color: '#228844' } },
     } });
   });
-  await expect(page.locator('sensor-bar-card-plus .bar-paint-layer').first()).toHaveAttribute('style', /#228844/i);
-  await expect(page.locator('sensor-bar-card-plus-feature .bar-paint-layer').first()).toHaveAttribute('style', /#228844/i);
+  await expect(page.locator('sensor-bar-card-overlay .bar-paint-layer').first()).toHaveAttribute('style', /#228844/i);
+  await expect(page.locator('sensor-bar-card-overlay-feature .bar-paint-layer').first()).toHaveAttribute('style', /#228844/i);
 });
 
 for (const source of ['src', 'dist']) {
@@ -214,12 +214,12 @@ for (const source of ['src', 'dist']) {
         ],
       } });
       await window.__sbcpRenderFeature({ hass, context: { entity_id: 'sensor.inherited' }, config: {
-        type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.inherited',
+        type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.inherited',
         scale: { min: 0, max: 100 }, bar: { animated: false, paint: { preset: 'house' } },
       } });
     });
-    const cardLayers = page.locator('sensor-bar-card-plus .bar-paint-layer[data-layer="base"]');
-    const featureLayer = page.locator('sensor-bar-card-plus-feature .bar-paint-layer[data-layer="base"]');
+    const cardLayers = page.locator('sensor-bar-card-overlay .bar-paint-layer[data-layer="base"]');
+    const featureLayer = page.locator('sensor-bar-card-overlay-feature .bar-paint-layer[data-layer="base"]');
     await expect(cardLayers.nth(0)).toHaveAttribute('style', /#aa2200/i);
     await expect(featureLayer).toHaveAttribute('style', /#aa2200/i);
     await expect(cardLayers.nth(1)).toHaveAttribute('style', /#123456/i);
@@ -257,25 +257,25 @@ for (const source of ['src', 'dist']) {
           { entity: 'sensor.legacy', color: '#123456' },
         ],
       };
-      const presetFeatureConfig = { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.named',
+      const presetFeatureConfig = { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.named',
         scale: { min: 0, max: 100 }, bar: { animated: false, paint: { preset: 'house' } } };
-      const legacyFeatureConfig = { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.legacy',
+      const legacyFeatureConfig = { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.legacy',
         scale: { min: 0, max: 100 }, bar: { animated: false, color: '#123456' } };
       await window.__sbcpRenderCard({ hass, config: cardConfig });
       await window.__sbcpRenderFeature({ hass, context: { entity_id: 'sensor.named' }, config: presetFeatureConfig });
       await window.__sbcpRenderFeature({ hass, context: { entity_id: 'sensor.legacy' }, config: legacyFeatureConfig });
       window.__presetIsolation = {
         connection, hass, cardConfig, presetFeatureConfig, legacyFeatureConfig,
-        card: document.querySelector('sensor-bar-card-plus'),
-        presetFeature: document.querySelector('sensor-bar-card-plus-feature'),
-        legacyFeature: [...document.querySelectorAll('sensor-bar-card-plus-feature')].at(-1),
+        card: document.querySelector('sensor-bar-card-overlay'),
+        presetFeature: document.querySelector('sensor-bar-card-overlay-feature'),
+        legacyFeature: [...document.querySelectorAll('sensor-bar-card-overlay-feature')].at(-1),
       };
     });
 
-    const card = page.locator('sensor-bar-card-plus');
+    const card = page.locator('sensor-bar-card-overlay');
     const cardRows = card.locator('.bar-paint-layer[data-layer="base"]');
-    const presetFeature = page.locator('sensor-bar-card-plus-feature').nth(0).locator('.bar-paint-layer[data-layer="base"]');
-    const legacyFeature = page.locator('sensor-bar-card-plus-feature').nth(1).locator('.bar-paint-layer[data-layer="base"]');
+    const presetFeature = page.locator('sensor-bar-card-overlay-feature').nth(0).locator('.bar-paint-layer[data-layer="base"]');
+    const legacyFeature = page.locator('sensor-bar-card-overlay-feature').nth(1).locator('.bar-paint-layer[data-layer="base"]');
     const initialPreset = await cardRows.nth(0).getAttribute('style');
     const initialLegacy = await cardRows.nth(1).getAttribute('style');
     await expect(cardRows.nth(0)).toHaveAttribute('style', /#aa2200/i);
@@ -292,7 +292,7 @@ for (const source of ['src', 'dist']) {
     expect(await cardRows.nth(0).getAttribute('style')).not.toBe(initialPreset);
 
     const freshStyle = await page.evaluate(async () => {
-      const runtime = document.createElement('sensor-bar-card-plus');
+      const runtime = document.createElement('sensor-bar-card-overlay');
       runtime.setConfig(structuredClone(window.__presetIsolation.cardConfig));
       runtime.hass = window.__presetIsolation.hass;
       document.querySelector('#mount').append(runtime);
@@ -319,11 +319,11 @@ for (const source of ['src', 'dist']) {
         entities: [{ entity: 'sensor.scale' }] };
       await window.__sbcpRenderCard({ hass, config });
       await window.__sbcpRenderFeature({ hass, context: { entity_id: 'sensor.scale' }, config: {
-        type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.scale', scale: config.scale, bar: config.bar,
+        type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.scale', scale: config.scale, bar: config.bar,
       } });
     });
-    const cardStyle = await page.locator('sensor-bar-card-plus .bar-paint-layer[data-layer="base"]').first().getAttribute('style');
-    const featureStyle = await page.locator('sensor-bar-card-plus-feature .bar-paint-layer[data-layer="base"]').first().getAttribute('style');
+    const cardStyle = await page.locator('sensor-bar-card-overlay .bar-paint-layer[data-layer="base"]').first().getAttribute('style');
+    const featureStyle = await page.locator('sensor-bar-card-overlay-feature .bar-paint-layer[data-layer="base"]').first().getAttribute('style');
     expect(cardStyle).toBe(featureStyle);
     expect(cardStyle).toMatch(/25%/);
     expect(cardStyle).toMatch(/67%/);

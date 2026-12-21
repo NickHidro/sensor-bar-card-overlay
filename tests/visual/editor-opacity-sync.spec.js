@@ -3,7 +3,7 @@ const { test, expect } = require('./visual-test.cjs');
 async function mount(page, host, source, config) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, config }) => {
-    const runtime = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const runtime = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(runtime);
     const editor = await customElements.get(runtime).getConfigElement();
     window.__opacityEvents = [];
@@ -17,7 +17,7 @@ async function mount(page, host, source, config) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host, config });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 
 const saved = editor => editor.evaluate(node => structuredClone(node._draftConfig ?? node._config));
@@ -27,7 +27,7 @@ for (const source of ['src', 'dist']) {
   for (const host of ['Card', 'Feature']) test(`${host} focused opacity buffer survives refresh and commits (${source})`, async ({ page }) => {
     const config = host === 'Card'
       ? { entities: [{ entity: 'sensor.power' }], bar: { paint: { opacity: 37 } } }
-      : { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { opacity: 37 } } };
+      : { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { opacity: 37 } } };
     const editor = await mount(page, host, source, config);
     await editor.locator('#card-paint-editor > summary').click();
     const opacity = editor.locator('#bar-opacity');
@@ -86,7 +86,7 @@ for (const source of ['src', 'dist']) {
   });
 
   test(`Feature opacity sync follows setConfig and preserves an active draft (${source})`, async ({ page }) => {
-    const initial = { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { opacity: 35 } } };
+    const initial = { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { opacity: 35 } } };
     const editor = await mount(page, 'Feature', source, initial);
     await editor.locator('#card-paint-editor > summary').click();
     const opacity = editor.locator('#bar-opacity');

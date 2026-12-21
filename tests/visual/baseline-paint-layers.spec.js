@@ -102,8 +102,8 @@ for (const scaleDirection of ['normal', 'reverse']) {
     }, scaleDirection);
     for (const [value, baseline, target] of [[85, 25, 60], [10, 70, 15], [85, 'unknown', 'unknown'], [85, 25, 60]]) {
       const result = await page.evaluate(async ([value, baseline, target]) => {
-        const card = document.querySelector('sensor-bar-card-plus');
-        const feature = document.querySelector('sensor-bar-card-plus-feature');
+        const card = document.querySelector('sensor-bar-card-overlay');
+        const feature = document.querySelector('sensor-bar-card-overlay-feature');
         const hass = { states: { 'sensor.power': window.__sbcpCreateState(value), 'sensor.baseline': window.__sbcpCreateState(baseline),
           'sensor.target': window.__sbcpCreateState(target) } };
         card.hass = hass;

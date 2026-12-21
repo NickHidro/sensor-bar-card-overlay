@@ -5,8 +5,8 @@ const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
 async function mountEditor(page) {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async () => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({
       entity: 'sensor.power', title: 'Power',
       scale: { min: { fixed: 0, entity: 'sensor.minimum' }, max: 100 },
@@ -17,7 +17,7 @@ async function mountEditor(page) {
     document.querySelector('#mount').style.width = '360px';
     document.querySelector('#mount').append(editor);
   });
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 test('editor drafts, focus and disclosures survive echo and a structural render', async ({ page }) => {

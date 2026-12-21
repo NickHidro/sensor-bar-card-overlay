@@ -5,11 +5,11 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mount(page, source, width, empty = false) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ width, empty }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
     const marker = color => ({ enabled: true, color, direction: 'outward', window: '15m', future: { keep: true },
       label: { show: true, text: 'Energy', show_value: true, show_unit: true, decimal: 1, entity: 'sensor.unsupported', future: { keep: true } } });
-    const config = empty ? { type: 'custom:sensor-bar-card-plus-feature' } : { type: 'custom:sensor-bar-card-plus-feature', future: true,
+    const config = empty ? { type: 'custom:sensor-bar-card-overlay-feature' } : { type: 'custom:sensor-bar-card-overlay-feature', future: true,
       peak: marker('var(--accent-color)'), floor: marker('#334455'), target: { at: '70%', future: true }, baseline: { at: '50%', future: true },
       markers: [{ at: 25, future: true }],
       bar: { needle: true, animated: false, fill_style: 'gradient', segments: [{ from: 50, color: 'red' }, { from: 0, color: 'blue' }], gradient_stops: [{ pos: 100, color: 'red' }, { pos: 0, color: 'blue' }] } };
@@ -18,7 +18,7 @@ async function mount(page, source, width, empty = false) {
     editor.setConfig(config); editor.context = { entity_id: 'sensor.parent' }; editor.hass = { states: {} };
     document.querySelector('#mount').style.width = `${width}px`; document.querySelector('#mount').append(editor); await editor.updateComplete;
   }, { width, empty });
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await expandFeatureGroups(editor);
   return editor;
 }
@@ -110,16 +110,16 @@ for (const source of ['src', 'dist']) for (const width of [360, 240]) test(`Feat
 
 for (const source of ['src', 'dist']) test(`Feature extrema (${source}): defaults, unsupported reset metadata and foreign replacement`, async ({ page }) => {
   const editor = await mount(page, source, 240, true);
-  expect(await saved(editor)).toEqual({ type: 'custom:sensor-bar-card-plus-feature' });
+  expect(await saved(editor)).toEqual({ type: 'custom:sensor-bar-card-overlay-feature' });
   for (const key of ['peak', 'floor']) {
     await expect(editor.locator(`#${key}-show`)).not.toBeChecked(); await expect(editor.locator(`#${key}-window`)).toHaveValue('today');
     await editor.locator(`#${key}-show`).check(); await editor.locator(`#${key}-show`).uncheck(); expect((await saved(editor))[key]).toEqual({ enabled: false, window: 'today' });
   }
-  await editor.evaluate(async el => { el.setConfig({ type: 'custom:sensor-bar-card-plus-feature', peak: { reset: { mode: 'duration', duration: '15m', future: true } }, floor: { reset: { mode: 'calendar', future: true } } }); await el.updateComplete; });
+  await editor.evaluate(async el => { el.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', peak: { reset: { mode: 'duration', duration: '15m', future: true } }, floor: { reset: { mode: 'calendar', future: true } } }); await el.updateComplete; });
   const raw = await saved(editor);
   await editor.locator('#peak-label-text').fill('Edited'); await editor.locator('#floor-color').evaluate(el => { el.value = '#556677'; el.dispatchEvent(new Event('input', { bubbles: true })); });
   expect((await saved(editor)).peak.window).toEqual(raw.peak.window); expect((await saved(editor)).floor.window).toEqual(raw.floor.window);
   await editor.locator('#peak-window').selectOption('15m'); expect((await saved(editor)).peak.window).toBe('15m'); expect((await saved(editor)).floor.window).toEqual(raw.floor.window);
-  await editor.evaluate(async el => { el.setConfig({ type: 'custom:sensor-bar-card-plus-feature', peak: { label: { text: 'Foreign' }, reset: 'daily' } }); await el.updateComplete; });
+  await editor.evaluate(async el => { el.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', peak: { label: { text: 'Foreign' }, reset: 'daily' } }); await el.updateComplete; });
   await expect(editor.locator('#peak-label-text')).toHaveValue('Foreign'); await expect(editor.locator('#peak-window')).toHaveValue('today');
 });

@@ -93,7 +93,7 @@ for(const source of ['src','dist'])test(`standalone Decorative Effects owns card
  expect((await d.saved(page)).dashboard_settings).toBeUndefined();
 
  const owned={...d.seed('standalone'),dashboard_settings:{easter_eggs:'always',future:{keep:true}}};
- const dashboardConfig={views:[{cards:[{type:'custom:sensor-bar-card-plus',dashboard_settings:{easter_eggs:'always'}}]}]};
+ const dashboardConfig={views:[{cards:[{type:'custom:sensor-bar-card-overlay',dashboard_settings:{easter_eggs:'always'}}]}]};
  editor=await d.mount(page,'standalone',owned,{source,dashboard:true,dashboardConfig});
  await expect.poll(()=>editor.evaluate(el=>el._paintPresetRegistry.status)).not.toBe('loading');
  await d.openDisclosure(editor.locator('#card-group-decorative-effects'));
@@ -1013,7 +1013,7 @@ for(const source of ['src','dist'])for(const [host,scope,followup] of [
 
 test('standalone: editing inherited Severity into entity grouped Segments keeps percent coordinates',async({page})=>{
  const severity=[{from:0,to:100,color:'red'}];
- const editor=await d.mount(page,'standalone',{type:'custom:sensor-bar-card-plus',scale:{min:0,max:200},severity,
+ const editor=await d.mount(page,'standalone',{type:'custom:sensor-bar-card-overlay',scale:{min:0,max:200},severity,
   entities:[{entity:'sensor.power',bar:{paint:{}}}]});
  await d.openSection(editor,{section:'Segments',scope:'entity'});
  const color=editor.locator('input[data-kind="entity-segment-color"][data-index="0"]').first();

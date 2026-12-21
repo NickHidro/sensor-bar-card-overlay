@@ -65,7 +65,7 @@ function cardConfig(extra = {}) {
 function featureFromCard(config) {
   const { entities, ...physical } = config;
   const row = entities?.[0] ?? {};
-  return { type: 'custom:sensor-bar-card-plus-feature', ...physical, ...row };
+  return { type: 'custom:sensor-bar-card-overlay-feature', ...physical, ...row };
 }
 
 function legacyConfig() {
@@ -93,7 +93,7 @@ function legacyConfig() {
 
 async function mountCard(page, source, config, hass = { states: states() }) {
   await page.goto(`/tests/visual/fixtures/harness.html${source === 'dist' ? '?source=dist' : ''}`);
-  await page.waitForFunction(() => customElements.get('sensor-bar-card-plus'));
+  await page.waitForFunction(() => customElements.get('sensor-bar-card-overlay'));
   await page.evaluate(async ({ config, hass }) => {
     await window.__sbcpRenderCard({ config, hass });
   }, { config, hass });
@@ -101,7 +101,7 @@ async function mountCard(page, source, config, hass = { states: states() }) {
 
 async function mountFeature(page, source, config, hass = { states: states() }) {
   await page.goto(`/tests/visual/fixtures/harness.html${source === 'dist' ? '?source=dist' : ''}`);
-  await page.waitForFunction(() => customElements.get('sensor-bar-card-plus-feature'));
+  await page.waitForFunction(() => customElements.get('sensor-bar-card-overlay-feature'));
   await page.evaluate(async ({ config, hass }) => {
     await window.__sbcpRenderFeature({ config, hass });
   }, { config, hass });
@@ -110,8 +110,8 @@ async function mountFeature(page, source, config, hass = { states: states() }) {
 async function expectInert(page, host) {
   const audit = await page.evaluate((host) => {
     const root = host === 'feature'
-      ? document.querySelector('sensor-bar-card-plus-feature')?.shadowRoot
-      : document.querySelector('sensor-bar-card-plus')?.shadowRoot;
+      ? document.querySelector('sensor-bar-card-overlay-feature')?.shadowRoot
+      : document.querySelector('sensor-bar-card-overlay')?.shadowRoot;
     return root ? (() => {
       const elements = [root, ...root.querySelectorAll('*')];
       return {
@@ -151,25 +151,25 @@ for (const source of ['src', 'dist']) {
 
     test(`${host} hostile legacy aliases are inert (${source})`, async ({ page }) => {
       if (host === 'card') await mountCard(page, source, legacyConfig());
-      else await mountFeature(page, source, { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.power', ...legacyConfig() });
+      else await mountFeature(page, source, { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.power', ...legacyConfig() });
       await expectInert(page, host);
     });
 
     test(`${host} incremental hostile configuration is inert (${source})`, async ({ page }) => {
       const safe = host === 'card'
         ? { entities: [{ entity: 'sensor.power', bar: { color: 'var(--accent, #4a9eff)' } }] }
-        : { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.power', bar: { color: 'var(--accent, #4a9eff)' } };
+        : { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.power', bar: { color: 'var(--accent, #4a9eff)' } };
       if (host === 'card') await mountCard(page, source, safe);
       else await mountFeature(page, source, safe);
       await expectInert(page, host);
 
       await page.evaluate(async ({ host, config }) => {
         if (host === 'card') {
-          const card = document.querySelector('sensor-bar-card-plus');
+          const card = document.querySelector('sensor-bar-card-overlay');
           card.setConfig(config);
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         } else {
-          const feature = document.querySelector('sensor-bar-card-plus-feature');
+          const feature = document.querySelector('sensor-bar-card-overlay-feature');
           feature.setConfig(config);
           await feature.updateComplete;
         }
@@ -202,8 +202,8 @@ for (const source of ['src', 'dist']) {
 
       const rendered = await page.evaluate((host) => {
         const root = host === 'feature'
-          ? document.querySelector('sensor-bar-card-plus-feature')?.shadowRoot
-          : document.querySelector('sensor-bar-card-plus')?.shadowRoot;
+          ? document.querySelector('sensor-bar-card-overlay-feature')?.shadowRoot
+          : document.querySelector('sensor-bar-card-overlay')?.shadowRoot;
         return {
           layer: root?.querySelector('.bar-paint-layer')?.getAttribute('style') ?? '',
           marker: root?.querySelector('.target-marker')?.getAttribute('style') ?? '',
@@ -251,13 +251,13 @@ for (const source of ['src', 'dist']) {
       const dashboard = {
         views: [{
           cards: [{
-            type: 'custom:sensor-bar-card-plus',
+            type: 'custom:sensor-bar-card-overlay',
             preset_library: { paint: { hostile: { color: HOSTILE_COLOR } } },
           }],
         }],
       };
       await page.goto(`/tests/visual/fixtures/harness.html${source === 'dist' ? '?source=dist' : ''}`);
-      await page.waitForFunction(() => customElements.get('sensor-bar-card-plus'));
+      await page.waitForFunction(() => customElements.get('sensor-bar-card-overlay'));
       await page.evaluate((dashboard) => {
         const listeners = new Map();
         window.__sbcpPresetLoaded = false;
@@ -287,7 +287,7 @@ for (const source of ['src', 'dist']) {
           });
         } else {
           await window.__sbcpRenderFeature({
-            config: { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.power', bar: { paint: { preset: 'hostile' } } },
+            config: { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.power', bar: { paint: { preset: 'hostile' } } },
             hass: window.__hass,
           });
         }

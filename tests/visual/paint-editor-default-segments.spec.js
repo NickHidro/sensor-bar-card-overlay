@@ -5,9 +5,9 @@ async function mount(page, source, host, segments) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, segments }) => {
     const feature = host === 'Feature';
-    const editor = await customElements.get(feature ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus').getConfigElement();
+    const editor = await customElements.get(feature ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay').getConfigElement();
     const config = feature
-      ? { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.power', bar: { fill_style: 'gradient', ...(segments === undefined ? {} : { segments }) } }
+      ? { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.power', bar: { fill_style: 'gradient', ...(segments === undefined ? {} : { segments }) } }
       : host === 'Entity'
         ? { bar: { fill_style: 'gradient', ...(segments === undefined ? {} : { segments }) },
           entities: [{ entity: 'sensor.power', bar: { fill_style: 'gradient' } }] }
@@ -20,7 +20,7 @@ async function mount(page, source, host, segments) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host, segments });
-  const editor = page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   if (host === 'Entity') {
     await ensureDisclosureOpen(editor.locator('[data-action="toggle-entity-overrides"]').first());
     await ensureDisclosureOpen(editor.locator('#entity-0-group-bar'));

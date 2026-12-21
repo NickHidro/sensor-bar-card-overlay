@@ -9,7 +9,7 @@ function createHass(window, color) {
   const stops = [];
   const callbacks = [];
   const dashboard = window.JSON.parse(JSON.stringify({ views: [{ cards: [{
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     preset_library: { paint: { warm: { fill_style: 'solid', color } } },
   }] }] }));
   const connection = {
@@ -30,8 +30,8 @@ it('shares runtime subscriptions while preserving Card master and entity eligibi
   const { window } = await createDomEditorFixture();
   window.history.replaceState({}, '', '/dashboard-a/view');
   const hass = createHass(window, 'red');
-  const card = window.document.createElement('sensor-bar-card-plus');
-  const feature = window.document.createElement('sensor-bar-card-plus-feature');
+  const card = window.document.createElement('sensor-bar-card-overlay');
+  const feature = window.document.createElement('sensor-bar-card-overlay-feature');
   for (const host of [card, feature]) vi.spyOn(host, '_render').mockImplementation(() => {});
   vi.spyOn(card, '_setupResizeObserver').mockImplementation(() => {});
   vi.spyOn(card, '_update').mockImplementation(() => {});
@@ -83,7 +83,7 @@ it('shares runtime subscriptions while preserving Card master and entity eligibi
 
 it('attaches editors without a preset and follows dashboard, connection and attachment changes', async () => {
   const { editor: card, window } = await createDomEditorFixture();
-  const feature = await window.customElements.get('sensor-bar-card-plus-feature').getConfigElement();
+  const feature = await window.customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
   // Browser regressions exercise Paint controls and pointer ordering.
   vi.spyOn(card, '_syncPaintEditors').mockImplementation(() => {});
   vi.spyOn(feature, '_requestRender').mockImplementation(() => {});

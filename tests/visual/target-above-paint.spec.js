@@ -83,7 +83,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Entity', 'Fea
     await runtime.locator('.target-marker').evaluate(node => { window.__singleTargetMarker = node; });
     const update = value => page.evaluate(value => {
       const next = { ...window.__targetHass, states: { ...window.__targetHass.states, 'sensor.goal': { state: value, attributes: {} } } };
-      window.__targetHass = next; document.querySelector('sensor-bar-card-plus, sensor-bar-card-plus-feature').hass = next;
+      window.__targetHass = next; document.querySelector('sensor-bar-card-overlay, sensor-bar-card-overlay-feature').hass = next;
     }, value);
     await update('90');
     await expect(targetLayer(runtime)).toHaveCSS('display', 'none');
@@ -154,7 +154,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Entity', 'Fea
     await page.evaluate(() => {
       window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states,
         'sensor.power': { ...window.__targetHass.states['sensor.power'], state: '70' } } };
-      const card = document.querySelector('sensor-bar-card-plus, sensor-bar-card-plus-feature'); card.hass = window.__targetHass;
+      const card = document.querySelector('sensor-bar-card-overlay, sensor-bar-card-overlay-feature'); card.hass = window.__targetHass;
     });
     await expect(belowTargetLayer(runtime)).toHaveCSS('display', 'none');
 
@@ -202,7 +202,7 @@ for (const source of ['src', 'dist']) for (const scaleDirection of ['normal', 'r
     const above = runtime.locator('.bar-paint-layer[data-layer="above-target"]');
     const below = runtime.locator('.bar-paint-layer[data-layer="below-target"]');
     const update = value => page.evaluate(value => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states,
         'sensor.power': { ...window.__targetHass.states['sensor.power'], state: String(value) } } };
       card.hass = window.__targetHass;
@@ -237,7 +237,7 @@ for (const source of ['src', 'dist']) for (const scaleDirection of ['normal', 'r
     const layer = runtime.locator('.bar-paint-layer[data-layer="above-target"]');
     await expect(layer).toHaveCSS('clip-path', /inset\(0px 60%(?: 0px 60%)?\)/);
     await page.evaluate(() => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states,
         'sensor.power': { ...window.__targetHass.states['sensor.power'], state: '80' } } };
       card.hass = window.__targetHass;
@@ -269,7 +269,7 @@ for (const source of ['src', 'dist']) {
     ]);
 
     await page.evaluate(() => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states,
         'sensor.power': { ...window.__targetHass.states['sensor.power'], state: '80' } } };
       card.hass = window.__targetHass;

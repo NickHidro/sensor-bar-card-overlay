@@ -1,6 +1,6 @@
 # Configuration Reference
 
-This is the shared, exhaustive YAML reference for the standalone Sensor Bar Card Plus card and native Home Assistant Card Feature. For the practical guide and feature concepts, start with the [README](../README.md). This document describes the supported fields, defaults, scope, compatibility forms, and behavior details.
+This is the shared, exhaustive YAML reference for the standalone Sensor Bar Card Overlay card and native Home Assistant Card Feature. For the practical guide and feature concepts, start with the [README](../README.md). This document describes the supported fields, defaults, scope, compatibility forms, and behavior details.
 
 For focused, copyable configurations and visual comparisons, see the [Examples Guide](examples.md).
 
@@ -34,7 +34,7 @@ For focused, copyable configurations and visual comparisons, see the [Examples G
 
 ## Card Feature Configuration
 
-The standalone card uses `type: custom:sensor-bar-card-plus`. To put a compact Bar in a Home Assistant Tile, add `type: custom:sensor-bar-card-plus-feature` under the Tile's `features` list. Both use the same installed `sensor-bar-card-plus.js` Module resource and have a Visual Editor. Keep its matching `sensor-bar-card-plus-editor.js` and `sensor-bar-card-plus-seasonal.js` companions in the same directory; the Visual Editor loads when opened, and the third companion loads only when needed.
+The standalone card uses `type: custom:sensor-bar-card-overlay`. To put a compact Bar in a Home Assistant Tile, add `type: custom:sensor-bar-card-overlay-feature` under the Tile's `features` list. Both use the same installed `sensor-bar-card-overlay.js` Module resource and have a Visual Editor. Keep its matching `sensor-bar-card-overlay-editor.js` and `sensor-bar-card-overlay-seasonal.js` companions in the same directory; the Visual Editor loads when opened, and the third companion loads only when needed.
 
 Omit the Feature's `entity` to inherit the parent Tile entity, or set a singular `entity` inside the Feature to override it. Inheritance is transient: the parent entity is not saved into Feature YAML. The Feature rejects `entities`; it displays one entity.
 
@@ -559,7 +559,7 @@ Choose the layout with `layout.label.position`. All layouts adapt to the availab
 | `hero` | Name and large reading above a full-width rail; no icon | A prominent metric such as solar power or battery state | — |
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Left Labels
 layout:
   label:
@@ -653,7 +653,7 @@ Representative marker combinations have been tested at a 24 px rail, including o
 When `layout.label.position: left` is used, `layout.label.width` sets a responsive width cap for the name area so bars can line up cleanly. The default cap is `100px`, but you can override it globally or per entity; when the card is narrow, the rendered label area may be smaller.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Label Width
 layout:
   label:
@@ -690,7 +690,7 @@ Each row resolves its icon in this order:
 Responsive layouts may hide an otherwise configured icon when space is limited. Hero never displays one.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Icon Control
 layout:
   label:
@@ -782,7 +782,7 @@ When **both bounds are dynamic**, they are resolved together:
 The card never combines one surviving live bound with an unrelated fallback/default bound in this two-source case. Fixed fallbacks must include **both** bounds and have minimum below maximum. Supplying only one produces a configuration warning: that single fallback cannot supply the complete pair.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Dynamic Scale
 scale:
   min:
@@ -818,7 +818,7 @@ Animated transitions smooth changes in the displayed geometry. They do not repre
 For a moving threshold, use `target.at.entity`, for example a helper controlling a power limit. Its usable numeric value takes precedence over `fixed`; the fixed value is used when the entity is unavailable or non-numeric.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Dynamic Target
 target:
   at:
@@ -860,7 +860,7 @@ With `target.enabled` omitted, a configured and resolved source shows Target aut
 This card shows power in watts with a live upper limit and fixed fallback. Soft color bands use canonical `bar.paint`; directional Target Paint marks an upper-limit violation, and Peak marks the highest observed value. The second row overrides only its name and displayed decimal precision.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Power Usage
 layout:
   label:
@@ -935,7 +935,7 @@ Paint is laid out across the full semantic Scale and follows Scale Direction. Re
 `bar.gradient_stops[].pos` is always a semantic percentage from Scale minimum (`0`) to maximum (`100`). A bare `pos: 50` and `pos: 50%` both mean the midpoint, regardless of Scale values. Scale Direction projects those positions onto the rail, so reversing the Scale reverses the physical Gradient. **This differs from Segment boundaries**, where a bare number is a Scale value. To place colors using Scale values, use Segments with `band_gradient` instead. Do not reverse Gradient Stop definitions manually when reversing the Scale.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Gradient Fill
 bar:
   fill_style: gradient
@@ -971,7 +971,7 @@ Compatibility name: `severity`
 `bands` gives each configured range its own color, with an abrupt change at a shared boundary. Authored ranges define Segment coverage; runtime Paint can also show color outside those authored intervals. The first Segment color extends to the rail start and the last extends to the rail end. Between separated Segments, the CSS gradient interpolates from the previous color to the next across the gap. No `bar.color` stop is inserted into these gaps. Adjacent Segments retain a hard boundary.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Bands Fill
 layout:
   label:
@@ -1020,7 +1020,7 @@ bar:
 `soft_bands` uses the same ranges as `bands`. Colors stay mostly distinct, with a short smooth blend between neighboring ranges when both are wide enough. Narrow ranges retain a hard boundary rather than being swallowed by the blend.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Soft Bands Fill
 bar:
   fill_style: soft_bands
@@ -1062,7 +1062,7 @@ Compatibility name: `severity_gradient`
 `band_gradient` turns the Segment color sequence into one smooth gradient rather than keeping separate bands. For a list of two or more ranges, the first color starts at the first range's `from`, the last color reaches the last range's `to`, and intermediate colors sit at their range midpoints. Segment boundaries can use Scale values or percentages, as explained below.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Band Gradient Fill
 bar:
   fill_style: band_gradient
@@ -1110,7 +1110,7 @@ bar:
 Use it with a multicolor style when you want the fill to change color as the value changes, rather than showing several colors at once. Baseline-side colors and Target's exceeded color still apply over that sampled ordinary color.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Sampled Solid Fill
 bar:
   fill_style: bands
@@ -1148,7 +1148,7 @@ bar:
 Each `bar.segments[]` boundary has its own coordinate meaning. A plain number is a value on the active scale; a string with a `%` suffix is a semantic percentage from the resolved Scale minimum (`0%`) to its maximum (`100%`). You can mix the two forms within one segment or across a list. Scale Direction changes their physical placement automatically; do not reverse Segment definitions manually.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Mixed Segment Coordinates
 bar:
   fill_style: bands
@@ -1217,7 +1217,7 @@ Compatibility name: `single`
 `solid` uses one fixed fill color regardless of value.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Solid Fill
 bar:
   fill_style: solid
@@ -1297,7 +1297,7 @@ Both the standalone Card and Card Feature Visual Editors use one Baseline Value 
 ### Centered zero baseline
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Grid Flow
 bar:
   fill_style: gradient
@@ -1317,7 +1317,7 @@ entities:
 ### Off-center baseline
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Off-center baseline
 bar:
   fill_style: band_gradient
@@ -1349,7 +1349,7 @@ entities:
 On the −100 to 100 Scale below, `50%` is the midpoint, value 0. A percentage Baseline follows that relative position if the Scale changes.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Midpoint Baseline
 bar:
   fill_style: gradient
@@ -1374,7 +1374,7 @@ These colors stay tied to their side of the Scale. With `bar.solid_fill: true`, 
 #### Above-baseline color only
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Battery Bias
 bar:
   fill_style: gradient
@@ -1396,7 +1396,7 @@ entities:
 #### Above and below baseline colors
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Bidirectional Override
 bar:
   fill_style: gradient
@@ -1422,7 +1422,7 @@ entities:
 Target uses the same Scale and does not move the fill origin. Canonical Target Paint activates only when the reading strictly violates the corresponding directional threshold. In Fill mode, an activated Above layer paints the revealed intersection above its threshold; Below does the same below its threshold. Target Paint appears above ordinary Bar and Baseline layers. Legacy `target.when_exceeded.fill_color` retains its established Fill-mode behavior without the violation gate: if a Baseline-to-value interval includes positions above Target, that portion receives the legacy upper color even when the reading remains below Target. Needle mode uses strict gating for canonical and legacy Target Paint alike, with color clipped to the threshold-to-reading interval. See [Directional Paint behavior](#directional-paint-behavior).
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Target And Baseline Interaction
 bar:
   fill_style: band_gradient
@@ -1462,7 +1462,7 @@ entities:
 An entity-backed Baseline moves live when its Home Assistant state changes. The fill origin and persistent indicator move with it; no reload is needed. A usable `entity` value takes precedence over `fixed`, which is the fallback. If neither resolves, the inactive behavior described above applies. `bar.animated` controls visual transitions as it does for other value changes; there is no separate animated-Baseline option.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Dynamic baseline
 bar:
   fill_style: gradient
@@ -1651,7 +1651,7 @@ At card scope, the list is inherited by each row. `entities[].markers` replaces 
 This combines built-in and generic references in both lanes:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 scale:
   min: { fixed: 0 }
   max: { fixed: 100 }
@@ -1749,7 +1749,7 @@ Use `formatting.decimal` to display exactly how many fractional digits are shown
 For example, `decimal: 2` displays `42` as `42.00` and `100.8` as `100.80`.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Decimal Places
 layout:
   label:
@@ -1782,7 +1782,7 @@ entities:
 By default the card displays the entity's unit of measurement. Use `formatting.unit` to override the displayed unit text when you want a shorter or more readable label. This does not convert the numeric value: choose a sensor whose value is already expressed in the unit you want to display. For example, setting the unit to `kW` on a sensor reporting `1200` watts displays `1200 kW`, not `1.2 kW`. The example below only changes unit text; its source entities are assumed to already report values in their respective displayed units.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entities:
   - entity: sensor.solar_power
     name: Solar
@@ -1799,7 +1799,7 @@ entities:
 Time units `h`, `m`, and `s` render tight, for example `43s` and `4h`, instead of showing an extra space.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Tight Time Unit - Seconds
 bar:
   fill_style: solid
@@ -1821,7 +1821,7 @@ entities:
 In the standalone card, non-numeric states, including `unknown`, `unavailable` and custom text, are displayed as text without a leftover numeric unit. A Card Feature instead shows a status and hides its visualization when its primary entity is missing, unknown, unavailable or nonnumeric. Independent Reference label entities can still supply textual content while the primary entity is numeric.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Unknown And Unavailable
 bar:
   fill_style: bands
@@ -1975,8 +1975,8 @@ The listed legacy aliases and compatibility forms remain accepted. Unlisted or a
 
 Install this card side by side, then update:
 
-- resource URL from the original file to `/local/sensor-bar-card-plus.js` for a manual install, or to the Marketplace-installed resource path shown in the install dialog when managing resources through YAML
-- card type from `custom:sensor-bar-card` to `custom:sensor-bar-card-plus`
+- resource URL from the original file to `/local/sensor-bar-card-overlay.js` for a manual install, or to the Marketplace-installed resource path shown in the install dialog when managing resources through YAML
+- card type from `custom:sensor-bar-card` to `custom:sensor-bar-card-overlay`
 
 ### Migrating From Legacy Flat YAML
 
@@ -1985,7 +1985,7 @@ You do not need to migrate existing dashboards immediately. For new configuratio
 Legacy:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Legacy Example
 label_position: left
 label_width: 150
@@ -2009,7 +2009,7 @@ entities:
 Structured (canonical grouped Paint syntax for new configuration):
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Structured Example
 layout:
   label:
@@ -2044,7 +2044,7 @@ When migrating legacy `severity`, remember that legacy band numbers are percenta
 
 New Paint authoring uses grouped `bar.paint` with the six Paint properties. Existing flat Bar fields such as `bar.fill_style`, `bar.color`, and `bar.segments` remain supported compatibility inputs; `bar.color_mode` is a recognized legacy alias.
 
-For a visual comparison, see the [Heritage Dashboard](../examples/dashboards/sensor-bar-card-plus-heritage.yaml).
+For a visual comparison, see the [Heritage Dashboard](../examples/dashboards/sensor-bar-card-overlay-heritage.yaml).
 
 ### Automatic Dashboard Migration
 
@@ -2062,8 +2062,8 @@ python tools/convert-legacy-config.py dashboard.yaml dashboard-structured.yaml
 cat dashboard.yaml | python tools/convert-legacy-config.py > dashboard-structured.yaml
 ```
 
-The converter only rewrites Sensor Bar Card Plus cards. All other Lovelace cards, custom cards, `card_mod` configuration, and unrelated YAML are left unchanged.
+The converter only rewrites Sensor Bar Card Overlay cards. All other Lovelace cards, custom cards, `card_mod` configuration, and unrelated YAML are left unchanged.
 
-It traverses dashboards recursively, so nested Sensor Bar Card Plus cards are converted even when they appear inside wrapper cards or more complex dashboard structures.
+It traverses dashboards recursively, so nested Sensor Bar Card Overlay cards are converted even when they appear inside wrapper cards or more complex dashboard structures.
 
 The conversion is deterministic and follows the same migration rules used by the Heritage Dashboard examples.

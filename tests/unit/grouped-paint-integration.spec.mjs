@@ -39,7 +39,7 @@ async function setup(source, host, config) {
   const editor = new (host === 'Card' ? classes.editor : classes.featureEditor)();
   const events = [];
   editor.dispatchEvent = event => { events.push(event.detail.config); editor.setConfig(event.detail.config); return true; };
-  editor.setConfig(host === 'Card' ? { entities: [entity], ...config } : { type: 'custom:sensor-bar-card-plus-feature', ...config });
+  editor.setConfig(host === 'Card' ? { entities: [entity], ...config } : { type: 'custom:sensor-bar-card-overlay-feature', ...config });
   await editor.updateComplete;
   return { editor, events, config: () => editor._draftConfig ?? editor._config };
 }

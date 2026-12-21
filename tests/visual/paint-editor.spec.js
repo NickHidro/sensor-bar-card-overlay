@@ -13,14 +13,14 @@ async function expandEntityBar(editor, index = 0) {
 async function mount(page, host, source, width = 360) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, width }) => {
-    const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const config = { extra: { keep: true }, bar: { fill_style: 'bands', color: '#123456', solid_fill: false,
       segments: [{ from: '0%', to: '100%', color: '#abcdef' }],
       gradient_stops: [{ pos: 0, color: '#123456' }, { pos: 100, color: '#abcdef' }], future: true } };
     if (host === 'Card') config.entities = ['sensor.power'];
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     window.__paintOriginal = structuredClone(config); window.__paintEvents = [];
     editor.addEventListener('config-changed', event => {
       window.__paintEvents.push(structuredClone(event.detail.config)); editor.setConfig(event.detail.config);
@@ -32,12 +32,12 @@ async function mount(page, host, source, width = 360) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host, width });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 async function mountWithPaintPresets(page, host, source, presets, config = { bar: { paint: {} } }, width = 300) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, presets, config, width }) => {
-    const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     let dashboard = { sbcp_fragments: { paint_presets: presets } };
@@ -63,7 +63,7 @@ async function mountWithPaintPresets(page, host, source, presets, config = { bar
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host, presets, config, width });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 const saved = editor => editor.evaluate(el => structuredClone(el._draftConfig ?? el._config));
 
@@ -71,7 +71,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} preserves legacy color-only Solid inference after toggling Solid fill off (${source})`, async ({ page }) => {
     const config = { bar: { color: '#7799aa', animated: false }, extra: { keep: true } };
     if (host === 'Card') config.entity = 'sensor.a';
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {}, config);
     await editor.locator('#card-paint-editor summary').click();
 
@@ -91,7 +91,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} retains an authored false Solid fill through a toggle round trip (${source})`, async ({ page }) => {
     const config = { bar: { color: '#7799aa', solid_fill: false } };
     if (host === 'Card') config.entity = 'sensor.a';
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {}, config);
     await editor.locator('#card-paint-editor summary').click();
 
@@ -106,7 +106,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) test(`Feature controls synchronize from effective preset paint (${source})`, async ({ page }) => {
   const editor = await mountWithPaintPresets(page, 'Feature', source, {
     vivid: { fill_style: 'gradient', color: 'red', solid_fill: true },
-  }, { bar: { paint: { preset: 'vivid' } }, type: 'custom:sensor-bar-card-plus-feature' });
+  }, { bar: { paint: { preset: 'vivid' } }, type: 'custom:sensor-bar-card-overlay-feature' });
   await editor.locator('#card-paint-editor summary').click();
   await expect(editor.locator('#bar-fill-style')).toHaveValue('gradient');
   await expect(editor.locator('#bar-color-text-fallback')).toHaveValue('red');
@@ -116,7 +116,7 @@ for (const source of ['src', 'dist']) test(`Feature controls synchronize from ef
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} reconciles preset palette rows without replacing unchanged controls (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night', opacity: 37 } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [{ from: '10%', to: '100%', color: '#aa0000' }],
         gradient_stops: [{ pos: 0, color: '#000000' }, { pos: 100, color: '#ffffff' }] },
@@ -166,7 +166,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} cancels the palette session after external duplicate removal (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const duplicate = { from: '10%', to: '30%', color: '#aa0000' };
     const unique = { from: '70%', to: '100%', color: '#0000aa' };
     const editor = await mountWithPaintPresets(page, host, source, {
@@ -198,7 +198,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   for (const groupChange of ['remove', 'insert']) for (const activePosition of ['before', 'after']) for (const commitMode of ['enter', 'blur']) {
     test(`${host} rejects stale events after external duplicate ${groupChange} (${activePosition}, ${commitMode}, ${source})`, async ({ page }) => {
       const config = { bar: { paint: { preset: 'night' } } };
-      if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+      if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
       const duplicate = { from: '10%', to: '30%', color: '#aa0000' };
       const unique = { from: '70%', to: '100%', color: '#0000aa' };
       const beforeCount = groupChange === 'remove' ? 3 : 2;
@@ -276,7 +276,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
       bar: { fill_style: 'gradient', gradient_stops: [
         { pos: 0, color: '#aa0000' }, { pos: 40, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
       ] },
-      ...(host === 'Card' ? { entities: ['sensor.power'] } : { type: 'custom:sensor-bar-card-plus-feature' }),
+      ...(host === 'Card' ? { entities: ['sensor.power'] } : { type: 'custom:sensor-bar-card-overlay-feature' }),
     };
     const editor = await mount(page, host, source);
     await editor.evaluate((el, next) => el.setConfig(next), config);
@@ -327,7 +327,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} keeps duplicate-start segment drafts unique through palette structure changes (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [
         { from: '10%', to: '30%', color: '#aa0000' },
@@ -375,7 +375,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   for (const focusedIndex of [0, 1, 2]) {
     test(`${host} invalidates the ${['first', 'middle', 'final'][focusedIndex]} duplicate segment edit (${source})`, async ({ page }) => {
       const config = { bar: { paint: { preset: 'night' } } };
-      if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+      if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
       const duplicate = { from: '10%', to: '30%', color: '#aa0000' };
       const editor = await mountWithPaintPresets(page, host, source, {
         night: { fill_style: 'bands', segments: [duplicate, duplicate, duplicate,
@@ -418,7 +418,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   for (const focusedIndex of [0, 1, 2]) {
     test(`${host} invalidates the ${['first', 'middle', 'final'][focusedIndex]} duplicate gradient stop edit (${source})`, async ({ page }) => {
       const config = { bar: { paint: { preset: 'night' } } };
-      if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+      if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
       const duplicate = { pos: 40, color: '#00aa00' };
       const editor = await mountWithPaintPresets(page, host, source, {
         night: { fill_style: 'gradient', gradient_stops: [duplicate, duplicate, duplicate,
@@ -459,7 +459,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} cancels a focused segment draft when effective preset rows change (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [{ from: '10%', to: '100%', color: '#aa0000' }] },
     }, config);
@@ -486,7 +486,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} cancels duplicate-start segment drafts when preset rows reorder (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [
         { from: '10%', to: '30%', color: '#aa0000' },
@@ -512,7 +512,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} rejects a gradient event after switching paint source (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'gradient', gradient_stops: [
         { pos: 0, color: '#aa0000' }, { pos: 60, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
@@ -537,7 +537,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
     const config = { bar: { fill_style: 'gradient', gradient_stops: [
       { pos: 0, color: '#aa0000' }, { pos: 60, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
     ] } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mount(page, host, source);
     await editor.evaluate((el, next) => el.setConfig(next), config);
     await editor.locator('#card-paint-editor summary').click();
@@ -545,7 +545,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
     const oldControl = await editor.locator('input[data-kind="gradient-pos"]').nth(1).elementHandle();
     await oldControl.evaluate(node => { node.focus(); node.value = '45'; node.dispatchEvent(new Event('input', { bubbles: true })); });
     const replacement = host === 'Card' ? { bar: { fill_style: 'solid', color: '#123456' } }
-      : { type: 'custom:sensor-bar-card-plus-feature', bar: { fill_style: 'solid', color: '#123456' } };
+      : { type: 'custom:sensor-bar-card-overlay-feature', bar: { fill_style: 'solid', color: '#123456' } };
     const eventsBefore = await page.evaluate(() => window.__paintEvents.length);
     await editor.evaluate((el, next) => el.setConfig(next), replacement);
     await expect.poll(() => saved(editor)).toEqual(replacement);
@@ -557,7 +557,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} rejects commits from a removed focused preset gradient stop (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'gradient', gradient_stops: [
         { pos: 0, color: '#aa0000' }, { pos: 45, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
@@ -585,7 +585,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} cancels a gradient draft when preset rows are replaced (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'gradient', gradient_stops: [
         { pos: 0, color: '#aa0000' }, { pos: 60, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
@@ -616,7 +616,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} cancels typing when preset gradient rows change (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'gradient', gradient_stops: [
         { pos: 0, color: '#aa0000' }, { pos: 60, color: '#00aa00' }, { pos: 100, color: '#0000aa' },
@@ -641,7 +641,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 
   test(`${host} rejects commits from a removed preset segment row (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [
         { from: '0%', to: '30%', color: '#aa0000' },
@@ -675,7 +675,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} removes obsolete Undefined segment gaps and actions (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [{ from: '10%', to: '90%', color: '#aa0000' }] },
     }, config);
@@ -701,7 +701,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} ignores an obsolete Undefined gap action while rows are deferred (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [{ from: '10%', to: '90%', color: '#aa0000' }] },
     }, config);
@@ -731,7 +731,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} cancels focused boundary drafts during preset reorder (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'night' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [
         { from: '0%', to: '30%', color: '#aa0000' },
@@ -765,7 +765,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 }
 
 for (const source of ['src', 'dist']) for (const commit of ['blur', 'enter']) test(`Feature rejects a focused boundary event after palette rows are removed by ${commit} (${source})`, async ({ page }) => {
-  const config = { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { preset: 'night' } } };
+  const config = { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { preset: 'night' } } };
   const editor = await mountWithPaintPresets(page, 'Feature', source, {
     night: { fill_style: 'bands', segments: [
       { from: '0%', to: '30%', color: '#aa0000' },
@@ -801,7 +801,7 @@ for (const source of ['src', 'dist']) for (const commit of ['blur', 'enter']) te
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} formats canonical absolute segment boundaries (${source})`, async ({ page }) => {
     const config = { bar: { paint: { preset: 'numeric' } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       numeric: { fill_style: 'bands', segments: [
         { from: { fixed: 25 }, to: { fixed: 75 }, color: '#123456' },
@@ -819,7 +819,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
   test(`${host} keeps explicit local segments over preset palette updates (${source})`, async ({ page }) => {
     const local = [{ from: '25%', to: '100%', color: '#123456' }];
     const config = { bar: { paint: { preset: 'night', segments: local } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, {
       night: { fill_style: 'bands', segments: [{ from: '0%', to: '100%', color: '#aa0000' }] },
     }, config);
@@ -857,7 +857,7 @@ for (const source of ['src', 'dist']) {
   });
 
   test(`Feature preserves legacy Solid inference for color-only paint (${source})`, async ({ page }) => {
-    const config = { type: 'custom:sensor-bar-card-plus-feature', color: '#123456' };
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', color: '#123456' };
     const editor = await mountWithPaintPresets(page, 'Feature', source, {}, config);
     await editor.locator('#card-paint-editor summary').click();
     await expect(editor.locator('#bar-fill-style')).toHaveValue('solid');
@@ -871,7 +871,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
     const config = { bar: { paint: { preset: 'night', fill_style: 'bands', color: '#123456', segments: [
       { from: '0%', to: '100%', color: '#abcdef' },
     ] } } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     const editor = await mountWithPaintPresets(page, host, source, { night: { fill_style: 'solid', color: '#abcdef' } }, config);
     await editor.locator('#card-paint-editor summary').click();
     const preset = editor.locator('#bar-paint-preset');
@@ -886,17 +886,17 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {
 }
 
 for (const source of ['src', 'dist']) test(`Feature setConfig replaces the effective preset palette without localizing it (${source})`, async ({ page }) => {
-  const initial = { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { preset: 'night' } } };
+  const initial = { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { preset: 'night' } } };
   const editor = await mountWithPaintPresets(page, 'Feature', source, {
     night: { fill_style: 'bands', segments: [{ from: '10%', to: '100%', color: '#aa0000' }] },
     day: { fill_style: 'gradient', gradient_stops: [{ pos: 0, color: '#000000' }, { pos: 50, color: '#888888' }, { pos: 100, color: '#ffffff' }] },
   }, initial);
   await editor.locator('#card-paint-editor summary').click();
-  await editor.evaluate(el => el.setConfig({ type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { preset: 'day' } } }));
+  await editor.evaluate(el => el.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { preset: 'day' } } }));
   await expect(editor.locator('#bar-fill-style')).toHaveValue('gradient');
   await expect(editor.locator('input[data-kind="gradient-pos"]')).toHaveCount(3);
   await expect(editor.locator('input[data-kind="gradient-pos"]').nth(1)).toHaveValue('50');
-  expect(await saved(editor)).toEqual({ type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { preset: 'day' } } });
+  expect(await saved(editor)).toEqual({ type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { preset: 'day' } } });
   expect(await page.evaluate(() => window.__paintEvents.length)).toBe(0);
 });
 
@@ -1039,7 +1039,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) fo
     const config = { bar: { fill_style: type, color: '#556677', [palette]: segment
       ? [{ from: 0, to: 50, color: '#556677' }]
       : [{ pos: 0, color: '#112233' }, { pos: 100, color: '#445566' }] } };
-    if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+    if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
     await editor.evaluate((el, value) => el.setConfig(value), config);
     await ensureDisclosureOpen(editor.locator('#card-paint-editor'));
     await ensureDisclosureOpen(editor.locator(`#card-group-${segment ? 'segments' : 'gradient-stops'}`));
@@ -1282,7 +1282,7 @@ for (const source of ['src', 'dist']) test(`Entity reset returns to Card paint a
 });
 
 for (const source of ['src', 'dist']) test(`Tile Feature reset clears legacy and grouped paint after confirmation (${source})`, async ({ page }) => {
-  const config = { type: 'custom:sensor-bar-card-plus-feature', extra: { keep: true }, color: '#101010',
+  const config = { type: 'custom:sensor-bar-card-overlay-feature', extra: { keep: true }, color: '#101010',
     severity: [{ from: 0, to: 100, color: '#202020' }],
     bar: { direction: 'reverse', animated: false, fill_style: 'gradient', color: '#303030',
       paint: { preset: 'missing', opacity: 35, gradient_stops: [{ pos: 0, color: '#404040' }] }, needle: { show: true } } };

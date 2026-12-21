@@ -1,6 +1,6 @@
 {
-  "name": "Sensor Bar Card Plus",
-  "filename": "sensor-bar-card-plus.js",
+  "name": "Sensor Bar Card Overlay",
+  "filename": "sensor-bar-card-overlay.js",
   "hacs": "2.0.5",
   "hide_default_branch": true,
   "render_readme": true

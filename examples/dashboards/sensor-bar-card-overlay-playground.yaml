@@ -1,7 +1,7 @@
-title: Sensor Bar Card Plus Playground
+title: Sensor Bar Card Overlay Playground
 views:
 - title: Playground
-  path: sensor-bar-card-plus-playground
+  path: sensor-bar-card-overlay-playground
   icon: mdi:tune-vertical
   badges: []
   type: sections
@@ -16,8 +16,8 @@ views:
         cards:
         - type: markdown
           content: |
-            # Sensor Bar Card Plus Playground
-            A self-contained Home Assistant demo for `custom:sensor-bar-card-plus`.
+            # Sensor Bar Card Overlay Playground
+            A self-contained Home Assistant demo for `custom:sensor-bar-card-overlay`.
 
             This view is the clean showcase surface. All controls drive helper-backed template sensors, and every bar card still consumes normal `sensor.*` entities.
         - type: vertical-stack
@@ -106,7 +106,7 @@ views:
           content: |
             ## Animation Preview
             Enable `Wave drive helper`, choose whether it targets the current value, the target value, or the baseline value, and select `sine`, `triangle`, or `random` for continuous motion. `Random` uses the full helper range instead of the active min/max scale.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Animated sensor preview
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -145,7 +145,7 @@ views:
             - entity: input_boolean.sbcp_above_target_enabled
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Target on / Above-target color on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -176,7 +176,7 @@ views:
             - entity: input_boolean.sbcp_above_target_enabled
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Target on / Above-target color off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -207,7 +207,7 @@ views:
             - entity: input_boolean.sbcp_above_target_enabled
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Target off / Above-target color on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -237,7 +237,7 @@ views:
             - entity: input_boolean.sbcp_above_target_enabled
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Target off / Above-target color off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -266,7 +266,7 @@ views:
           content: |
             ## Interactive Playground
             These cards respond directly to the active helper settings and are intended to be the main debugging and screenshot surface.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           entity: sensor.sbcp_playground_sensor
           card_mod:
             style: |
@@ -289,7 +289,7 @@ views:
             - entity: input_select.sbcp_color_mode
               state: gradient
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active fill style: gradient"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -326,7 +326,7 @@ views:
             - entity: input_select.sbcp_color_mode
               state: severity
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active fill style: bands"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -362,7 +362,7 @@ views:
             - entity: input_select.sbcp_color_mode
               state: severity_gradient
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active fill style: band_gradient"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -398,7 +398,7 @@ views:
             - entity: input_select.sbcp_color_mode
               state: single
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active fill style: solid"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -435,7 +435,7 @@ views:
             - entity: input_select.sbcp_label_mode
               state: left
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active label mode: left"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -461,7 +461,7 @@ views:
             - entity: input_select.sbcp_label_mode
               state: above
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active label mode: above"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -486,7 +486,7 @@ views:
             - entity: input_select.sbcp_label_mode
               state: inside
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active label mode: inside"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -512,7 +512,7 @@ views:
             - entity: input_select.sbcp_label_mode
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: "Active label mode: off"
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -546,7 +546,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "0"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 24px / Decimal 0
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -575,7 +575,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "1"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 24px / Decimal 1
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -604,7 +604,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "2"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 24px / Decimal 2
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -633,7 +633,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "0"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 38px / Decimal 0
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -662,7 +662,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "1"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 38px / Decimal 1
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -691,7 +691,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "2"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 38px / Decimal 2
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -720,7 +720,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "0"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 52px / Decimal 0
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -749,7 +749,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "1"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 52px / Decimal 1
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -778,7 +778,7 @@ views:
             - entity: sensor.sbcp_playground_decimal_precision
               state: "2"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Height 52px / Decimal 2
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -821,7 +821,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated on / Target label on / Peak on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -858,7 +858,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated on / Target label on / Peak off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -895,7 +895,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated on / Target label off / Peak on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -932,7 +932,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated on / Target label off / Peak off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -969,7 +969,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated off / Target label on / Peak on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -1006,7 +1006,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated off / Target label on / Peak off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -1043,7 +1043,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "on"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated off / Target label off / Peak on
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -1080,7 +1080,7 @@ views:
             - entity: input_boolean.sbcp_show_peak
               state: "off"
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated off / Target label off / Peak off
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -1114,7 +1114,7 @@ views:
           content: |
             ## Color Modes
             Dedicated wide cards for `gradient`, `bands`, and `solid` rendering.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Gradient
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -1146,7 +1146,7 @@ views:
             - pos: 100
               color: '#dc2626'
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Bands
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -1180,7 +1180,7 @@ views:
               to: 100%
               color: '#ef4444'
             fill_style: bands
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Solid Color
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -1212,7 +1212,7 @@ views:
             Compare the normal theoretical fill against `solid_fill: true`, which samples the current color and renders the revealed area as one solid fill.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1242,7 +1242,7 @@ views:
                 to: 100%
                 color: '#ef4444'
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands + solid_fill
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1273,7 +1273,7 @@ views:
                 color: '#ef4444'
               fill_style: bands
               solid_fill: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1303,7 +1303,7 @@ views:
                 to: 100%
                 color: '#ef4444'
               fill_style: soft_bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands + solid_fill
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1334,7 +1334,7 @@ views:
                 color: '#ef4444'
               fill_style: soft_bands
               solid_fill: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1370,7 +1370,7 @@ views:
                 to: 100%
                 color: '#ef4444'
               fill_style: band_gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient + solid_fill
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1415,7 +1415,7 @@ views:
             Small showcase only. Use the dedicated `Needle` view for the full marker, height, fill-style, and label-position test matrix.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle + Soft Bands
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1441,7 +1441,7 @@ views:
               - from: 85%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle + Band Gradient
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1468,7 +1468,7 @@ views:
               - from: 85%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle + solid_fill
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1495,7 +1495,7 @@ views:
               - from: 85%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle + Target
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1524,7 +1524,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Tight time unit - seconds
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1543,7 +1543,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Tight time unit - hours
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1565,7 +1565,7 @@ views:
             bar:
               color: '#0f766e'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Custom text state
             entities:
             - entity: sensor.sbcp_playground_text_state
@@ -1577,7 +1577,7 @@ views:
             bar:
               color: '#9333ea'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Unknown and unavailable
             entities:
             - entity: sensor.sbcp_playground_unknown
@@ -1596,7 +1596,7 @@ views:
             The clean showcase variants for left, above, inside, off, long-label, and no-icon rendering.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Left Labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1611,7 +1611,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above Labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1629,7 +1629,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Inside Labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1648,7 +1648,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Labels Off
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1665,7 +1665,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Hero Labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1683,7 +1683,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long Labels
             entities:
             - entity: sensor.sbcp_playground_long_label
@@ -1699,7 +1699,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Missing Icons
             entities:
             - entity: sensor.sbcp_playground_no_icon
@@ -1725,7 +1725,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long label left
             entities:
             - entity: sensor.sbcp_playground_long_label
@@ -1743,7 +1743,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long label above
             entities:
             - entity: sensor.sbcp_playground_long_label
@@ -1760,7 +1760,7 @@ views:
                 entity: sensor.sbcp_playground_target
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long label inside
             entities:
             - entity: sensor.sbcp_playground_long_label
@@ -1786,7 +1786,7 @@ views:
             Dynamic `min_entity`, `max_entity`, and `target_entity` demonstrations using the live helper-backed sensors.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic max_entity
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1802,7 +1802,7 @@ views:
                 entity: sensor.sbcp_playground_scale_max
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic min_entity and max_entity
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1828,7 +1828,7 @@ views:
                 to: 100%
                 color: '#ef4444'
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Negative min scale
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -1849,7 +1849,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Extremely large max scale
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1888,7 +1888,7 @@ views:
             Baseline fill should originate from the configured neutral point, support dynamic baseline sources, and coexist safely with existing target, peak, color, and layout features.
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at 0
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1908,7 +1908,7 @@ views:
             bar:
               color: '#0f766e'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1930,7 +1930,7 @@ views:
               fill_style: solid
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline 0 with above / below
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -1956,7 +1956,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Crossing baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1975,7 +1975,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at min
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -1994,7 +1994,7 @@ views:
                 fixed: -100
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline near max
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2015,7 +2015,7 @@ views:
               fill_style: gradient
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: none"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2036,7 +2036,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: above only"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2059,7 +2059,7 @@ views:
                 color: '#34d399'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: below only"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2082,7 +2082,7 @@ views:
                 color: '#ef4444'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: both"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2109,7 +2109,7 @@ views:
               fill_style: gradient
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2129,7 +2129,7 @@ views:
                 fixed: 10
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Missing baseline fallback
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2149,7 +2149,7 @@ views:
                 fixed: 15
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + target
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2176,7 +2176,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + target_entity
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2204,7 +2204,7 @@ views:
               fill_style: gradient
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + peak
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2226,7 +2226,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + above target color
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2252,7 +2252,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + animation off
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2274,7 +2274,7 @@ views:
               fill_style: gradient
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + solid
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2297,7 +2297,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + gradient
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2319,7 +2319,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + bands
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2354,7 +2354,7 @@ views:
                 to: 100%
                 color: '#06b6d4'
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + band_gradient
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2391,7 +2391,7 @@ views:
               fill_style: band_gradient
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + left labels
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -2412,7 +2412,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + above labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2430,7 +2430,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + inside labels
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2449,7 +2449,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + compact width
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2476,7 +2476,7 @@ views:
             Move the target helper to test marker movement, label clamping, and above-target coloring.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic target_entity
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2497,7 +2497,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak / target overlap
             entities:
             - entity: sensor.sbcp_playground_target
@@ -2522,7 +2522,7 @@ views:
               color: '#7c3aed'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long target label clamp
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2546,7 +2546,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above target color
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2579,7 +2579,7 @@ views:
             Increase the current value and then lower it again to confirm peak markers persist until a page reload.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak enabled
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2601,7 +2601,7 @@ views:
               color: '#7c3aed'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak plus target label
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -2627,7 +2627,7 @@ views:
             bar:
               fill_style: gradient
 - title: Needle
-  path: sensor-bar-card-plus-needle
+  path: sensor-bar-card-overlay-needle
   icon: mdi:chart-timeline-variant
   badges: []
   type: sections
@@ -2685,7 +2685,7 @@ views:
         - type: markdown
           content: |
             ## Basic Positions
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle at Minimum
           entities:
           - entity: sensor.sbcp_playground_scale_min
@@ -2703,7 +2703,7 @@ views:
             color: '#2563eb'
             fill_style: solid
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle in the Middle
           entities:
           - entity: sensor.sbcp_playground_baseline
@@ -2721,7 +2721,7 @@ views:
             color: '#0f766e'
             fill_style: solid
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle at Maximum
           entities:
           - entity: sensor.sbcp_playground_scale_max
@@ -2739,7 +2739,7 @@ views:
             color: '#dc2626'
             fill_style: solid
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Below Minimum, Clamped Left
           entities:
           - entity: sensor.sbcp_playground_negative
@@ -2757,7 +2757,7 @@ views:
             color: '#7c3aed'
             fill_style: solid
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Above Maximum, Clamped Right
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2780,7 +2780,7 @@ views:
         - type: markdown
           content: |
             ## Fill Styles
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Solid
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2798,7 +2798,7 @@ views:
             color: '#2563eb'
             fill_style: solid
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Gradient
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2824,7 +2824,7 @@ views:
               color: '#f59e0b'
             - pos: 100
               color: '#dc2626'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Bands
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2854,7 +2854,7 @@ views:
             - from: 85%
               to: 100%
               color: '#ef4444'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Soft Bands
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2884,7 +2884,7 @@ views:
             - from: 85%
               to: 100%
               color: '#ef4444'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Band Gradient
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2920,7 +2920,7 @@ views:
             - from: 80%
               to: 100%
               color: '#ef4444'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + solid_fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -2953,7 +2953,7 @@ views:
               color: '#ef4444'
       - type: vertical-stack
         cards:
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Dense Telemetry A
           entities:
           - entity: sensor.sbcp_stress_01
@@ -3003,7 +3003,7 @@ views:
         - type: markdown
           content: |
             ## Marker Interactions
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Target
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3026,7 +3026,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3046,7 +3046,7 @@ views:
             fill_style: solid
             color: '#0f766e'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Target + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3071,7 +3071,7 @@ views:
             fill_style: solid
             color: '#7c3aed'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Exactly Equal to Target
           entities:
           - entity: sensor.sbcp_playground_target
@@ -3094,7 +3094,7 @@ views:
             fill_style: solid
             color: '#ea580c'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Exactly Equal to Peak
           entities:
           - entity: sensor.sbcp_playground_target
@@ -3114,7 +3114,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Just Below Target
           entities:
           - entity: sensor.sbcp_playground_baseline
@@ -3137,7 +3137,7 @@ views:
             fill_style: solid
             color: '#dc2626'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Just Above Target
           entities:
           - entity: sensor.sbcp_playground_baseline
@@ -3160,7 +3160,7 @@ views:
             fill_style: solid
             color: '#ef4444'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Just Below Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3180,7 +3180,7 @@ views:
             fill_style: solid
             color: '#0f766e'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Just Above Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3200,7 +3200,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Between Target and Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3230,7 +3230,7 @@ views:
         - type: markdown
           content: |
             ## Above-Target Color
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle + Above-Target Color
           entities:
           - entity: sensor.sbcp_playground_scale_max
@@ -3255,7 +3255,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle Below Target With Overlay Configured
           entities:
           - entity: sensor.sbcp_playground_baseline
@@ -3285,7 +3285,7 @@ views:
         - type: markdown
           content: |
             ## Color Visibility
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: White Needle on White Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3305,7 +3305,7 @@ views:
             needle:
               show: true
               color: '#ffffff'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Yellow Needle on White Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3325,7 +3325,7 @@ views:
             needle:
               show: true
               color: '#ffff00'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Cyan Needle on Pale Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3345,7 +3345,7 @@ views:
             needle:
               show: true
               color: '#00ffff'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Black Needle on Yellow Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3365,7 +3365,7 @@ views:
             needle:
               show: true
               color: '#000000'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Magenta Needle on Cyan Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3385,7 +3385,7 @@ views:
             needle:
               show: true
               color: '#ff00cc'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Black Needle on Near-Black Fill
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3405,7 +3405,7 @@ views:
             needle:
               show: true
               color: '#000000'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Greyscale Bands With Black Needle
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3442,7 +3442,7 @@ views:
         - type: markdown
           content: |
             ## Label Positions
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle with label_position left
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3463,7 +3463,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle with label_position above
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3483,7 +3483,7 @@ views:
             fill_style: solid
             color: '#0f766e'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle with label_position inside
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3504,7 +3504,7 @@ views:
             fill_style: solid
             color: '#7c3aed'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Needle with label_position off
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3533,7 +3533,7 @@ views:
         - type: markdown
           content: |
             ## Inside Label Interactions
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside label + needle
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3550,7 +3550,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside label + needle + target
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3572,7 +3572,7 @@ views:
             fill_style: solid
             color: '#0f766e'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside label + needle + peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3591,7 +3591,7 @@ views:
             fill_style: solid
             color: '#7c3aed'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside label + needle + target + peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3615,7 +3615,7 @@ views:
             fill_style: solid
             color: '#ea580c'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside label + needle at target
           entities:
           - entity: sensor.sbcp_playground_target
@@ -3642,7 +3642,7 @@ views:
         - type: markdown
           content: |
             ## Height And Density
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Normal Height Needle + Target + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3667,7 +3667,7 @@ views:
             fill_style: solid
             color: '#7c3aed'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Height 24 Needle + Target + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3693,7 +3693,7 @@ views:
             fill_style: solid
             color: '#2563eb'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Height 16 Needle + Target + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3719,7 +3719,7 @@ views:
             fill_style: solid
             color: '#ea580c'
             needle: true
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Height 12 Configured Needle + Target + Peak
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -3747,7 +3747,7 @@ views:
             needle: true
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H24 A
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -3771,7 +3771,7 @@ views:
               fill_style: solid
               color: '#2563eb'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H24 B
             entities:
             - entity: sensor.sbcp_playground_target
@@ -3795,7 +3795,7 @@ views:
               fill_style: solid
               color: '#0f766e'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H24 C
             entities:
             - entity: sensor.sbcp_playground_baseline
@@ -3819,7 +3819,7 @@ views:
               fill_style: solid
               color: '#7c3aed'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H24 D
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -3845,7 +3845,7 @@ views:
               needle: true
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H16 A
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -3869,7 +3869,7 @@ views:
               fill_style: solid
               color: '#2563eb'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H16 B
             entities:
             - entity: sensor.sbcp_playground_target
@@ -3893,7 +3893,7 @@ views:
               fill_style: solid
               color: '#0f766e'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H16 C
             entities:
             - entity: sensor.sbcp_playground_baseline
@@ -3917,7 +3917,7 @@ views:
               fill_style: solid
               color: '#7c3aed'
               needle: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: H16 D
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -3970,7 +3970,7 @@ views:
             name: Dynamic marker source
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Moving Needle across stationary markers — 0..100 W
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -4003,7 +4003,7 @@ views:
                 color: '#0F172A'
               - pos: 100
                 color: '#0F766E'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle and independently moving dynamic marker
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -4032,7 +4032,7 @@ views:
               needle:
                 show: true
                 color: '#F8FAFC'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Seven markers + moving Needle — dense coexistence
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -4098,7 +4098,7 @@ views:
               needle:
                 show: true
                 color: '#FDE047'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Coincident Needle, Target, and generic glyph
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -4128,7 +4128,7 @@ views:
               needle:
                 show: true
                 color: '#F8FAFC'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bipolar Needle crossing Peak and Floor — -100..100 W
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -4164,7 +4164,7 @@ views:
                 color: '#334155'
               - pos: 100
                 color: '#16A34A'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Grid exchange Needle — -10..10 kW
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -4207,7 +4207,7 @@ views:
               - pos: 100
                 color: '#F59E0B'
 - title: Baseline Matrix
-  path: sensor-bar-card-plus-baseline-matrix
+  path: sensor-bar-card-overlay-baseline-matrix
   icon: mdi:vector-line
   badges: []
   type: sections
@@ -4305,7 +4305,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: very_small
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4360,7 +4360,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: irregular
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4417,7 +4417,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: even
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4470,7 +4470,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: full_width
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4519,7 +4519,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: very_small
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4576,7 +4576,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: irregular
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4636,7 +4636,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: even
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4693,7 +4693,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: full_width
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4741,7 +4741,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: very_small
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4798,7 +4798,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: irregular
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4858,7 +4858,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: even
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4915,7 +4915,7 @@ views:
             - entity: input_select.sbcp_baseline_interval_profile
               state: full_width
             card:
-              type: custom:sensor-bar-card-plus
+              type: custom:sensor-bar-card-overlay
               title: Animated semantic lab
               entities:
               - entity: sensor.sbcp_playground_sensor
@@ -4964,7 +4964,7 @@ views:
             Baseline at `10%`, `50%`, and `75%` of the configured scale, with mixed rows above and below the baseline.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at 10% of range
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -4985,7 +4985,7 @@ views:
                 fixed: -90
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at center
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5006,7 +5006,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline at 75% of range
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5027,7 +5027,7 @@ views:
                 fixed: 70
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic baseline and fallback
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -5068,7 +5068,7 @@ views:
             Override colors should win when set. Inherited color systems should remain coherent when the fill starts from baseline instead of min.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: none"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5089,7 +5089,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: above only"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5112,7 +5112,7 @@ views:
                 color: '#34d399'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: below only"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5135,7 +5135,7 @@ views:
                 color: '#ef4444'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: "Baseline colors: both"
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5160,7 +5160,7 @@ views:
                 color: '#ef4444'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + solid
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5182,7 +5182,7 @@ views:
             bar:
               color: '#2563eb'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + gradient
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5203,7 +5203,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + bands
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5238,7 +5238,7 @@ views:
                 to: 100%
                 color: '#06b6d4'
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + band_gradient
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5281,7 +5281,7 @@ views:
             Includes fixed targets below, on, and above the baseline, plus dynamic target movement and peak tracking on off-center baselines.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target below baseline
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5310,7 +5310,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target on baseline
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5339,7 +5339,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target above baseline
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5368,7 +5368,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Dynamic target_entity on helper-driven baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -5396,7 +5396,7 @@ views:
                 fixed: 70
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak and target overlap on helper-driven baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -5427,7 +5427,7 @@ views:
                 fixed: 70
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline plus peak rows
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5463,7 +5463,7 @@ views:
             Same baseline behavior under left, above, inside, and tighter left-label layouts.
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + left labels
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5484,7 +5484,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + above labels
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5504,7 +5504,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + inside labels
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5525,7 +5525,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + compact left width
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5546,7 +5546,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline + animation off
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -5584,7 +5584,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bipolar energy flow — references around zero
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -5628,7 +5628,7 @@ views:
                 color: '#64748B'
               - pos: 100
                 color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak and Floor straddling the baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -5696,7 +5696,7 @@ views:
             ### Hero Basics
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Single row baseline hero
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5714,7 +5714,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Multi-row hero stack
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5740,7 +5740,7 @@ views:
           columns: 3
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Tight A
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5758,7 +5758,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Tight B
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -5786,7 +5786,7 @@ views:
               - from: 75%
                 to: 100%
                 color: '#dc2626'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Tight C
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -5808,7 +5808,7 @@ views:
           columns: 4
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: XS A
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5826,7 +5826,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: XS B
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -5854,7 +5854,7 @@ views:
               - from: 75%
                 to: 100%
                 color: '#dc2626'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: XS C
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -5872,7 +5872,7 @@ views:
               decimal: 1
             bar:
               fill_style: soft_bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: XS D
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -5893,7 +5893,7 @@ views:
                 fixed: 0
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Negative, zero, and small values
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -5919,7 +5919,7 @@ views:
             bar:
               fill_style: solid
               color: '#4a9eff'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Larger hero values
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -5956,7 +5956,7 @@ views:
             ### Hero Heights
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Compact 24
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5974,7 +5974,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Default-ish 38
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -5992,7 +5992,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Large 52
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6010,7 +6010,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Oversized 70
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6035,7 +6035,7 @@ views:
             ### Hero Fill Styles
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Solid
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -6052,7 +6052,7 @@ views:
             bar:
               fill_style: solid
               color: '#4a9eff'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Gradient
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6075,7 +6075,7 @@ views:
                 color: '#22c55e'
               - pos: 100
                 color: '#fde047'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands with solid fill
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -6102,7 +6102,7 @@ views:
               - from: 70%
                 to: 100%
                 color: '#f97316'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft bands and band gradient
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -6139,7 +6139,7 @@ views:
             ### Hero Target And Peak
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target marker and label
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -6165,7 +6165,7 @@ views:
               decimal: 1
             bar:
               fill_style: soft_bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak marker
             entities:
             - entity: sensor.sbcp_hero_shot_battery
@@ -6184,7 +6184,7 @@ views:
               color: '#e5e7eb'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target and peak together
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -6217,7 +6217,7 @@ views:
               - from: 75%
                 to: 100%
                 color: '#dc2626'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above-target fill stress
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -6249,7 +6249,7 @@ views:
             ### Hero Baseline
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline centered
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -6279,7 +6279,7 @@ views:
                 color: '#e5e7eb'
               - pos: 100
                 color: '#22c55e'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline with target
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -6308,7 +6308,7 @@ views:
             bar:
               fill_style: solid
               color: '#94a3b8'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Positive baseline zone
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -6331,7 +6331,7 @@ views:
                 color: '#60a5fa'
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Negative baseline stress
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -6365,7 +6365,7 @@ views:
             ### Hero Needle
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle with solid fill
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -6385,7 +6385,7 @@ views:
               needle:
                 show: true
                 color: '#ffffff'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle with gradient
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6411,7 +6411,7 @@ views:
                 color: '#22c55e'
               - pos: 100
                 color: '#fde047'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Needle with soft bands, target, and peak
             entities:
             - entity: sensor.sbcp_hero_shot_ev
@@ -6446,7 +6446,7 @@ views:
               - from: 68%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Baseline suppresses needle check
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -6474,7 +6474,7 @@ views:
             ### Hero Overrides
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Hero default with per-entity label overrides
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6501,7 +6501,7 @@ views:
                 fixed: 100
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Non-hero default with entity hero override
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -6545,7 +6545,7 @@ views:
             ### Hero Icons
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Automatic and explicit icons
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6564,7 +6564,7 @@ views:
                 fixed: 10
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Hidden icon
             entities:
             - entity: sensor.sbcp_playground_no_icon
@@ -6590,7 +6590,7 @@ views:
             ### Hero Formatting
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Units and decimals
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -6616,7 +6616,7 @@ views:
                 fixed: 100
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: No unit and negative formatting
             entities:
             - entity: sensor.sbcp_showcase_phase
@@ -6648,7 +6648,7 @@ views:
             ### Hero Size Presets
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Small hero size
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6671,7 +6671,7 @@ views:
                 fixed: 100
             bar:
               fill_style: soft_bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Medium hero size
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6694,7 +6694,7 @@ views:
                 fixed: 100
             bar:
               fill_style: soft_bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Large hero size
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6732,7 +6732,7 @@ views:
             columns: 3
             square: false
             cards:
-            - type: custom:sensor-bar-card-plus
+            - type: custom:sensor-bar-card-overlay
               title: Medium compact mixed units
               entities:
               - entity: sensor.sbcp_hero_shot_grid
@@ -6762,7 +6762,7 @@ views:
                   fixed: 0
               bar:
                 fill_style: gradient
-            - type: custom:sensor-bar-card-plus
+            - type: custom:sensor-bar-card-overlay
               title: Large compact power mix
               entities:
               - entity: sensor.sbcp_hero_shot_solar
@@ -6785,7 +6785,7 @@ views:
                   fixed: 12
               bar:
                 fill_style: soft_bands
-            - type: custom:sensor-bar-card-plus
+            - type: custom:sensor-bar-card-overlay
               title: Large compact signed values
               entities:
               - entity: sensor.sbcp_playground_negative
@@ -6830,7 +6830,7 @@ views:
         - type: markdown
           content: |
             ### Hero Compact / Stress Tests
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Long labels and tight stack
           entities:
           - entity: sensor.sbcp_playground_long_label
@@ -6858,7 +6858,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow card A
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6876,7 +6876,7 @@ views:
               decimal: 1
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow card B
             entities:
             - entity: sensor.sbcp_hero_shot_home
@@ -6903,7 +6903,7 @@ views:
             ### Hero Text States
         - type: vertical-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Unknown and unavailable
             entities:
             - entity: sensor.sbcp_playground_unknown
@@ -6917,7 +6917,7 @@ views:
             bar:
               fill_style: solid
               color: '#64748b'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Non-numeric text state
             entities:
             - entity: sensor.sbcp_playground_text_state
@@ -6942,7 +6942,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Hero energy with labelled marker lanes
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -6980,7 +6980,7 @@ views:
               needle:
                 show: true
                 color: '#F8FAFC'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Inside presentation with markers at narrow width
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -7022,7 +7022,7 @@ views:
                 to: 100%
                 color: '#0F766E'
 - title: Edge Cases
-  path: sensor-bar-card-plus-edge-cases
+  path: sensor-bar-card-overlay-edge-cases
   icon: mdi:alert-outline
   badges: []
   type: sections
@@ -7048,7 +7048,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Unavailable and unknown states
             entities:
             - entity: sensor.sbcp_playground_unavailable
@@ -7059,7 +7059,7 @@ views:
                 width: 190
             bar:
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Negative values
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -7079,7 +7079,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Custom text state passthrough
             entities:
             - entity: sensor.sbcp_playground_text_state
@@ -7091,7 +7091,7 @@ views:
             bar:
               color: '#9333ea'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: target > max
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7113,7 +7113,7 @@ views:
             bar:
               color: '#0f766e'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: target < min
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7135,7 +7135,7 @@ views:
             bar:
               color: '#0f766e'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: min == max
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7158,7 +7158,7 @@ views:
                 fixed: 50
             bar:
               fill_style: bands
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: baseline < min
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7177,7 +7177,7 @@ views:
                 fixed: -40
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: baseline > max
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7196,7 +7196,7 @@ views:
                 fixed: 140
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Non-numeric with baseline
             entities:
             - entity: sensor.sbcp_playground_text_state
@@ -7216,7 +7216,7 @@ views:
             bar:
               color: '#9333ea'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Value below min with baseline
             entities:
             - entity: sensor.sbcp_playground_negative
@@ -7235,7 +7235,7 @@ views:
                 fixed: 50
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Value above max with baseline
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7266,7 +7266,7 @@ views:
             Controlled narrow-width checks for `horizontal-stack` and `grid` rendering.
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow A
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7285,7 +7285,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow B
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7309,7 +7309,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Grid rendering A
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7328,7 +7328,7 @@ views:
                 show: true
             bar:
               fill_style: gradient
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Grid rendering B
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7339,7 +7339,7 @@ views:
             bar:
               color: '#0f766e'
               fill_style: solid
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Grid rendering C
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7349,7 +7349,7 @@ views:
                 width: 90
             bar:
               fill_style: bands
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Grid rendering D
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -7380,7 +7380,7 @@ views:
             content: |
               ## Soft Bands Edge Cases
               Matching `bands`, `soft_bands`, and `band_gradient` cards for boundaries at the edges and around genuinely narrow center bands.
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands Narrow At 0%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7402,7 +7402,7 @@ views:
               - from: 55%
                 to: 100%
                 color: '#22c55e'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands Narrow At 0%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7424,7 +7424,7 @@ views:
               - from: 55%
                 to: 100%
                 color: '#22c55e'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient Narrow At 0%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7446,7 +7446,7 @@ views:
               - from: 55%
                 to: 100%
                 color: '#22c55e'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7471,7 +7471,7 @@ views:
               - from: 58%
                 to: 100%
                 color: '#2563eb'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7496,7 +7496,7 @@ views:
               - from: 58%
                 to: 100%
                 color: '#2563eb'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7521,7 +7521,7 @@ views:
               - from: 58%
                 to: 100%
                 color: '#2563eb'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands Consecutive Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7549,7 +7549,7 @@ views:
               - from: 46%
                 to: 100%
                 color: '#0ea5e9'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands Consecutive Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7577,7 +7577,7 @@ views:
               - from: 46%
                 to: 100%
                 color: '#0ea5e9'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient Consecutive Narrow Center
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7605,7 +7605,7 @@ views:
               - from: 46%
                 to: 100%
                 color: '#0ea5e9'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Bands Narrow At 100%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7627,7 +7627,7 @@ views:
               - from: 97%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Soft Bands Narrow At 100%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7649,7 +7649,7 @@ views:
               - from: 97%
                 to: 100%
                 color: '#ef4444'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Band Gradient Narrow At 100%
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -7672,7 +7672,7 @@ views:
                 to: 100%
                 color: '#ef4444'
 - title: Stress Tests
-  path: sensor-bar-card-plus-stress-tests
+  path: sensor-bar-card-overlay-stress-tests
   icon: mdi:view-dashboard-outline
   badges: []
   cards:
@@ -7680,7 +7680,7 @@ views:
     content: |
       ## Stress Tests
       Dense multi-row and multi-card scenarios for rendering, screenshots, and regression checks.
-  - type: custom:sensor-bar-card-plus
+  - type: custom:sensor-bar-card-overlay
     title: Multi-row stress card
     entities:
     - entity: sensor.sbcp_stress_01
@@ -7761,7 +7761,7 @@ views:
       enabled: true
     bar:
       fill_style: gradient
-  - type: custom:sensor-bar-card-plus
+  - type: custom:sensor-bar-card-overlay
     title: Baseline stress card
     entities:
     - entity: sensor.sbcp_playground_negative
@@ -7803,7 +7803,7 @@ views:
     columns: 2
     square: false
     cards:
-    - type: custom:sensor-bar-card-plus
+    - type: custom:sensor-bar-card-overlay
       title: Stress Grid A
       entities:
       - entity: sensor.sbcp_stress_01
@@ -7815,7 +7815,7 @@ views:
           width: 140
       bar:
         fill_style: gradient
-    - type: custom:sensor-bar-card-plus
+    - type: custom:sensor-bar-card-overlay
       title: Stress Grid B
       entities:
       - entity: sensor.sbcp_stress_02
@@ -7827,7 +7827,7 @@ views:
           width: 140
       bar:
         fill_style: bands
-    - type: custom:sensor-bar-card-plus
+    - type: custom:sensor-bar-card-overlay
       title: Stress Grid C
       entities:
       - entity: sensor.sbcp_stress_03
@@ -7840,7 +7840,7 @@ views:
       bar:
         color: '#2563eb'
         fill_style: solid
-    - type: custom:sensor-bar-card-plus
+    - type: custom:sensor-bar-card-overlay
       title: Stress Grid D
       entities:
       - entity: sensor.sbcp_stress_04
@@ -7898,7 +7898,7 @@ views:
           - entity: input_select.sbcp_marker_reference_state
             name: Generic source state
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Home energy — Target, Peak, Floor, and references
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -7970,7 +7970,7 @@ views:
             The first comparison holds the complete card and marker configuration constant; only the number of cards across changes. Inspect sensor-name truncation/placement, value placement and any moved-above/top-right transition, marker-label overlap and its relationship to the real sensor name/value, both lanes, bar geometry, row/card height, glyph anchoring, and overall usability. Do not simplify the configuration at narrower widths. The same entity is intentionally repeated when the dashboard permits it.
 
         - &marker_density_reference
-          type: custom:sensor-bar-card-plus
+          type: custom:sensor-bar-card-overlay
           title: Same marker reference — compare width only
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8091,7 +8091,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target and reference — grid demand
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8115,7 +8115,7 @@ views:
               color: '#38BDF8'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak, Floor, and reference
             entities:
             - entity: sensor.sbcp_showcase_battery_power
@@ -8157,7 +8157,7 @@ views:
           columns: 3
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Normal — operating range
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8178,7 +8178,7 @@ views:
               lane: below
               shape: circle
               color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Inside — room temperature
             entities:
             - entity: sensor.sbcp_marker_comfort
@@ -8206,7 +8206,7 @@ views:
               color: '#0F766E'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Hero — solar production
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -8248,7 +8248,7 @@ views:
           columns: 4
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above label — solar
             entities:
             - entity: sensor.sbcp_hero_shot_solar
@@ -8270,7 +8270,7 @@ views:
               color: '#2563EB'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Below label — battery
             entities:
             - entity: sensor.sbcp_showcase_battery_power
@@ -8287,7 +8287,7 @@ views:
               color: '#F59E0B'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Both lanes — grid exchange
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -8313,7 +8313,7 @@ views:
               color: '#DC2626'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Long name and narrow voltage scale
             entities:
             - entity: sensor.sbcp_showcase_grid_voltage
@@ -8347,7 +8347,7 @@ views:
           columns: 5
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target label
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8362,7 +8362,7 @@ views:
                 fixed: 950
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Peak + Floor labels
             entities:
             - entity: sensor.sbcp_showcase_battery_power
@@ -8382,7 +8382,7 @@ views:
               window: today
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above generic labels
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8404,7 +8404,7 @@ views:
               color: '#F59E0B'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Above + below refs
             entities:
             - entity: sensor.sbcp_showcase_grid_voltage
@@ -8430,7 +8430,7 @@ views:
               color: '#DC2626'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Coincident labels
             entities:
             - entity: sensor.sbcp_hero_shot_grid
@@ -8482,7 +8482,7 @@ views:
           - entity: input_select.sbcp_marker_reference_state
             name: Generic source state
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Seven-glyph coexistence
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8543,7 +8543,7 @@ views:
               decimal: 0
               show_unit: false
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Third valid reference in each lane is excess
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8579,7 +8579,7 @@ views:
             lane: below
             color: '#16A34A'
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Unresolved references reserve both lane slots
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8623,7 +8623,7 @@ views:
             lane: below
             color: '#16A34A'
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Malformed item is skipped before two valid references
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8657,7 +8657,7 @@ views:
 
             These cards deliberately bring marker labels close to the row value or another label. Compare normal, inside, above, Hero, and narrow responsive presentation. Hover each visible glyph individually: only its associated marker label should come forward; the actual sensor name/value must remain above marker labels. Move off the glyph and confirm ordinary stacking returns. The label background is the card surface; no overlap is expected outside this lab.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Default / normal — marker labels meet at the sample
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8682,7 +8682,7 @@ views:
               show: true
               decimal: 1
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Inside — marker label meets the bar value
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8709,7 +8709,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Above — marker label crosses the sensor label row
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8732,7 +8732,7 @@ views:
               show: true
               decimal: 1
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Hero — marker label overlaps the prominent value
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8763,7 +8763,7 @@ views:
               show: true
               decimal: 1
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Narrow / responsive — long label and coincident marker labels
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -8804,7 +8804,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow collision — normal
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8827,7 +8827,7 @@ views:
               color: '#38BDF8'
               label:
                 show: true
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Narrow collision — above presentation
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8866,7 +8866,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Triangle — both lanes and directions
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8897,7 +8897,7 @@ views:
               shape: triangle
               direction: outward
               color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Double Chevron — both lanes and directions
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8928,7 +8928,7 @@ views:
               shape: chevron
               direction: outward
               color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Arrow — both lanes and directions
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8959,7 +8959,7 @@ views:
               shape: arrow
               direction: outward
               color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Pin — both lanes and directions
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -8990,7 +8990,7 @@ views:
               shape: pin
               direction: outward
               color: '#F59E0B'
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Default direction — omitted means inward
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -9014,7 +9014,7 @@ views:
 
             Compare the glyph halo and marker-colored labels across solid, banded, softened, gradient, and segmented fills. Inspect this section in both HA light and dark themes; check near-white, near-black, neutral, yellow, red, and blue markers, including the close-match and high-contrast cases. Some markers are intentionally unlabelled for glyph-only comparison.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Solid — cool slate
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9035,7 +9035,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Bands — contrasting semantic zones
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9063,7 +9063,7 @@ views:
             shape: circle
             color: '#1D4ED8'
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Soft Bands — dusk palette
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9093,7 +9093,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Gradient — continuous ocean to amber
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9120,7 +9120,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Band Gradient — segments with interpolated color
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9150,7 +9150,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Close-match grey and contrasting red — segmented fill
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9191,7 +9191,7 @@ views:
 
             The first card compares independent static scales on the same W row. 0%, 35%, and 100% are scale-relative; the labelled 35% marker shows the resolved W value. The separate interactive card starts at 100..300, so 35% resolves to 170 W. Change only its local min/max controls to verify the logical 35% position stays fixed while the label value follows the effective scale.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Seven static scales — 0%, 35%, and 100% references
           formatting:
             decimal: 1
@@ -9272,7 +9272,7 @@ views:
           - entity: input_number.sbcp_marker_scale_max_value
             name: Local scale maximum (W)
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Interactive scale — 35% stays relative
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9302,7 +9302,7 @@ views:
             shape: chevron
             color: '#7C3AED'
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Off-scale raw values — glyphs clamp, labels do not
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9363,7 +9363,7 @@ views:
           - entity: input_select.sbcp_marker_reference_state
             name: Source state — finite / unavailable / unknown
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Fixed, percentage, dynamic, fallback, and state recovery
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9432,7 +9432,7 @@ views:
 
             This card shows the maximum and minimum from today's Recorder history while the battery value changes. Older samples from today can affect the result, and the values can be recovered after reload when Recorder retains the required history. If history is pending or incomplete, inspect its status badge or marker tooltip.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Recorder extrema — Today
           entities:
           - entity: sensor.sbcp_showcase_battery
@@ -9457,7 +9457,7 @@ views:
               show: true
               text: Min
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Peak — today
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9475,7 +9475,7 @@ views:
               show: true
               decimal: 1
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Floor — today
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9493,7 +9493,7 @@ views:
               show: true
               decimal: 1
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Peak and Floor — independent rolling 1m windows
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9516,7 +9516,7 @@ views:
             label:
               show: true
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Peak quarterly and Floor hourly
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9547,7 +9547,7 @@ views:
 
             These examples isolate lane height and label placement, then combine a compact group of realistic energy rows. Glyph-only rows should retain compact spacing; visible labels add the below-lane spacing; above places the sensor label above the bar and can overlap marker labels.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Glyph-only rows — compact lanes
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9576,7 +9576,7 @@ views:
             shape: circle
             color: '#16A34A'
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Labelled below lane — additional marker spacing
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9607,7 +9607,7 @@ views:
               show: true
               decimal: 0
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Above sensor label — overlay behavior
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9636,7 +9636,7 @@ views:
               show: true
               decimal: 0
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Realistic multi-row household power density
           entities:
           - entity: sensor.sbcp_showcase_solar
@@ -9701,7 +9701,7 @@ views:
 
             A normal compact household stack with deliberately different row configurations: no markers, glyph-only, labelled above, labelled below, both lanes, and multiple below labels. Compare row height and spacing; glyph-only rows should stay compact and labelled below lanes should receive only their normal clearance.
 
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: Household power — mixed marker rows
           entities:
           - entity: sensor.sbcp_marker_primary
@@ -9855,7 +9855,7 @@ views:
           columns: 2
           square: false
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Target / extrema semantics
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -9886,7 +9886,7 @@ views:
                 show: true
                 text: Min
 
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Generic compositions
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -9917,7 +9917,7 @@ views:
                 show_value: false
                 show_unit: true
 
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Text only / value only
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -9952,7 +9952,7 @@ views:
                 show: true
                 show_unit: false
 
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: Unit only / text + unit
             entities:
             - entity: sensor.sbcp_marker_primary
@@ -9997,7 +9997,7 @@ views:
   cards:
   - type: vertical-stack
     cards:
-    - type: custom:sensor-bar-card-plus
+    - type: custom:sensor-bar-card-overlay
       title: Eight markers with dynamic labels
       entities:
       - entity: sensor.sbcp_showcase_daylight
@@ -10112,7 +10112,7 @@ views:
       - entity: input_select.sbcp_marker_label_relay
         name: Relay state
 - title: Direction Test
-  path: sensor-bar-card-plus-direction-test
+  path: sensor-bar-card-overlay-direction-test
   icon: mdi:axis-arrow
   badges: []
   type: sections
@@ -10127,7 +10127,7 @@ views:
         cards:
           - type: markdown
             content: |
-              # Sensor Bar Card Plus — Direction Test
+              # Sensor Bar Card Overlay — Direction Test
               Manual regression view for `scale.direction` and `bar.direction`. Load `examples/packages/sensor_bar_card_plus_playground_package.yaml` first. Ordinary test cards are kept full width within their dashboard column; only the explicitly labelled Narrow section pairs cards to constrain their width.
           - type: entities
             title: Shared Direction Test Controls
@@ -10165,7 +10165,7 @@ views:
           content: |
             ## 1. Direction Fundamentals
             Same live value, 0–100 Scale, and asymmetric Paint on every card. Change Current value to compare projection and reveal independently.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: SCALE NORMAL / BAR NORMAL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10181,7 +10181,7 @@ views:
             - { pos: 0, color: '#10b981' }
             - { pos: 35, color: '#facc15' }
             - { pos: 100, color: '#ef4444' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: SCALE REVERSE / BAR NORMAL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10197,7 +10197,7 @@ views:
             - { pos: 0, color: '#10b981' }
             - { pos: 35, color: '#facc15' }
             - { pos: 100, color: '#ef4444' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: SCALE NORMAL / BAR REVERSE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10213,7 +10213,7 @@ views:
             - { pos: 0, color: '#10b981' }
             - { pos: 35, color: '#facc15' }
             - { pos: 100, color: '#ef4444' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: SCALE REVERSE / BAR REVERSE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10236,7 +10236,7 @@ views:
           content: |
             ## 2. Fill Styles and Paint Projection
             Compare each style on a reversed Scale. Paint remains attached to semantic min-to-max coordinates; Bar direction changes reveal origin only. Segment overlap is intentional in the overlap regression card.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SOLID
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10248,7 +10248,7 @@ views:
           bar:
             fill_style: solid
             color: '#16a34a'
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE GRADIENT / PERCENT STOPS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10263,7 +10263,7 @@ views:
             - { pos: 0, color: '#047857' }
             - { pos: 35, color: '#facc15' }
             - { pos: 100, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BANDS / PERCENT SEGMENTS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10278,7 +10278,7 @@ views:
             - { from: 0%, to: 35%, color: '#16a34a' }
             - { from: 35%, to: 70%, color: '#facc15' }
             - { from: 70%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SOFT BANDS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10293,7 +10293,7 @@ views:
             - { from: 0%, to: 35%, color: '#16a34a' }
             - { from: 35%, to: 70%, color: '#facc15' }
             - { from: 70%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BAND GRADIENT / NUMERIC SEGMENTS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10308,7 +10308,7 @@ views:
             - { from: 0, to: 35, color: '#16a34a' }
             - { from: 35, to: 70, color: '#facc15' }
             - { from: 70, to: 100, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: BAR REVERSE ONLY — PAINT ORDER STAYS PUT
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10323,7 +10323,7 @@ views:
             segments:
             - { from: 0%, to: 50%, color: '#16a34a' }
             - { from: 50%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: PAINT PROJECTION — NORMAL SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10338,7 +10338,7 @@ views:
             segments:
             - { from: 0%, to: 50%, color: '#16a34a' }
             - { from: 50%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: PAINT PROJECTION — REVERSE SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10353,7 +10353,7 @@ views:
             segments:
             - { from: 0%, to: 50%, color: '#16a34a' }
             - { from: 50%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: OVERLAPPING SEGMENTS — REVERSE PROJECTION
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10367,7 +10367,7 @@ views:
             segments:
             - { from: 0%, to: 70%, color: '#16a34a' }
             - { from: 30%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: EXTERIOR NUMERIC SEGMENTS CLAMP TO SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10388,7 +10388,7 @@ views:
           content: |
             ## 3. Baseline Direction
             Baseline is a semantic reveal origin. With a resolved Baseline, both Bar directions produce the same interval between Baseline and current value. Move Current and Baseline controls to cross the origin.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: BASELINE BELOW VALUE — REVERSE SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10404,7 +10404,7 @@ views:
           bar:
             direction: normal
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: BASELINE ABOVE VALUE — REVERSE SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10420,7 +10420,7 @@ views:
           bar:
             direction: reverse
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: BASELINE EQUALS VALUE — DYNAMIC COINCIDENCE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10436,7 +10436,7 @@ views:
             segments:
             - { from: 0%, to: 50%, color: '#16a34a' }
             - { from: 50%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: ACTIVE BASELINE / BAR NORMAL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10450,7 +10450,7 @@ views:
           bar:
             direction: normal
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: ACTIVE BASELINE / BAR REVERSE — SAME GEOMETRY
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10464,7 +10464,7 @@ views:
           bar:
             direction: reverse
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / BASELINE AT SEMANTIC MAX
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10478,7 +10478,7 @@ views:
           bar:
             direction: normal
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / NO BASELINE / BAR ORIGIN RIGHT
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10497,7 +10497,7 @@ views:
           content: |
             ## 4. Asymmetric / Bipolar Scale
             Set Scale minimum to -2000 and maximum to +3000 with the shared controls. Move Current through zero; semantic zero is not assumed to be a physical endpoint or midpoint.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BIPOLAR + BASELINE + TARGET
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10529,7 +10529,7 @@ views:
             segments:
             - { from: -2000, to: 0, color: '#2563eb' }
             - { from: 0, to: 3000, color: '#22c55e' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BIPOLAR / NUMERIC PAINT + ALL MARKERS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10559,7 +10559,7 @@ views:
             segments:
             - { from: -2000, to: 0, color: '#2563eb' }
             - { from: 0, to: 3000, color: '#f97316' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BIPOLAR / VALUE NEAR ZERO
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10592,7 +10592,7 @@ views:
           content: |
             ## 5. Markers under Reverse Scale
             Marker values remain semantic. Move the shared Target and reference controls; Peak and Floor follow observed values in each card instance.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / TARGET
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10606,7 +10606,7 @@ views:
             label: { show: true, text: Dynamic Target }
           bar:
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / PEAK + FLOOR
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10622,7 +10622,7 @@ views:
             segments:
             - { from: 0%, to: 50%, color: '#16a34a' }
             - { from: 50%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / DYNAMIC REFERENCES
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10644,7 +10644,7 @@ views:
             label: { show: true, text: Reference B }
           bar:
             fill_style: gradient
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE SCALE / DENSE LABEL COLLISION
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10674,7 +10674,7 @@ views:
           content: |
             ## 6. Needle under Reverse Scale
             Needle shows the complete Paint rail. Scale direction moves Needle and markers; Bar direction does not create a partial reveal in Needle mode.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE NEEDLE / GRADIENT
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10690,7 +10690,7 @@ views:
             - { pos: 0, color: '#16a34a' }
             - { pos: 35, color: '#facc15' }
             - { pos: 100, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE NEEDLE / BANDS
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10706,7 +10706,7 @@ views:
             - { from: 0%, to: 35%, color: '#16a34a' }
             - { from: 35%, to: 70%, color: '#facc15' }
             - { from: 70%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: NEEDLE / BAR NORMAL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10722,7 +10722,7 @@ views:
             direction: normal
             fill_style: gradient
             needle: { show: true }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: NEEDLE / BAR REVERSE — SAME NEEDLE GEOMETRY
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10738,7 +10738,7 @@ views:
             direction: reverse
             fill_style: gradient
             needle: { show: true }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE NEEDLE + TARGET + PEAK/FLOOR + REFERENCES
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10761,7 +10761,7 @@ views:
             segments:
             - { from: 0%, to: 40%, color: '#16a34a' }
             - { from: 40%, to: 100%, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE NEEDLE AT SCALE EDGES
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10784,7 +10784,7 @@ views:
           content: |
             ## 7. Dynamic Scale
             Scale bounds and readings use the shared helpers. Set asymmetric bounds and change them while watching the current value, retained extrema, markers, and numeric Segment coordinates reproject semantically.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: DYNAMIC REVERSE SCALE / PEAK + FLOOR
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10803,7 +10803,7 @@ views:
             segments:
             - { from: -1000, to: 0, color: '#2563eb' }
             - { from: 0, to: 2000, color: '#f97316' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: DYNAMIC BOUNDS / NUMERIC SEGMENTS STAY SEMANTIC
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10818,7 +10818,7 @@ views:
             - { from: -1000, to: 0, color: '#2563eb' }
             - { from: 0, to: 1500, color: '#facc15' }
             - { from: 1500, to: 5000, color: '#dc2626' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: DYNAMIC REVERSE / VALUE + TARGET + BASELINE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10841,7 +10841,7 @@ views:
           content: |
             ## 8. Entity Direction Inheritance
             The card defaults to Reverse Scale and Reverse Bar. Each row label states whether both fields inherit or explicitly override them. In particular, NORMAL / NORMAL is an explicit override, not inheritance.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: CARD REVERSE / ROW INHERITANCE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10880,7 +10880,7 @@ views:
           content: |
             ## 9. Standalone Layout Variants
             All cards use Reverse Scale. Compare value/name arrangements and reference positions without changing the shared reading.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE / DEFAULT LEFT LABEL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10890,7 +10890,7 @@ views:
           markers:
           - { at: 35%, lane: above, shape: diamond, color: '#f97316' }
           bar: { fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE / ABOVE LABEL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10899,7 +10899,7 @@ views:
           layout: { label: { position: above } }
           target: { at: { fixed: 70 }, label: { show: true } }
           bar: { fill_style: bands, segments: [{ from: 0%, to: 50%, color: '#16a34a' }, { from: 50%, to: 100%, color: '#dc2626' }] }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE / INSIDE LABEL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10909,7 +10909,7 @@ views:
           markers:
           - { at: 25, lane: below, shape: arrow, color: '#0ea5e9', label: { show: true } }
           bar: { fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE / LABEL OFF / CUSTOM UNIT
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10919,7 +10919,7 @@ views:
           formatting: { unit: 'kWh equivalent', decimal: 2 }
           target: { at: { fixed: 60 }, label: { show: true } }
           bar: { fill_style: solid, color: '#0f766e' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE / HERO LABEL
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -10939,7 +10939,7 @@ views:
             These horizontal stacks intentionally constrain each SBCP card to test narrow layouts. They are the only paired standalone SBCP cases in this view.
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: NARROW REVERSE + MARKERS
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -10950,7 +10950,7 @@ views:
             - { at: { entity: sensor.sbcp_marker_primary, fixed: 140 }, lane: above, shape: diamond, color: '#f97316', label: { show: true } }
             layout: { label: { position: left, width: 180 } }
             bar: { direction: reverse, fill_style: gradient }
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: NARROW REVERSE / BASELINE
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -10961,7 +10961,7 @@ views:
             bar: { direction: normal, fill_style: bands, segments: [{ from: 0%, to: 50%, color: '#16a34a' }, { from: 50%, to: 100%, color: '#dc2626' }] }
         - type: horizontal-stack
           cards:
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: NARROW REVERSE NEEDLE + DENSE MARKERS
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -10972,7 +10972,7 @@ views:
             - { at: 35%, lane: above, shape: diamond, color: '#f97316', label: { show: true, text: Ref A } }
             - { at: 55%, lane: below, shape: arrow, color: '#0ea5e9', label: { show: true, text: Ref B } }
             bar: { direction: reverse, needle: { show: true }, fill_style: soft_bands }
-          - type: custom:sensor-bar-card-plus
+          - type: custom:sensor-bar-card-overlay
             title: NARROW REVERSE / LONG READING
             entities:
             - entity: sensor.sbcp_playground_sensor
@@ -10995,7 +10995,7 @@ views:
           features_position: inline
           vertical: false
           features:
-          - type: custom:sensor-bar-card-plus-feature
+          - type: custom:sensor-bar-card-overlay-feature
             scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: reverse }
             bar: { direction: normal, fill_style: gradient }
         - type: tile
@@ -11004,7 +11004,7 @@ views:
           features_position: bottom
           vertical: false
           features:
-          - type: custom:sensor-bar-card-plus-feature
+          - type: custom:sensor-bar-card-overlay-feature
             scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: normal }
             bar: { direction: reverse, fill_style: bands, segments: [{ from: 0%, to: 50%, color: '#16a34a' }, { from: 50%, to: 100%, color: '#dc2626' }] }
         - type: tile
@@ -11013,7 +11013,7 @@ views:
           features_position: inline
           vertical: false
           features:
-          - type: custom:sensor-bar-card-plus-feature
+          - type: custom:sensor-bar-card-overlay-feature
             scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: reverse }
             target: { at: { entity: sensor.sbcp_playground_target }, label: { show: true } }
             markers:
@@ -11025,7 +11025,7 @@ views:
           features_position: bottom
           vertical: false
           features:
-          - type: custom:sensor-bar-card-plus-feature
+          - type: custom:sensor-bar-card-overlay-feature
             scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: reverse }
             baseline: { at: { entity: sensor.sbcp_playground_baseline }, above: { color: '#22c55e' }, below: { color: '#ef4444' } }
             target: { at: { entity: sensor.sbcp_playground_target }, label: { show: true } }
@@ -11043,7 +11043,7 @@ views:
             Start the existing Wave Driver and choose `current_value` to move the ordinary reveal or Needle. Choose `baseline_value` to watch Baseline crossing; choose `target_value` to move the Target and entity-backed references. Compare `animated: false` with the default animated case.
 
             **Direction-change acceptance:** open the first card below in the card editor, change Scale or Bar Direction while Current is steady, and confirm the geometry snaps to the new orientation. Then move Current or enable the Wave Driver; ordinary value changes should animate again. No additional runtime-config mutation helper is used here.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: LIVE REVEAL / DIRECTION CHANGE SNAP CHECK
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11054,14 +11054,14 @@ views:
           markers:
           - { at: { entity: sensor.sbcp_marker_primary, fixed: 140 }, lane: above, shape: diamond, color: '#f97316', label: { show: true } }
           bar: { direction: normal, fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: ANIMATION DISABLED / REVERSE REVEAL
           entities:
           - entity: sensor.sbcp_playground_sensor
             name: Animated false remains respected
           scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: reverse }
           bar: { direction: reverse, animated: false, fill_style: bands, segments: [{ from: 0%, to: 50%, color: '#16a34a' }, { from: 50%, to: 100%, color: '#dc2626' }] }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: MOVING NEEDLE / REVERSE SCALE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11071,7 +11071,7 @@ views:
           markers:
           - { at: { entity: sensor.sbcp_marker_primary, fixed: 140 }, lane: above, shape: arrow, color: '#f97316', label: { show: true } }
           bar: { direction: normal, fill_style: gradient, needle: { show: true } }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: DYNAMIC MARKER + BASELINE CROSSING / REVERSE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11089,7 +11089,7 @@ views:
           content: |
             ## 13. Boundaries and Coincidence
             The first four cases bind the current value to a Scale boundary or marker source so equality remains exact as the shared helpers change.
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: VALUE AT SEMANTIC MIN / REVERSE
           entities:
           - entity: sensor.sbcp_playground_scale_min
@@ -11099,7 +11099,7 @@ views:
             max: { entity: sensor.sbcp_playground_scale_max }
             direction: reverse
           bar: { direction: normal, fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: VALUE AT SEMANTIC MAX / REVERSE
           entities:
           - entity: sensor.sbcp_playground_scale_max
@@ -11109,7 +11109,7 @@ views:
             max: { entity: sensor.sbcp_playground_scale_max }
             direction: reverse
           bar: { direction: reverse, fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: TARGET EQUALS CURRENT / REVERSE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11117,7 +11117,7 @@ views:
           scale: { min: { fixed: 0 }, max: { fixed: 100 }, direction: reverse }
           target: { at: { entity: sensor.sbcp_playground_sensor }, label: { show: true, text: Coincident } }
           bar: { fill_style: bands, segments: [{ from: 0%, to: 50%, color: '#16a34a' }, { from: 50%, to: 100%, color: '#dc2626' }] }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REFERENCE EQUALS CURRENT / REVERSE NEEDLE
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11126,7 +11126,7 @@ views:
           markers:
           - { at: { entity: sensor.sbcp_playground_sensor }, lane: above, shape: diamond, color: '#f97316', label: { show: true, text: Coincident } }
           bar: { needle: { show: true }, fill_style: gradient }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REFERENCE AT SEMANTIC MIN / MAX
           entities:
           - entity: sensor.sbcp_playground_sensor
@@ -11136,7 +11136,7 @@ views:
           - { at: 0, lane: above, shape: diamond, color: '#16a34a', label: { show: true, text: Min } }
           - { at: 100, lane: below, shape: arrow, color: '#dc2626', label: { show: true, text: Max } }
           bar: { direction: reverse, fill_style: solid, color: '#0f766e' }
-        - type: custom:sensor-bar-card-plus
+        - type: custom:sensor-bar-card-overlay
           title: REVERSE BAR AT VALUE BOUNDARIES
           entities:
           - entity: sensor.sbcp_playground_sensor

@@ -3,15 +3,15 @@ const { test, expect } = require('./visual-test.cjs');
 async function mount(page, source) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async () => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({ entities: [{ entity: 'sensor.a' }], bar: { fill_style: 'gradient', needle: { show: true, color: 'var(--accent-color)' } },
       baseline: { enabled: false, at: { entity: { id: 'sensor.b', attribute: 'reading' }, fixed: 0 }, above: { color: 'red' }, below: { color: '#123456' } },
     });
     editor.addEventListener('config-changed', event => editor.setConfig(event.detail.config));
     document.querySelector('#mount').style.width = '360px'; document.querySelector('#mount').append(editor);
   });
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 for (const source of ['src', 'dist']) for (const section of ['needle', 'baseline']) test(`standalone ${section} root/entity controls and focus retain their appearance (${source})`, async ({ page, browserName }) => {
   const editor = await mount(page, source);

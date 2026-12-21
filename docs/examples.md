@@ -1,14 +1,14 @@
 # Examples Guide
 
-These practical examples show useful Sensor Bar Card Plus combinations rather than every option. Replace the example entity IDs with your own entities and adjust the Scale to match their values. Both the standalone card and Card Feature use the sensor's unit by default; neither converts values between units. The [Configuration Reference](configuration.md) covers all options, defaults, and advanced behavior.
+These practical examples show useful Sensor Bar Card Overlay combinations rather than every option. Replace the example entity IDs with your own entities and adjust the Scale to match their values. Both the standalone card and Card Feature use the sensor's unit by default; neither converts values between units. The [Configuration Reference](configuration.md) covers all options, defaults, and advanced behavior.
 
-The standalone comparisons below follow the **Visual Examples** view in the [example dashboard](../examples/dashboards/sensor-bar-card-plus-screenshots.yaml). To try its live controls, load the [playground package](../examples/packages/sensor_bar_card_plus_playground_package.yaml) as well. The comparison sensor is `sensor.sbcp_examples_primary`, initially **7200 W** on a **0–10000 W** Scale. The fixed-Scale cards below also work with your own power sensor without those helpers.
+The standalone comparisons below follow the **Visual Examples** view in the [example dashboard](../examples/dashboards/sensor-bar-card-overlay-screenshots.yaml). To try its live controls, load the [playground package](../examples/packages/sensor_bar_card_plus_playground_package.yaml) as well. The comparison sensor is `sensor.sbcp_examples_primary`, initially **7200 W** on a **0–10000 W** Scale. The fixed-Scale cards below also work with your own power sensor without those helpers.
 
 Each YAML block is a complete card unless introduced as a replacement or an addition to an existing card. New Bar Paint uses grouped `bar.paint`; examples using flat Bar Paint fields preserve supported compatibility syntax.
 
 ## Card Feature
 
-The same installed resource provides `custom:sensor-bar-card-plus-feature`. Add it to a Tile's `features` list, using the Visual Editor or YAML. These complete Tile examples use the shared [Configuration Reference](configuration.md#card-feature-configuration); `entities`, standalone Layouts, Hero and card titles do not belong inside a Feature.
+The same installed resource provides `custom:sensor-bar-card-overlay-feature`. Add it to a Tile's `features` list, using the Visual Editor or YAML. These complete Tile examples use the shared [Configuration Reference](configuration.md#card-feature-configuration); `entities`, standalone Layouts, Hero and card titles do not belong inside a Feature.
 
 ### Minimal: inherit the Tile entity
 
@@ -20,7 +20,7 @@ With no Feature `entity`, SBCP inherits `sensor.battery_charge` from the Tile. T
 type: tile
 entity: sensor.battery_charge
 features:
-  - type: custom:sensor-bar-card-plus-feature
+  - type: custom:sensor-bar-card-overlay-feature
 ```
 
 ### Scale and Segments in Inline placement
@@ -36,7 +36,7 @@ type: tile
 entity: sensor.battery_charge
 features_position: inline
 features:
-  - type: custom:sensor-bar-card-plus-feature
+  - type: custom:sensor-bar-card-overlay-feature
     scale:
       min: { fixed: 0 }
       max: { fixed: 100 }
@@ -61,7 +61,7 @@ For import/export power, Baseline starts the fill at zero. Target marks an impor
 type: tile
 entity: sensor.grid_power
 features:
-  - type: custom:sensor-bar-card-plus-feature
+  - type: custom:sensor-bar-card-overlay-feature
     scale:
       min: { fixed: -3000 }
       max: { fixed: 3000 }
@@ -91,7 +91,7 @@ Peak/Floor use Home Assistant Recorder history and can recover their values afte
 Peak and Floor can use different windows. This example compares today's local calendar maximum with the minimum over a rolling seven days:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entity: sensor.grid_power
 peak: { enabled: true, window: today }
 floor: { enabled: true, window: 7d }
@@ -126,7 +126,7 @@ floor:
 Long-term statistics must provide compatible min/max metadata. An entity attribute can be used with short windows backed by raw Recorder history:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entities:
   - entity: sensor.air_quality
     attribute: co2
@@ -141,7 +141,7 @@ Attributes do not have long-term statistics and therefore cannot supply windows 
 Create the two `input_select` Dropdown Helpers in Home Assistant and give each a list of supported window options such as `today`, `yesterday`, `24h`, and `7d`. The current option selects that marker's window; the configured `window` remains its fallback if the helper is unavailable or has an unsupported value.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entity: sensor.grid_power
 peak:
   enabled: true
@@ -171,7 +171,7 @@ The screenshot illustrates the gradient Bar with a numeric Tile reading; the YAM
 type: tile
 entity: switch.heat_pump
 features:
-  - type: custom:sensor-bar-card-plus-feature
+  - type: custom:sensor-bar-card-overlay-feature
     entity: sensor.heat_pump_power
     scale:
       min: { fixed: 0 }
@@ -202,7 +202,7 @@ This comparison repeats the same sensor so only the layout changes. Leave rail h
 ![The same power reading in Left, Above, Inside, Off and Hero layouts](images/examples/label-layouts.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Five Label Layouts
 layout:
   label: { position: left, width: 150 }
@@ -245,7 +245,7 @@ The shared palette is cyan **#00F5D4**, yellow **#FFF200**, and magenta **#FF007
 ![Fill styles comparison with animated Needle](images/examples/fill-styles.gif)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Fill Styles
 layout: { label: { position: above } }
 scale:
@@ -302,7 +302,7 @@ This comparison uses value thresholds at 2000/6000 W, then replaces the second t
 ![Value-based Segment thresholds at 2000 and 6000 W compared with a mixed 2000 W and 75% threshold](images/examples/segment-coordinates.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Value and Mixed Segment Coordinates
 layout: { label: { position: above } }
 scale:
@@ -348,7 +348,7 @@ The bounds follow the helpers live. If either source is unavailable, this comple
 Scale Direction controls where the values appear; Bar Direction independently chooses whether reveal fill runs from the left or right. For example, this row uses a reversed 0–100 Scale and fills from the physical right edge:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 scale:
   min: { fixed: 0 }
   max: { fixed: 100 }
@@ -361,14 +361,14 @@ entities:
 
 ![All variations of scale.direction and bar.direction with the same values](images/examples/direction-combinations.png)
 
-For a visual comparison of all four Scale/Bar combinations, plus reversed Scale markers, Needle and bipolar Baseline, open the **Direction Showcase v1.9** view in the [Screenshot dashboard](../examples/dashboards/sensor-bar-card-plus-screenshots.yaml).
+For a visual comparison of all four Scale/Bar combinations, plus reversed Scale markers, Needle and bipolar Baseline, open the **Direction Showcase v1.9** view in the [Screenshot dashboard](../examples/dashboards/sensor-bar-card-overlay-screenshots.yaml).
 
 ## Use an entity attribute as a value
 
 Use `entities[].attribute` to read a scalar attribute directly as a row's value. The attribute's unit is not inferred from the entity domain, so set it explicitly when needed:
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 scale:
   min: { fixed: 0 }
   max: { fixed: 40 }
@@ -400,7 +400,7 @@ This Gradient gauge uses an explicit **24 px rail**. The header makes the comple
 ![Gradient and Bands Needle gauges with 24 px rails](images/examples/compact-needle.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Compact Power Gauge
 layout:
   height: 24
@@ -432,7 +432,7 @@ Compare a fixed 0 W origin, the visible midpoint, and a live origin with blue be
 ![Fixed, percentage and live Baseline origins, including blue and green side colors](images/examples/baseline.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Baseline Origins and Side Colors
 layout: { label: { position: above } }
 scale:
@@ -480,7 +480,7 @@ views:
     path: paint-libraries
     cards:
       # Intentional duplicate for demonstration: Thermal is defined by both Cards.
-      - type: custom:sensor-bar-card-plus
+      - type: custom:sensor-bar-card-overlay
         title: Card A · shared library
         entity: sensor.sbcp_examples_primary
         preset_library:
@@ -493,14 +493,14 @@ views:
                 - { pos: 70, color: '#facc15' }
                 - { pos: 100, color: '#ef4444' }
               opacity: 90
-      - type: custom:sensor-bar-card-plus
+      - type: custom:sensor-bar-card-overlay
         title: Card B · shared library
         entity: sensor.sbcp_examples_primary
         preset_library:
           paint:
             Thermal: { fill_style: solid, color: '#f97316' }
             Sunset: { fill_style: solid, color: '#a855f7' }
-      - type: custom:sensor-bar-card-plus
+      - type: custom:sensor-bar-card-overlay
         title: Consumer · unique preset
         entity: sensor.sbcp_examples_primary
         scale:
@@ -525,7 +525,7 @@ A selected preset supplies all six Paint properties, using standard defaults for
 This example uses separate Above and Below Paint and makes the Below layer translucent. Opacity affects only that Baseline layer; labels and markers remain fully opaque.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entity: sensor.grid_power
 scale:
   min: { fixed: -3000 }
@@ -565,7 +565,7 @@ reading strictly violates its threshold.
 A shared Target threshold can be used for both directions, or each direction can define its own threshold and marker. This example uses independent limits. Paint activates only on strict violation; at equality neither layer is active. In Fill mode, only the occupied/revealed region intersecting the violating side is painted. In Needle mode, only the interval from threshold to current reading is painted.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 entity: sensor.grid_power
 scale:
   min: { fixed: -3000 }
@@ -676,7 +676,7 @@ This six-room dashboard uses card-level Peak/Floor settings, so every temperatur
 ![Room Temps, 7-day Peak/Floor and Humidity](images/examples/extrema-room-temp.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Room Temp + 7 Day Rolling Min/Max + Humidity
 entities:
   - entity: sensor.keuken_temperature
@@ -776,7 +776,7 @@ Four rows read the attributes `min_temp`, `max_temp`, `temperature`, and `curren
 The Scale is fixed at 4–36 °C. The temperature-based `band_gradient` segments cover 5–40 °C and keep their temperature colors if the Scale bounds later become dynamic. This example needs only the climate entity and its supported attributes; it does not require template sensors or additional helper entities.
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: DAIKIN · ONE ENTITY, SEVEN ATTRIBUTES
 entities:
   - entity: climate.daikin_living_room_temperature
@@ -884,7 +884,7 @@ Use Hero for a prominent battery reading, with a simple cyan reveal fill. Choose
 ![Hero battery percentage reading with a cyan reveal fill](images/examples/home-battery.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Home Battery
 layout:
   label: { position: hero }
@@ -906,7 +906,7 @@ This uses the same Gradient palette and blue exceeded paint as the comparisons. 
 ![House power with a Target limit and blue fill above the limit](images/examples/house-power.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: House Power
 layout: { label: { position: above } }
 scale:
@@ -936,7 +936,7 @@ Baseline shows how far the reading lies above or below a live reference, with th
 ![Power relative to a live Baseline, with a Reference Pin and an independent Now label](images/examples/power-reference.png)
 
 ```yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Power Against Reference
 layout: { label: { position: above } }
 scale:

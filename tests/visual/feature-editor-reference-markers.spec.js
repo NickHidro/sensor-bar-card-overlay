@@ -5,9 +5,9 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mount(page, source, width, empty = false) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({width,empty}) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
-    const config = empty ? { type:'custom:sensor-bar-card-plus-feature' } : { type:'custom:sensor-bar-card-plus-feature', future:true,
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
+    const config = empty ? { type:'custom:sensor-bar-card-overlay-feature' } : { type:'custom:sensor-bar-card-overlay-feature', future:true,
       markers:[{ at:25, show_marker:false, shape:'pin', lane:'above', direction:'outward', color:'var(--accent-color)', future:{keep:true}, label:{show:true,text:'Reference energy',entity:'sensor.label',decimal:1,show_value:true,show_unit:true,future:{keep:true}} },
         { at:{entity:'sensor.reference',value:50,future:{keep:true}}, shape:'arrow', future:{keep:true}, label:{show:true,text:'Other',entity:'sensor.other'} },
         { at:'75%', lane:'above', shape:'diamond', future:{keep:true} }],
@@ -18,7 +18,7 @@ async function mount(page, source, width, empty = false) {
     editor.setConfig(config);editor.context={entity_id:'sensor.parent'};editor.hass={states:{}};
     document.querySelector('#mount').style.width=`${width}px`;document.querySelector('#mount').append(editor);await editor.updateComplete;
   },{width,empty});
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await expandFeatureGroups(editor);
   return editor;
 }
@@ -89,7 +89,7 @@ for(const source of ['src','dist']) test(`Feature Reference markers (${source}):
   const value=field(row,'fixed');await value.evaluate(el=>{el.focus();el.select();});await value.press('Backspace');expect((await saved(editor)).markers[0].at).toEqual({fixed:50});
   await value.press('Tab');expect((await saved(editor)).markers[0].at).toBeNull();
   const oldId=await row.getAttribute('data-marker-ui-id');
-  await editor.evaluate(async el=>{el.setConfig({type:'custom:sensor-bar-card-plus-feature',markers:[{at:'35%',label:{text:'Foreign'}}]});await el.updateComplete;});
+  await editor.evaluate(async el=>{el.setConfig({type:'custom:sensor-bar-card-overlay-feature',markers:[{at:'35%',label:{text:'Foreign'}}]});await el.updateComplete;});
   expect(await row.getAttribute('data-marker-ui-id')).not.toBe(oldId);await expect(row).toHaveAttribute('data-expanded','false');
   await row.getByRole('button',{name:/Reference marker 1/}).press('Enter');await expect(row).toHaveAttribute('data-expanded','true');await expect(row.getByRole('button',{name:/Reference marker 1/})).toBeFocused();
   await expect(field(row,'label-text')).toHaveValue('Foreign');await expect(field(row,'fixed')).toHaveValue('35%');

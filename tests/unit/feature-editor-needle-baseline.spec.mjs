@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { loadCardClass } from '../support/load-card-class.cjs';
-const type = 'custom:sensor-bar-card-plus-feature', root = { type: 'card' };
+const type = 'custom:sensor-bar-card-overlay-feature', root = { type: 'card' };
 const metadata = () => ({ future: { list: [1, undefined, { keep: true }], unset: undefined }, extra: undefined });
 const raw = () => ({ type, ...metadata(), color_mode: 'gradient', target: { at: '80%', unknown: true }, peak: { enabled: true }, floor: { enabled: true }, markers: [{ at: 25, extra: true }],
   scale: { min: 0, max: 100 },

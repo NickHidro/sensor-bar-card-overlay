@@ -5,9 +5,9 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mount(page, source, style, width) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ style, width }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
-    const config = { type: 'custom:sensor-bar-card-plus-feature', extra: { keep: true }, target: { at: '80%' }, bar: {
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', extra: { keep: true }, target: { at: '80%' }, bar: {
       fill_style: style, animated: false, extra: { keep: true },
       segments: [{ from: '60%', to: '100%', color: '#123456', metadata: { keep: [1, 2] } }, { from: 0, to: 40, color: '#abcdef', flag: true }],
       gradient_stops: [{ pos: '80%', color: 'red', metadata: { keep: [1, 2] } }, { pos: 0, color: '#abcdef', flag: true }],
@@ -20,7 +20,7 @@ async function mount(page, source, style, width) {
     document.querySelector('#mount').style.width = `${width}px`; document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { style, width });
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await expandFeatureGroups(editor);
   return editor;
 }

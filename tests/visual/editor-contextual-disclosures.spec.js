@@ -16,7 +16,7 @@ function configFor(host) {
     baseline: { at: '30%', above: paint('gradient'), below: paint('bands') },
     target: { at: '70%', when_above: paint('soft_bands'), when_below: paint('band_gradient') },
   };
-  if (host === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+  if (host === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
   else config.entities = ['sensor.a'];
   return config;
 }
@@ -24,7 +24,7 @@ function configFor(host) {
 async function mount(page, host, source, config = configFor(host)) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, config }) => {
-    const tag = host === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = host === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     window.__disclosureConfig = structuredClone(config);
@@ -39,7 +39,7 @@ async function mount(page, host, source, config = configFor(host)) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host, config });
-  return page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 
 async function expectPalette(editor, detailsId, groupPrefix, fillStyle) {

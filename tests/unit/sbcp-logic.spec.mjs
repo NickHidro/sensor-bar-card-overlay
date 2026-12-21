@@ -104,7 +104,7 @@ function createTrackedRow(elements, dataset = {}) {
   };
 }
 
-describe('Sensor Bar Card Plus logic', () => {
+describe('Sensor Bar Card Overlay logic', () => {
   it('selects adaptive Reveal Fill transition durations from normalized geometry', () => {
     const card = createCard();
     const duration = (from, to) => card._getRevealTransitionDuration(
@@ -6287,7 +6287,7 @@ describe('Sensor Bar Card Plus logic', () => {
   });
 
   it('validates the heritage dashboard YAML', () => {
-    const heritagePath = new URL('../../examples/dashboards/sensor-bar-card-plus-heritage.yaml', import.meta.url);
+    const heritagePath = new URL('../../examples/dashboards/sensor-bar-card-overlay-heritage.yaml', import.meta.url);
 
     expect(() => {
       execFileSync('ruby', ['-e', 'require "yaml"; YAML.load_file(ARGV[0])', heritagePath.pathname], {

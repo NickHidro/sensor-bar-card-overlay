@@ -5,8 +5,8 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mount(page, style) {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async style => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({ entities: [{ entity: 'sensor.a' }], bar: { fill_style: style,
       segments: [{ from: '0%', to: '50%', color: '#123456' }],
       gradient_stops: [{ pos: 0, color: 'red' }, { pos: 60, color: '#123456' }],
@@ -15,7 +15,7 @@ async function mount(page, style) {
     document.querySelector('#mount').style.width = '360px';
     document.querySelector('#mount').append(editor);
   }, style);
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 for (const [style, group] of [['bands', 'segments'], ['gradient', 'gradient-stops']]) {
   test(`standalone ${group} root/override appearance and draft focus`, async ({ page }) => {

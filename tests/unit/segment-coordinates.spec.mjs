@@ -14,7 +14,7 @@ const negativeRanges = [[0, 37.5], [37.5, 62.5], [62.5, 100]];
 const ranges = (card, row, min, max) => card._getSegmentsForRendering(row, min, max)
   .map(segment => [segment.from, segment.to]);
 const negativeConfig = (bar = {}) => ({
-  type: 'custom:sensor-bar-card-plus',
+  type: 'custom:sensor-bar-card-overlay',
   entities: [{
     entity,
     scale: { min: -20, max: 20 },

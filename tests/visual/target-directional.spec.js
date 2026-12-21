@@ -3,7 +3,7 @@ const { mount, openTarget } = require('./target-test-utils.cjs');
 
 const saved = page => page.evaluate(() => window.__targetConfig);
 const setStates = (page, states) => page.evaluate(states => {
-  const runtime = document.querySelector('sensor-bar-card-plus, sensor-bar-card-plus-feature');
+  const runtime = document.querySelector('sensor-bar-card-overlay, sensor-bar-card-overlay-feature');
   window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states, ...states } };
   runtime.hass = window.__targetHass;
 }, states);

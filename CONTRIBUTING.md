@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Sensor Bar Card Plus. For user-facing behavior and YAML options, see the [README](README.md) and [configuration reference](docs/configuration.md).
+Thanks for helping improve Sensor Bar Card Overlay. For user-facing behavior and YAML options, see the [README](README.md) and [configuration reference](docs/configuration.md).
 
 ## Development setup
 
@@ -13,7 +13,7 @@ npx playwright install chromium
 
 ## Source and generated bundles
 
-Implement card changes in `src/`. `npm run build` uses three independent esbuild builds to generate the tracked, self-contained ESM artifacts `dist/sensor-bar-card-plus.js`, `dist/sensor-bar-card-plus-editor.js` and `dist/sensor-bar-card-plus-seasonal.js`. Install all three in the same directory; register only the core as a Home Assistant JavaScript Module resource. Card and Card Feature runtimes load immediately. Their async `getConfigElement()` factories share one lazy editor companion and return fresh editor instances. The third companion owns optional rendering and is requested only when the core decides it applies. When source or build inputs change, regenerate and include all three files. Do not edit generated bundles by hand.
+Implement card changes in `src/`. `npm run build` uses three independent esbuild builds to generate the tracked, self-contained ESM artifacts `dist/sensor-bar-card-overlay.js`, `dist/sensor-bar-card-overlay-editor.js` and `dist/sensor-bar-card-overlay-seasonal.js`. Install all three in the same directory; register only the core as a Home Assistant JavaScript Module resource. Card and Card Feature runtimes load immediately. Their async `getConfigElement()` factories share one lazy editor companion and return fresh editor instances. The third companion owns optional rendering and is requested only when the core decides it applies. When source or build inputs change, regenerate and include all three files. Do not edit generated bundles by hand.
 
 The build retains ES2018 lowering while preserving native dynamic import and `import.meta`. A deterministic distribution-wide identity hashes source, build script, package metadata, lockfile and esbuild version/options, excluding checkout paths. Companions export that identity without registering elements; the third companion also exports a companion API version and a session factory. The core imports each fixed companion filename relative to its own module URL with a SHA-256 of that companion's final bytes used as the `sbcp_build` cache-busting query key. It does not hash fetched bytes at runtime; integrity relies on the companion's exported deterministic build identity matching the core plus contract, runtime-ownership and editor-tag preflight checks. An explicit failed companion attempt can retry once using `sbcp_retry=1`; further failures require refresh. Editor failure leaves display and optional companion rendering available; third-companion failure leaves display and the Visual Editor available.
 
@@ -26,7 +26,7 @@ npm run verify-dist
 
 For source-mode browser development, run `node tests/visual/server.cjs` and open `http://127.0.0.1:4173/tests/visual/fixtures/harness.html`. The server supplies a current source fingerprint to the common companion loader and both companions, with distinct provenance from production. Refresh after source edits; a changed companion cannot be accepted by an older source runtime. Raw source files served without these development defines cannot load companions. Add `?source=dist` to test the installed production trio. For development in Home Assistant, copy all three built files to the same development directory and register only that directory's core module.
 
-Do not load regular and development SBCP resources together. The first registered runtime wins; unproven or mixed editor ownership fails with a refresh/conflict message. Custom elements cannot be replaced within a page. On manual upgrade, replace both companion files first, then the core, and refresh Home Assistant. Home Assistant Marketplace uses the `sensor-bar-card-plus.js` release asset as its Dashboard resource and installs the companion `sensor-bar-card-plus-editor.js` and `sensor-bar-card-plus-seasonal.js` alongside it; keep all three files in the release assets. The core requests the third companion only when a feature that uses it is active, so ordinary use does not download it. Fixed filenames need no stale-hash cleanup.
+Do not load regular and development SBCP resources together. The first registered runtime wins; unproven or mixed editor ownership fails with a refresh/conflict message. Custom elements cannot be replaced within a page. On manual upgrade, replace both companion files first, then the core, and refresh Home Assistant. Home Assistant Marketplace uses the `sensor-bar-card-overlay.js` release asset as its Dashboard resource and installs the companion `sensor-bar-card-overlay-editor.js` and `sensor-bar-card-overlay-seasonal.js` alongside it; keep all three files in the release assets. The core requests the third companion only when a feature that uses it is active, so ordinary use does not download it. Fixed filenames need no stale-hash cleanup.
 
 ## Tests and validation
 
@@ -81,10 +81,10 @@ Permanent release-management rules:
 
 The Home Assistant YAML fixtures and their shared helpers are under `examples/`:
 
-- `examples/dashboards/sensor-bar-card-plus-playground.yaml` is the interactive feature and QA playground.
-- `examples/dashboards/sensor-bar-card-plus-screenshots.yaml` is the screenshot board for curated documentation captures and visual review.
-- `examples/dashboards/sensor-bar-card-plus-recipes.yaml` collects the practical recipe cards listed in the [recipe catalogue](examples/recipes/README.md).
-- `examples/dashboards/sensor-bar-card-plus-heritage.yaml` compares legacy and structured configuration for compatibility.
+- `examples/dashboards/sensor-bar-card-overlay-playground.yaml` is the interactive feature and QA playground.
+- `examples/dashboards/sensor-bar-card-overlay-screenshots.yaml` is the screenshot board for curated documentation captures and visual review.
+- `examples/dashboards/sensor-bar-card-overlay-recipes.yaml` collects the practical recipe cards listed in the [recipe catalogue](examples/recipes/README.md).
+- `examples/dashboards/sensor-bar-card-overlay-heritage.yaml` compares legacy and structured configuration for compatibility.
 - `examples/packages/sensor_bar_card_plus_playground_package.yaml` supplies the template sensors and helpers used by the dashboards.
 
 These fixtures have separate roles. Keep broad interactive exploration, curated captures, practical recipes, and compatibility demonstrations distinct.

@@ -312,7 +312,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Card row', 'F
       const classes = loadCardClass({ source });
       const row = host === 'Card row';
       const config = host === 'Feature'
-        ? { type: 'custom:sensor-bar-card-plus-feature', bar: null, extra: { keep: true } }
+        ? { type: 'custom:sensor-bar-card-overlay-feature', bar: null, extra: { keep: true } }
         : { entities: [{ entity: 'sensor.power', ...(row ? { bar: null, extra: true } : {}) }, { entity: 'sensor.other' }],
           bar: row ? { fill_style: 'bands', color: '#112233', solid_fill: false, future: true } : null, extra: { keep: true } };
       const original = structuredClone(config);

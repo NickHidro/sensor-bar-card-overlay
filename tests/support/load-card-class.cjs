@@ -175,8 +175,8 @@ function createShadowRoot() {
 }
 
 function getCardClassBundles(options = {}) {
-  const sourcePath = path.resolve(__dirname, '../../src/sensor-bar-card-plus.js');
-  const distPath = path.resolve(__dirname, '../../dist/sensor-bar-card-plus.js');
+  const sourcePath = path.resolve(__dirname, '../../src/sensor-bar-card-overlay.js');
+  const distPath = path.resolve(__dirname, '../../dist/sensor-bar-card-overlay.js');
   const filePath = options.source === 'dist' ? distPath : sourcePath;
   const cacheKey = options.source === 'dist' ? 'dist' : 'src';
   let bundles = bundledSourceCache.get(cacheKey);
@@ -190,7 +190,7 @@ function getCardClassBundles(options = {}) {
       bundle: true, format: 'iife', platform: 'browser', target: ['es2018'],
       ...(globalName ? { globalName } : {}),
       define: {
-        'import.meta.url': JSON.stringify('https://unit.test/sensor-bar-card-plus.js'),
+        'import.meta.url': JSON.stringify('https://unit.test/sensor-bar-card-overlay.js'),
         __SBCP_BUILD_ID__: JSON.stringify('unit-fixture'),
         __SBCP_EDITOR_DIGEST__: JSON.stringify('unit-fixture'),
         __SBCP_SEASONAL_DIGEST__: JSON.stringify('unit-fixture'),
@@ -199,8 +199,8 @@ function getCardClassBundles(options = {}) {
     }).outputFiles[0].text;
     bundles = {
       core: bundle(filePath).replace(/\bimport\(/g, '__loadCompanion('),
-      editor: bundle(path.join(path.dirname(filePath), 'sensor-bar-card-plus-editor.js'), '__editorCompanion'),
-      seasonal: bundle(path.join(path.dirname(filePath), 'sensor-bar-card-plus-seasonal.js'), '__seasonalCompanion'),
+      editor: bundle(path.join(path.dirname(filePath), 'sensor-bar-card-overlay-editor.js'), '__editorCompanion'),
+      seasonal: bundle(path.join(path.dirname(filePath), 'sensor-bar-card-overlay-seasonal.js'), '__seasonalCompanion'),
     };
     bundledSourceCache.set(cacheKey, bundles);
   }
@@ -269,7 +269,7 @@ function loadCardClass(options = {}) {
 
   vm.runInNewContext(bundles.editor, sandbox, { filename: 'editor-behavior-fixture.js' });
   vm.runInNewContext(bundles.seasonal, sandbox, { filename: 'seasonal-behavior-fixture.js' });
-  sandbox.__loadCompanion = async (url) => String(url).includes('sensor-bar-card-plus-seasonal.js')
+  sandbox.__loadCompanion = async (url) => String(url).includes('sensor-bar-card-overlay-seasonal.js')
     ? sandbox.__seasonalCompanion
     : sandbox.__editorCompanion;
   vm.runInNewContext(bundles.core, sandbox, { filename: filePath });
@@ -280,9 +280,9 @@ function loadCardClass(options = {}) {
     registry.set('ha-icon-picker', class extends sandbox.HTMLElement {});
   }
   return {
-    card: sandbox.customElements.get('sensor-bar-card-plus'),
+    card: sandbox.customElements.get('sensor-bar-card-overlay'),
     editor: sandbox.__editorCompanion.SensorBarCardPlusEditor,
-    feature: sandbox.customElements.get('sensor-bar-card-plus-feature'),
+    feature: sandbox.customElements.get('sensor-bar-card-overlay-feature'),
     featureEditor: sandbox.__editorCompanion.SensorBarCardPlusFeatureEditor,
     customCards: sandbox.window.customCards,
     customCardFeatures: sandbox.window.customCardFeatures,

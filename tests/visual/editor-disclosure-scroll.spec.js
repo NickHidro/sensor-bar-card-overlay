@@ -3,7 +3,7 @@ const { test, expect } = require('./visual-test.cjs');
 async function mount(page, host, source) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host }) => {
-    const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const segments = Array.from({ length: 12 }, (_, index) => ({
@@ -13,7 +13,7 @@ async function mount(page, host, source) {
     }));
     const config = { bar: { fill_style: 'band_gradient', segments } };
     if (host === 'Card') config.entities = ['sensor.power'];
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     window.__disclosureEvents = 0;
     editor.addEventListener('config-changed', () => { window.__disclosureEvents += 1; });
     editor.setConfig(config);
@@ -28,7 +28,7 @@ async function mount(page, host, source) {
     mount.append(before, editor, after);
     await editor.updateComplete;
   }, { host });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 
 async function toggleWithoutMoving(toggle, expanded, keyboard = false) {

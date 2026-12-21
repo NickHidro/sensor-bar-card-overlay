@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const names = [
-  'sensor-bar-card-plus.js',
-  'sensor-bar-card-plus-editor.js',
-  'sensor-bar-card-plus-seasonal.js',
+  'sensor-bar-card-overlay.js',
+  'sensor-bar-card-overlay-editor.js',
+  'sensor-bar-card-overlay-seasonal.js',
 ];
 
 it('keeps build identity and all artifacts invariant to root and nested source metadata', () => {
@@ -113,7 +113,7 @@ it('builds an exact deterministic ESM trio, fingerprints same-version inputs, an
       expect(fs.readdirSync(temporaryDirectory)).toEqual([]);
       fs.writeFileSync(filename, bytes);
     }
-    for (const unexpected of ['sensor-bar-card-plus-editor-oldhash.js', 'sensor-bar-card-plus-manifest.json', 'chunk-oldhash.js', 'chunks/editor.js']) {
+    for (const unexpected of ['sensor-bar-card-overlay-editor-oldhash.js', 'sensor-bar-card-overlay-manifest.json', 'chunk-oldhash.js', 'chunks/editor.js']) {
       const filename = path.join(dist, unexpected);
       fs.mkdirSync(path.dirname(filename), { recursive: true }); fs.writeFileSync(filename, 'unexpected');
       verify(1); expect(fs.readFileSync(filename, 'utf8')).toBe('unexpected'); fs.unlinkSync(filename);

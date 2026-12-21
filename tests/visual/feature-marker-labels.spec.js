@@ -2,7 +2,7 @@ const { test, expect } = require('./visual-test.cjs');
 const { PNG } = require('playwright-core/lib/utilsBundle');
 const state = (value, unit = 'W') => ({ state: String(value), attributes: { unit_of_measurement: unit } });
 const entity = 'sensor.power';
-const feature = page => page.locator('sensor-bar-card-plus-feature').first();
+const feature = page => page.locator('sensor-bar-card-overlay-feature').first();
 const label = (page, id) => feature(page).locator(`.compact-marker-label[data-marker-id="${id}"]`);
 const textOnly = text => ({ show: true, text, show_value: false, show_unit: false });
 const frames = async page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));

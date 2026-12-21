@@ -61,7 +61,7 @@ test('none suppresses inherited tap and explicit action fields are preserved in 
 
 test('setConfig adds and updates actions on the existing rendered rows', async ({ page }) => {
   await render(page, { entities: [{ entity: 'sensor.room' }, { entity: 'sensor.outside' }] });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const row = entity => page.locator(`.row[data-entity="${entity}"]`);
 
   await card.evaluate(element => element.setConfig({
@@ -94,11 +94,11 @@ test('disconnecting and reconnecting the same card restores actions without dupl
   });
   await page.evaluate(() => {
     window.__rowActionDispatches = [];
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', event => {
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', event => {
       window.__rowActionDispatches.push(event.detail);
     });
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
 
   for (let cycle = 0; cycle < 3; cycle += 1) {
     await card.evaluate(element => { const parent = element.parentElement; element.remove(); parent.append(element); });
@@ -118,7 +118,7 @@ test('reconnection preserves hold and double-tap gestures', async ({ page }) => 
     double_tap_action: { action: 'navigate', navigation_path: '/lovelace/double' },
     entity: 'sensor.room',
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   await card.evaluate(element => { const parent = element.parentElement; element.remove(); parent.append(element); });
   const row = page.locator('.row[data-entity="sensor.room"]');
 
@@ -171,7 +171,7 @@ test('a held mouse gesture emits only hold after release and its click window', 
   });
   await page.evaluate(() => {
     window.__rowActions = [];
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', event => {
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', event => {
       window.__rowActions.push(event.detail.action);
     });
   });
@@ -207,7 +207,7 @@ test('hold none consumes inherited and row-overridden long presses without disab
       },
     });
     window.__rowActions = [];
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', event => {
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', event => {
       window.__rowActions.push(event.detail);
     });
   });
@@ -239,7 +239,7 @@ test('an omitted hold action still consumes a long press', async ({ page }) => {
   await render(page, { entity: 'sensor.room', tap_action: { action: 'more-info' } });
   await page.evaluate(() => {
     window.__rowActions = [];
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', event => {
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', event => {
       window.__rowActions.push(event.detail.action);
     });
   });
@@ -262,11 +262,11 @@ test('the same card instance uses updated card and row actions without duplicate
   });
   await page.evaluate(() => {
     window.__rowActions = [];
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', event => {
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', event => {
       window.__rowActions.push(event.detail);
     });
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const clickEntity = entity => page.locator(`.row[data-entity="${entity}"]`).click();
 
   await clickEntity('sensor.room');
@@ -359,7 +359,7 @@ test('reconfiguration cancels an unresolved single tap from the previous row DOM
   });
   await page.locator('.row[data-entity="sensor.room"]').click();
   await page.evaluate(() => {
-    document.querySelector('sensor-bar-card-plus').setConfig({ entity: 'sensor.room', tap_action: { action: 'toggle' } });
+    document.querySelector('sensor-bar-card-overlay').setConfig({ entity: 'sensor.room', tap_action: { action: 'toggle' } });
   });
   await page.waitForTimeout(500);
   expect(await lastAction(page)).toBeNull();

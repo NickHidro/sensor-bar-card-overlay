@@ -19,7 +19,7 @@ async function openTarget(editor, scope = 'Card', parts = ['shared', 'appearance
 async function mount(page, source, host, config = {}, value = 80, width = 240, presets = null) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, config, value, width, presets }) => {
-    const tag = host === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = host === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement(), runtime = document.createElement(tag);
     const initial = { type: `custom:${tag}`, bar: { animated: false }, future: { keep: true },
@@ -32,7 +32,7 @@ async function mount(page, source, host, config = {}, value = 80, width = 240, p
     window.__targetHass = { states: { 'sensor.power': { state: String(value), attributes: {} }, 'sensor.goal': { state: '60', attributes: { limit: 60 } } },
       ...(presets ? { connection: {
         connected: true,
-        sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: presets } }] }] }),
+        sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: presets } }] }] }),
         subscribeEvents: async () => () => {}, addEventListener() {}, removeEventListener() {},
       } } : {}) };
     window.__replaceTarget = config => {
@@ -50,7 +50,7 @@ async function mount(page, source, host, config = {}, value = 80, width = 240, p
     editor.hass = window.__targetHass;
     await editor.updateComplete; await runtime.updateComplete;
   }, { host, config, value, width, presets });
-  return { editor: page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor'),
-    runtime: page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus') };
+  return { editor: page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor'),
+    runtime: page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay') };
 }
 module.exports = { openTarget, mount };

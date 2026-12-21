@@ -4,7 +4,7 @@ const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
 async function mount(page, source, host, config = {}) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, config }) => {
-    const runtimeTag = host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const runtimeTag = host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(runtimeTag);
     const editor = await customElements.get(runtimeTag).getConfigElement();
     window.__numericEvents = [];
@@ -12,11 +12,11 @@ async function mount(page, source, host, config = {}) {
       window.__numericEvents.push(structuredClone(event.detail.config));
       editor.setConfig(event.detail.config);
     });
-    editor.setConfig({ ...config, ...(host === 'feature' ? { type: 'custom:sensor-bar-card-plus-feature' } : { entities: ['sensor.a'] }) });
+    editor.setConfig({ ...config, ...(host === 'feature' ? { type: 'custom:sensor-bar-card-overlay-feature' } : { entities: ['sensor.a'] }) });
     editor.context = { entity_id: 'sensor.a' }; editor.hass = { states: {} };
     document.querySelector('#mount').append(editor); await editor.updateComplete;
   }, { host, config });
-  return page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 const saved = editor => editor.evaluate(el => structuredClone(el._draftConfig ?? el._config));
 

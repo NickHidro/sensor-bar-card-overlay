@@ -4,9 +4,9 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mount(page, source = 'src', width = 360, nested = false) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({width,nested}) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
-    const config = { type:'custom:sensor-bar-card-plus-feature', bar:{fill_style:'bands',animated:false,segments:[{from:0,color:'red'},{from:50,color:'orange'}],gradient_stops:[{pos:0,color:'#abc'}]},
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
+    const config = { type:'custom:sensor-bar-card-overlay-feature', bar:{fill_style:'bands',animated:false,segments:[{from:0,color:'red'},{from:50,color:'orange'}],gradient_stops:[{pos:0,color:'#abc'}]},
       target:{at:'75%',label:{show:true,text:'Limit'}},baseline:{at:{percent:35,future:true}},peak:{enabled:true},floor:{enabled:true},markers:[{at:25,label:{text:'First'}},{at:'75%'}],future:{keep:true,unset:undefined} };
     window.__uxEvents=[];window.__uxOriginal=structuredClone(config);
     editor.addEventListener('config-changed',e=>{window.__uxEvents.push(structuredClone(e.detail.config));editor.setConfig(e.detail.config);});
@@ -16,7 +16,7 @@ async function mount(page, source = 'src', width = 360, nested = false) {
     const before=document.createElement('div');before.style.height='850px';host.append(before,editor);
     const after=document.createElement('div');after.style.height='1200px';host.append(after);await editor.updateComplete;
   },{width,nested});
-  return page.locator('sensor-bar-card-plus-feature-editor');
+  return page.locator('sensor-bar-card-overlay-feature-editor');
 }
 async function openReferences(editor) {
   const group=editor.locator('#card-group-generic-markers');
@@ -45,7 +45,7 @@ for(const source of ['src','dist'])for(const nested of [false,true])test(`Refere
 for(const source of ['src','dist'])for(const width of [360,240])test(`Canonical Feature UX ${source} ${width}px: filtered order, summaries, disclosures, edit/echo and containment`,async({page})=>{
  const editor=await mount(page,source,width);
  const canonical=await editor.evaluate(el=>{
-  const standalone=document.createElement('sensor-bar-card-plus-editor');standalone.setConfig({...el._config,type:'custom:sensor-bar-card-plus',entities:['sensor.parent']});document.querySelector('#mount').append(standalone);
+  const standalone=document.createElement('sensor-bar-card-overlay-editor');standalone.setConfig({...el._config,type:'custom:sensor-bar-card-overlay',entities:['sensor.parent']});document.querySelector('#mount').append(standalone);
   const headings=root=>Array.from(root.querySelectorAll('.editor > .section > .section-head > h3')).map(n=>n.textContent.trim());
   const groups=root=>Array.from(root.querySelectorAll('.card-subgroup')).map(n=>{const ancestors=[];let parent=n.parentElement.closest('.card-subgroup');while(parent){ancestors.unshift(parent.dataset.group);parent=parent.parentElement.closest('.card-subgroup');}return{group:n.dataset.group,title:n.querySelector('.override-group-title').textContent,summary:n.querySelector('.override-group-summary').textContent,ancestors,paintAncestor:n.closest('details.paint-editor')?.id??null};});
   const paintEditors=Array.from(el.shadowRoot.querySelectorAll('details.paint-editor')).map(paint=>({id:paint.id,parentGroup:paint.closest('.card-subgroup')?.dataset.group??null,parentSection:paint.closest('.section')?.querySelector(':scope > .section-head > h3')?.textContent.trim()??null}));

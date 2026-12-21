@@ -46,16 +46,16 @@ export class SensorBarCardPlusFeature extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { type: 'custom:sensor-bar-card-plus-feature' };
+    return { type: 'custom:sensor-bar-card-overlay-feature' };
   }
 
   static async getConfigElement() {
-    return createConfigEditor('sensor-bar-card-plus-feature-editor');
+    return createConfigEditor('sensor-bar-card-overlay-feature-editor');
   }
 
   setConfig(config) {
     if (!config || typeof config !== 'object' || Array.isArray(config)) {
-      throw new Error('Invalid Sensor Bar Card Plus feature configuration');
+      throw new Error('Invalid Sensor Bar Card Overlay feature configuration');
     }
     if (config.entities !== undefined) {
       throw new Error('The feature displays one entity; use entity instead of entities');
@@ -139,7 +139,7 @@ export class SensorBarCardPlusFeature extends HTMLElement {
       // Keep inheritance transient: never write context.entity_id into raw config.
       this._normalized = this._config ? normalizeCardConfig({
         ...this._config,
-        type: 'custom:sensor-bar-card-plus',
+        type: 'custom:sensor-bar-card-overlay',
         entity: undefined,
         entities: entity ? [{ entity, ...(this._config.attribute !== undefined ? { attribute: this._config.attribute } : {}) }] : [],
       }) : null;
@@ -333,7 +333,7 @@ export class SensorBarCardPlusFeature extends HTMLElement {
     setStyleIfChanged(this._surface, '--label-above', `${geometry.above}px`);
     setStyleIfChanged(this._surface, '--label-below', `${geometry.below}px`);
     this._syncLabels(row, status || textValue !== null);
-    const name = row?.name || this._entity || 'Sensor Bar Card Plus';
+    const name = row?.name || this._entity || 'Sensor Bar Card Overlay';
     const markerDescription = (row?.markers ?? [])
       .filter(marker => marker.visible && (marker.showMarker || marker.labelVisible))
       .map(marker => {

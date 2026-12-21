@@ -9,7 +9,7 @@ import { buildRowViewModel } from '../../src/view-model/row-view-model.js';
 const entity = 'sensor.power';
 const sensor = (value, attributes = {}, last_updated) => ({ state: String(value), attributes, last_updated });
 const hass = (value, others = {}) => ({ states: { [entity]: sensor(value), ...others } });
-function feature(config = { type: 'custom:sensor-bar-card-plus-feature' }) {
+function feature(config = { type: 'custom:sensor-bar-card-overlay-feature' }) {
   const { feature: Feature } = loadCardClass();
   const element = new Feature();
   // Unit tests exercise reconciliation; the real shadow DOM is covered in Playwright.
@@ -24,13 +24,13 @@ async function update(element, value, others = {}) {
 
 it('rejects prototype-like and malformed Feature entity IDs', () => {
   for (const entityId of ['__proto__', 'constructor', 'not.valid.id']) {
-    expect(() => feature({ type: 'custom:sensor-bar-card-plus-feature', entity: entityId }))
+    expect(() => feature({ type: 'custom:sensor-bar-card-overlay-feature', entity: entityId }))
       .toThrow(/valid entity id/);
   }
 });
 
 it('Feature reconciliation reports a conflicting preset with its normal default fallback and no authoring warning', async () => {
-  const element = feature({ type: 'custom:sensor-bar-card-plus-feature', entity,
+  const element = feature({ type: 'custom:sensor-bar-card-overlay-feature', entity,
     bar: { paint: { preset: 'Thermal', opacity: 45 } } });
   element._paintPresetRegistry = {
     status: 'ready', presets: Object.create(null), conflicts: Object.assign(Object.create(null), { Thermal: 2 }),
@@ -57,7 +57,7 @@ it.each(['Card', 'Tile Feature'])('%s applies preset opacity once to the base la
     target: { at: 80, color: '#abcdef' },
     ...(host === 'Card'
       ? { entities: [{ entity, bar: { paint: { preset: 'translucent' } } }] }
-      : { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: { preset: 'translucent' } } }),
+      : { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: { preset: 'translucent' } } }),
   };
   const original = structuredClone(raw);
   const render = (appearance, row) => buildBarRenderModel(row, appearance, { height: 30 });
@@ -121,7 +121,7 @@ it.each(['Card', 'Tile Feature'])('%s resolves Baseline presets without a Bar pr
     baseline: { at: 50, above: { paint: { preset: 'warm' } } },
     ...(host === 'Card'
       ? { entities: [{ entity }] }
-      : { type: 'custom:sensor-bar-card-plus-feature' }),
+      : { type: 'custom:sensor-bar-card-overlay-feature' }),
   };
   const registry = { status: 'ready', presets: Object.assign(Object.create(null), { warm: Object.assign(Object.create(null), {
     fill_style: 'solid', color: '#ff5500', opacity: 35,
@@ -260,10 +260,10 @@ describe('native feature registration', () => {
     expect(classes.card).toBeTypeOf('function');
     expect(classes.editor).toBeTypeOf('function');
     expect(classes.feature).toBeTypeOf('function');
-    expect(classes.feature.getStubConfig()).toEqual({ type: 'custom:sensor-bar-card-plus-feature' });
+    expect(classes.feature.getStubConfig()).toEqual({ type: 'custom:sensor-bar-card-overlay-feature' });
     expect(await classes.feature.getConfigElement()).toBeInstanceOf(classes.featureEditor);
     expect(classes.customCardFeatures).toHaveLength(1);
-    expect(classes.customCardFeatures[0]).toMatchObject({ type: 'sensor-bar-card-plus-feature', name: 'Sensor Bar Card Plus' });
+    expect(classes.customCardFeatures[0]).toMatchObject({ type: 'sensor-bar-card-overlay-feature', name: 'Sensor Bar Card Overlay' });
     expect(classes.customCardFeatures[0].configurable).toBe(true);
   });
   it('allows numeric or nonnumeric parents and area context without validating the eventual entity', () => {
@@ -327,7 +327,7 @@ describe('independent input reconciliation', () => {
     it(`accepts inputs in order ${order.join(' → ')}`, async () => {
       const element = feature(null);
       for (const input of order) {
-        if (input === 'config') element.setConfig({ type: 'custom:sensor-bar-card-plus-feature' });
+        if (input === 'config') element.setConfig({ type: 'custom:sensor-bar-card-overlay-feature' });
         if (input === 'hass') element.hass = hass(42);
         if (input === 'context') element.context = { entity_id: entity };
         await element.updateComplete;
@@ -437,7 +437,7 @@ describe('independent input reconciliation', () => {
       const element = feature(config);
       element.context = { entity_id: entity };
       await update(element, 10);
-      const expected = normalizeCardConfig({ ...config, type: 'custom:sensor-bar-card-plus', entities: [{ entity }] });
+      const expected = normalizeCardConfig({ ...config, type: 'custom:sensor-bar-card-overlay', entities: [{ entity }] });
       expect(JSON.parse(JSON.stringify(element._normalized.entities[0]))).toEqual(JSON.parse(JSON.stringify(expected.entities[0])));
       expect(JSON.stringify(config)).toBe(before);
     }

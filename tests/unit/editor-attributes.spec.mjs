@@ -215,7 +215,7 @@ describe('Feature entity attributes', () => {
       const classes = loadCardClass({ source, withEntityPicker: true });
       const editor = new classes.featureEditor();
       const events = track(editor);
-      editor.setConfig({ type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.initial', attribute: 'temperature' });
+      editor.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.initial', attribute: 'temperature' });
       editor.context = { entity_id: 'sensor.parent' };
       editor.hass = { states: {} };
       await editor.updateComplete;
@@ -241,8 +241,8 @@ describe('Feature entity attributes', () => {
   }
 
   it.each([
-    [{ type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.explicit', attribute: 'custom_future' }, {}, 'sensor.explicit'],
-    [{ type: 'custom:sensor-bar-card-plus-feature', attribute: 'temperature' }, { entity_id: 'weather.forecast_home' }, 'weather.forecast_home'],
+    [{ type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.explicit', attribute: 'custom_future' }, {}, 'sensor.explicit'],
+    [{ type: 'custom:sensor-bar-card-overlay-feature', attribute: 'temperature' }, { entity_id: 'weather.forecast_home' }, 'weather.forecast_home'],
   ])('edits %s effective entity and retains its attribute on reopen and entity changes', async (config, context, effective) => {
     const { editor, events } = await featureEditor(config, context);
     const control = editor.shadowRoot.querySelector('#feature-attribute');
@@ -263,7 +263,7 @@ describe('Feature entity attributes', () => {
   });
 
   it('adds an attribute to legacy Feature Scale and Target sources without losing fallbacks', async () => {
-    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-plus-feature', min: 0, min_entity: 'sensor.min', target: 75, target_entity: 'sensor.target' });
+    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-overlay-feature', min: 0, min_entity: 'sensor.min', target: 75, target_entity: 'sensor.target' });
     const scale = editor._createSectionContext();
     scale.setSource({ type: 'card' }, 'min', 'attribute', 'lower');
     expect(editor._config.scale.min).toEqual({ fixed: 0, entity: { id: 'sensor.min', attribute: 'lower' } });
@@ -277,7 +277,7 @@ describe('Feature entity attributes', () => {
   });
 
   it('edits Feature Reference Marker position and free-text label attributes independently', async () => {
-    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-plus-feature', markers: [{
+    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-overlay-feature', markers: [{
       at: { entity: { id: 'sensor.position', attribute: 'unknown_position' } },
       label: { text: 'Static label', entity: { id: 'sensor.label', attribute: 'description' }, show_unit: false },
     }] });
@@ -298,7 +298,7 @@ describe('Feature entity attributes', () => {
   });
 
   it('keeps the direct Value fallback when adding a Feature Reference Marker entity', async () => {
-    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-plus-feature', markers: [{ at: { fixed: 50 } }] });
+    const { editor } = await featureEditor({ type: 'custom:sensor-bar-card-overlay-feature', markers: [{ at: { fixed: 50 } }] });
     const section = editor._referenceMarkersSection;
     const picker = { dataset: { kind: 'generic-marker-entity', scopeType: 'card', index: 'card', markerIndex: '0' } };
     section.handleField({ target: picker, kind: 'generic-marker-entity', value: 'weather.forecast_home' });
@@ -310,7 +310,7 @@ describe('Feature entity attributes', () => {
   });
 
   it('places the existing Feature Unit editor near Attribute and keeps a single config binding', async () => {
-    const { editor, events } = await featureEditor({ type: 'custom:sensor-bar-card-plus-feature', formatting: { unit: 'W' } }, { entity_id: 'sensor.parent' });
+    const { editor, events } = await featureEditor({ type: 'custom:sensor-bar-card-overlay-feature', formatting: { unit: 'W' } }, { entity_id: 'sensor.parent' });
     expect(editor.shadowRoot.innerHTML.indexOf('data-kind="feature-attribute"')).toBeLessThan(editor.shadowRoot.innerHTML.indexOf('data-field="formatting-unit"'));
     expect(editor.shadowRoot.innerHTML.match(/data-field="formatting-unit"/g)).toHaveLength(1);
     const unit = editor.shadowRoot.querySelector('#formatting-unit');

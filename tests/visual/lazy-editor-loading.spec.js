@@ -4,13 +4,13 @@ const path = require('path');
 const { createHash } = require('crypto');
 const { getBuildIdentity } = require('../../tools/build-dist.cjs');
 
-const editorPath = path.resolve(__dirname, '../../dist/sensor-bar-card-plus-editor.js');
-const corePath = path.resolve(__dirname, '../../dist/sensor-bar-card-plus.js');
+const editorPath = path.resolve(__dirname, '../../dist/sensor-bar-card-overlay-editor.js');
+const corePath = path.resolve(__dirname, '../../dist/sensor-bar-card-overlay.js');
 const editorBytes = fs.readFileSync(editorPath);
 const editorText = editorBytes.toString();
 const digest = createHash('sha256').update(editorBytes).digest('hex');
-const tags = ['sensor-bar-card-plus-editor', 'sensor-bar-card-plus-feature-editor'];
-const runtimeTags = ['sensor-bar-card-plus', 'sensor-bar-card-plus-feature'];
+const tags = ['sensor-bar-card-overlay-editor', 'sensor-bar-card-overlay-feature-editor'];
+const runtimeTags = ['sensor-bar-card-overlay', 'sensor-bar-card-overlay-feature'];
 
 async function emptyHarness(page) {
   await page.route('**/tests/visual/fixtures/harness.html*', route => route.fulfill({
@@ -20,10 +20,10 @@ async function emptyHarness(page) {
   await page.goto('/tests/visual/fixtures/harness.html');
 }
 
-async function boot(page, source = 'dist', coreURL = `/${source}/sensor-bar-card-plus.js`) {
+async function boot(page, source = 'dist', coreURL = `/${source}/sensor-bar-card-overlay.js`) {
   const requests = [];
   page.on('request', request => {
-    if (new URL(request.url()).pathname.endsWith('/sensor-bar-card-plus-editor.js')) requests.push(request.url());
+    if (new URL(request.url()).pathname.endsWith('/sensor-bar-card-overlay-editor.js')) requests.push(request.url());
   });
   await emptyHarness(page);
   await page.evaluate(url => import(url), coreURL);
@@ -37,7 +37,7 @@ async function state(page) {
 async function open(page, host = 'card') {
   return page.evaluate(async host => {
     try {
-      const runtime = customElements.get(host === 'card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature');
+      const runtime = customElements.get(host === 'card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature');
       const editor = await runtime.getConfigElement();
       return { tag: editor.localName };
     } catch (error) { return { error: error.message, cause: error.cause && { name: error.cause.name, message: error.cause.message } }; }
@@ -47,10 +47,10 @@ async function open(page, host = 'card') {
 async function render(page) {
   return page.evaluate(async () => {
     const hass = { states: { 'sensor.power': { state: '42', attributes: { unit_of_measurement: 'W' } } } };
-    const card = document.createElement('sensor-bar-card-plus');
+    const card = document.createElement('sensor-bar-card-overlay');
     card.setConfig({ entities: ['sensor.power'] }); card.hass = hass;
-    const feature = document.createElement('sensor-bar-card-plus-feature');
-    feature.setConfig({ type: 'custom:sensor-bar-card-plus-feature' });
+    const feature = document.createElement('sensor-bar-card-overlay-feature');
+    feature.setConfig({ type: 'custom:sensor-bar-card-overlay-feature' });
     feature.context = { entity_id: 'sensor.power' }; feature.hass = hass;
     document.querySelector('#mount').replaceChildren(card, feature);
     await feature.updateComplete;
@@ -75,7 +75,7 @@ for (const source of ['src', 'dist']) {
     expect(results.tags).toEqual(Array.from({ length: 20 }, (_, index) => tags[index % 2]));
     expect(await state(page)).toEqual([true, true]);
     const url = new URL(requests[0]);
-    expect(url.pathname).toBe(`/${source}/sensor-bar-card-plus-editor.js`);
+    expect(url.pathname).toBe(`/${source}/sensor-bar-card-overlay-editor.js`);
     expect(url.searchParams.get('sbcp_build')).toBe(source === 'dist' ? digest : `source:${getBuildIdentity()}`);
   });
 }
@@ -84,31 +84,31 @@ test('companion evaluation exports the pair without registration or discovery si
   await emptyHarness(page);
   const result = await page.evaluate(async () => {
     const before = JSON.stringify([window.customCards, window.customCardFeatures]);
-    const companion = await import('/dist/sensor-bar-card-plus-editor.js');
+    const companion = await import('/dist/sensor-bar-card-overlay-editor.js');
     return { exports: Object.keys(companion).sort(), identity: companion.buildIdentity,
       untouched: before === JSON.stringify([window.customCards, window.customCardFeatures]),
-      tags: ['sensor-bar-card-plus', 'sensor-bar-card-plus-feature', 'sensor-bar-card-plus-editor', 'sensor-bar-card-plus-feature-editor'].map(tag => !!customElements.get(tag)) };
+      tags: ['sensor-bar-card-overlay', 'sensor-bar-card-overlay-feature', 'sensor-bar-card-overlay-editor', 'sensor-bar-card-overlay-feature-editor'].map(tag => !!customElements.get(tag)) };
   });
   expect(result).toEqual({ exports: ['SensorBarCardPlusEditor', 'SensorBarCardPlusFeatureEditor', 'buildIdentity'],
     identity: getBuildIdentity(), untouched: true, tags: [false, false, false, false] });
 });
 
 test('core URL, including a nested deployment path and core cache query, determines the companion path', async ({ page }) => {
-  await page.route('**/local/community/sbcp/sensor-bar-card-plus.js?*', route => route.fulfill({ path: corePath, contentType: 'text/javascript' }));
-  await page.route('**/local/community/sbcp/sensor-bar-card-plus-editor.js?*', route => route.fulfill({ path: editorPath, contentType: 'text/javascript' }));
-  const requests = await boot(page, 'dist', '/local/community/sbcp/sensor-bar-card-plus.js?v=core-cache');
+  await page.route('**/local/community/sbcp/sensor-bar-card-overlay.js?*', route => route.fulfill({ path: corePath, contentType: 'text/javascript' }));
+  await page.route('**/local/community/sbcp/sensor-bar-card-overlay-editor.js?*', route => route.fulfill({ path: editorPath, contentType: 'text/javascript' }));
+  const requests = await boot(page, 'dist', '/local/community/sbcp/sensor-bar-card-overlay.js?v=core-cache');
   expect(await open(page)).toEqual({ tag: tags[0] });
   const origin = await page.evaluate(() => location.origin);
-  expect(requests).toEqual([`${origin}/local/community/sbcp/sensor-bar-card-plus-editor.js?sbcp_build=${digest}`]);
+  expect(requests).toEqual([`${origin}/local/community/sbcp/sensor-bar-card-overlay-editor.js?sbcp_build=${digest}`]);
 });
 
 test('same-version mismatched identity fails closed on both explicit attempts', async ({ page }) => {
-  await page.route('**/dist/sensor-bar-card-plus-editor.js?*', route => route.fulfill({
+  await page.route('**/dist/sensor-bar-card-overlay-editor.js?*', route => route.fulfill({
     contentType: 'text/javascript', body: editorText.replace(getBuildIdentity(), '0'.repeat(64)),
   }));
   const requests = await boot(page);
   for (const host of ['card', 'feature', 'card']) {
-    expect((await open(page, host)).error).toBe('Sensor Bar Card Plus was updated. Refresh Home Assistant to load the matching visual editor.');
+    expect((await open(page, host)).error).toBe('Sensor Bar Card Overlay was updated. Refresh Home Assistant to load the matching visual editor.');
     expect(await state(page)).toEqual([false, false]);
   }
   expect(requests).toHaveLength(2);
@@ -122,7 +122,7 @@ for (const index of [0, 1]) {
       await page.evaluate(async ({ tag, index, owner }) => {
         let ctor = class ForeignEditor extends HTMLElement {};
         if (owner !== 'foreign') {
-          const companion = await import('/dist/sensor-bar-card-plus-editor.js');
+          const companion = await import('/dist/sensor-bar-card-overlay-editor.js');
           ctor = index ? companion.SensorBarCardPlusFeatureEditor : companion.SensorBarCardPlusEditor;
         }
         customElements.define(tag, ctor);
@@ -137,15 +137,15 @@ for (const index of [0, 1]) {
 test('a conflicting feature editor arriving during the import cannot leave a partially registered card editor', async ({ page }) => {
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route('**/dist/sensor-bar-card-plus-editor.js?*', async route => {
+  await page.route('**/dist/sensor-bar-card-overlay-editor.js?*', async route => {
     await held; await route.fulfill({ path: editorPath, contentType: 'text/javascript' });
   });
   const requests = await boot(page);
   await page.evaluate(() => {
-    window.editorResult = customElements.get('sensor-bar-card-plus').getConfigElement().then(() => 'loaded', error => error.message);
+    window.editorResult = customElements.get('sensor-bar-card-overlay').getConfigElement().then(() => 'loaded', error => error.message);
   });
   await expect.poll(() => requests.length).toBe(1);
-  await page.evaluate(() => customElements.define('sensor-bar-card-plus-feature-editor', class extends HTMLElement {}));
+  await page.evaluate(() => customElements.define('sensor-bar-card-overlay-feature-editor', class extends HTMLElement {}));
   release();
   expect(await page.evaluate(() => window.editorResult)).toContain('resources conflict');
   expect(await state(page)).toEqual([false, true]);
@@ -154,7 +154,7 @@ test('a conflicting feature editor arriving during the import cannot leave a par
 for (const failure of ['missing', 'invalid module']) {
   test(`${failure}: failed pending load resets, a shared explicit retry uses one new cache identity and succeeds`, async ({ page }) => {
     let requestsServed = 0;
-    await page.route('**/dist/sensor-bar-card-plus-editor.js?*', route => {
+    await page.route('**/dist/sensor-bar-card-overlay-editor.js?*', route => {
       requestsServed++;
       return requestsServed === 1
         ? route.fulfill({ status: failure === 'missing' ? 404 : 200, contentType: 'text/javascript',
@@ -179,7 +179,7 @@ for (const failure of ['missing', 'invalid module']) {
 }
 
 test('persistent missing companion stops after two requests and leaves both runtimes working', async ({ page }) => {
-  await page.route('**/dist/sensor-bar-card-plus-editor.js?*', route => route.fulfill({ status: 404, body: 'Not found' }));
+  await page.route('**/dist/sensor-bar-card-overlay-editor.js?*', route => route.fulfill({ status: 404, body: 'Not found' }));
   const requests = await boot(page);
   for (let attempt = 0; attempt < 6; attempt++) expect((await open(page, attempt % 2 ? 'feature' : 'card')).error).toContain('Check connectivity');
   expect(requests).toHaveLength(2);
@@ -191,7 +191,7 @@ test('duplicate core modules preserve winning constructors and discovery and use
   const requests = await boot(page);
   expect(await page.evaluate(async runtimeTags => {
     const before = runtimeTags.map(tag => customElements.get(tag));
-    await import('/dist/sensor-bar-card-plus.js?duplicate=1');
+    await import('/dist/sensor-bar-card-overlay.js?duplicate=1');
     return { same: runtimeTags.every((tag, index) => customElements.get(tag) === before[index]),
       cards: window.customCards.length, features: window.customCardFeatures.length };
   }, runtimeTags)).toEqual({ same: true, cards: 1, features: 1 });
@@ -203,7 +203,7 @@ test('duplicate core modules preserve winning constructors and discovery and use
 for (const source of ['src', 'dist']) {
   test(`${source}: rejects the other mode's companion provenance`, async ({ page }) => {
     const sourceModule = `export { SensorBarCardPlusEditor } from '/src/editor/SensorBarCardPlusEditor.js';\nexport { SensorBarCardPlusFeatureEditor } from '/src/feature/SensorBarCardPlusFeatureEditor.js';\nexport const buildIdentity = ${JSON.stringify(`source:${getBuildIdentity()}`)};`;
-    await page.route(`**/${source}/sensor-bar-card-plus-editor.js?*`, route => route.fulfill({
+    await page.route(`**/${source}/sensor-bar-card-overlay-editor.js?*`, route => route.fulfill({
       contentType: 'text/javascript', body: source === 'src' ? editorText : sourceModule,
     }));
     await boot(page, source);
@@ -216,7 +216,7 @@ for (const source of ['src', 'dist']) {
     await open(page);
     const result = await page.evaluate(async ({ runtimeTags, tags, other }) => {
       const before = [...runtimeTags, ...tags].map(tag => customElements.get(tag));
-      await import(`/${other}/sensor-bar-card-plus.js`);
+      await import(`/${other}/sensor-bar-card-overlay.js`);
       const editor = await customElements.get(runtimeTags[1]).getConfigElement();
       return { same: [...runtimeTags, ...tags].every((tag, i) => customElements.get(tag) === before[i]), tag: editor.localName,
         cards: window.customCards.length, features: window.customCardFeatures.length };

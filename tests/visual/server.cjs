@@ -52,7 +52,7 @@ function createServer() {
         source = new URL(req.url, 'http://localhost').searchParams.get('source') === 'dist';
       } catch { /* Invalid query strings are served from source. */ }
       if (resolved.requested === '/tests/visual/fixtures/harness.html' && source) {
-        content = Buffer.from(content.toString().replace('/src/sensor-bar-card-plus.js', '/dist/sensor-bar-card-plus.js'));
+        content = Buffer.from(content.toString().replace('/src/sensor-bar-card-overlay.js', '/dist/sensor-bar-card-overlay.js'));
       }
       if (resolved.requested === '/src/companion-loader.js') {
         // Separate provenance from production; recompute so a changed source trio
@@ -68,8 +68,8 @@ function createServer() {
         const identity = `source:${getBuildIdentity()}`;
         content = Buffer.concat([Buffer.from(`const __SBCP_SEASONAL_DIGEST__ = ${JSON.stringify(identity)};\n`), content]);
       }
-      if (resolved.requested === '/src/sensor-bar-card-plus-editor.js'
-          || resolved.requested === '/src/sensor-bar-card-plus-seasonal.js') {
+      if (resolved.requested === '/src/sensor-bar-card-overlay-editor.js'
+          || resolved.requested === '/src/sensor-bar-card-overlay-seasonal.js') {
         const identity = `source:${getBuildIdentity()}`;
         content = Buffer.concat([Buffer.from(`const __SBCP_BUILD_ID__ = ${JSON.stringify(identity)};\n`), content]);
       }

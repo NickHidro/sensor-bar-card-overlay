@@ -6,9 +6,9 @@ const { buildSync, version: esbuildVersion } = require('esbuild');
 const root = path.resolve(__dirname, '..');
 const distDirectory = path.join(root, 'dist');
 const artifactNames = [
-  'sensor-bar-card-plus.js',
-  'sensor-bar-card-plus-editor.js',
-  'sensor-bar-card-plus-seasonal.js',
+  'sensor-bar-card-overlay.js',
+  'sensor-bar-card-overlay-editor.js',
+  'sensor-bar-card-overlay-seasonal.js',
 ];
 const [coreName, editorName, seasonalName] = artifactNames;
 const buildOptions = {

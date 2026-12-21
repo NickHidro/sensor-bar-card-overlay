@@ -31,7 +31,7 @@ async function mountBoth(page, source) {
 for (const source of ['src', 'dist']) {
 test(`Card and Tile Feature share live diagnostics, keyboard disclosure, recovery, and narrow wrapping (${source})`, async ({ page }) => {
   await mountBoth(page, source);
-  const hosts = [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')];
+  const hosts = [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')];
   for (const host of hosts) {
     const area = host.locator('.sbcp-messages');
     await expect(area).toBeVisible();
@@ -68,25 +68,25 @@ test(`Card and Tile Feature share live diagnostics, keyboard disclosure, recover
     expect(width.panelScroll).toBeLessThanOrEqual(width.panelClient);
   }
 
-  const initial = await page.locator('sensor-bar-card-plus .sbcp-messages').evaluate(node => ({
+  const initial = await page.locator('sensor-bar-card-overlay .sbcp-messages').evaluate(node => ({
     severities: [...node.querySelectorAll('.sbcp-message')].map(message => message.dataset.severity).sort(),
     text: [...node.querySelectorAll('.sbcp-message-explanation')].map(message => message.textContent).sort(),
   }));
-  const featureInitial = await page.locator('sensor-bar-card-plus-feature .sbcp-messages').evaluate(node => ({
+  const featureInitial = await page.locator('sensor-bar-card-overlay-feature .sbcp-messages').evaluate(node => ({
     severities: [...node.querySelectorAll('.sbcp-message')].map(message => message.dataset.severity).sort(),
     text: [...node.querySelectorAll('.sbcp-message-explanation')].map(message => message.textContent).sort(),
   }));
   expect(featureInitial).toEqual(initial);
 
-  await page.locator('sensor-bar-card-plus .sbcp-message').first().evaluate(node => { window.__messageNodeBeforeUpdate = node; });
+  await page.locator('sensor-bar-card-overlay .sbcp-message').first().evaluate(node => { window.__messageNodeBeforeUpdate = node; });
   await page.evaluate(async () => {
     const states = { 'sensor.messaging': window.__sbcpCreateState(60) };
-    document.querySelector('sensor-bar-card-plus').hass = { states };
-    const feature = document.querySelector('sensor-bar-card-plus-feature');
+    document.querySelector('sensor-bar-card-overlay').hass = { states };
+    const feature = document.querySelector('sensor-bar-card-overlay-feature');
     feature.hass = { states };
     await feature.updateComplete;
   });
-  expect(await page.locator('sensor-bar-card-plus .sbcp-message').first()
+  expect(await page.locator('sensor-bar-card-overlay .sbcp-message').first()
     .evaluate(node => node === window.__messageNodeBeforeUpdate)).toBe(true);
   for (const host of hosts) {
     await expect(host.locator('.sbcp-disclosure-toggle')).toHaveAttribute('aria-expanded', 'true');
@@ -94,8 +94,8 @@ test(`Card and Tile Feature share live diagnostics, keyboard disclosure, recover
   }
 
   await page.evaluate(async ({ validConfig }) => {
-    const card = document.querySelector('sensor-bar-card-plus');
-    const feature = document.querySelector('sensor-bar-card-plus-feature');
+    const card = document.querySelector('sensor-bar-card-overlay');
+    const feature = document.querySelector('sensor-bar-card-overlay-feature');
     card.setConfig({ ...validConfig, entities: [{ entity: 'sensor.messaging' }] });
     feature.setConfig(validConfig);
     await feature.updateComplete;
@@ -104,16 +104,16 @@ test(`Card and Tile Feature share live diagnostics, keyboard disclosure, recover
 
   await page.evaluate(async () => {
     const unavailable = { 'sensor.messaging': window.__sbcpCreateState('unavailable') };
-    document.querySelector('sensor-bar-card-plus').hass = { states: unavailable };
-    const feature = document.querySelector('sensor-bar-card-plus-feature');
+    document.querySelector('sensor-bar-card-overlay').hass = { states: unavailable };
+    const feature = document.querySelector('sensor-bar-card-overlay-feature');
     feature.hass = { states: unavailable };
     await feature.updateComplete;
   });
   for (const host of hosts) await expect(host.locator('.sbcp-messages')).toBeHidden();
 
   await page.evaluate(async ({ invalidConfig }) => {
-    const card = document.querySelector('sensor-bar-card-plus');
-    const feature = document.querySelector('sensor-bar-card-plus-feature');
+    const card = document.querySelector('sensor-bar-card-overlay');
+    const feature = document.querySelector('sensor-bar-card-overlay-feature');
     card.setConfig({ ...invalidConfig, entities: [{ entity: 'sensor.messaging' }] });
     feature.setConfig(invalidConfig);
     await feature.updateComplete;
@@ -143,9 +143,9 @@ test(`repeated entity rows retain scoped diagnostics and recover after structure
     const states = { 'sensor.shared': window.__sbcpCreateState(25, { temperature: 25, humidity: 45 }) };
     await window.__sbcpRenderCard({ width: 360, config, states });
   }, invalidConfig);
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
 
-  const scoped = await page.evaluate(() => document.querySelector('sensor-bar-card-plus')._diagnostics.warnings
+  const scoped = await page.evaluate(() => document.querySelector('sensor-bar-card-overlay')._diagnostics.warnings
     .map(({ code, path, entity }) => ({ code, path, entity })));
   expect(scoped.filter(item => item.code === 'source.invalid_entity_source')).toEqual([
     { code: 'source.invalid_entity_source', path: 'markers[0].at', entity: null },
@@ -163,7 +163,7 @@ test(`repeated entity rows retain scoped diagnostics and recover after structure
     { target: '100%', baseline: '100%' },
   ]);
 
-  await page.evaluate(() => document.querySelector('sensor-bar-card-plus').setConfig({
+  await page.evaluate(() => document.querySelector('sensor-bar-card-overlay').setConfig({
     scale: { min: 0, max: 100 },
     target: { at: 120 },
     baseline: { at: 130 },
@@ -201,8 +201,8 @@ test(`valid out-of-Scale Target and Baseline values stay quiet and clip in Card,
   }, config);
 
   const result = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
-    const feature = document.querySelector('sensor-bar-card-plus-feature');
+    const card = document.querySelector('sensor-bar-card-overlay');
+    const feature = document.querySelector('sensor-bar-card-overlay-feature');
     const outOfScaleWarnings = diagnostics => diagnostics.warnings.filter(({ code }) => (
       code === 'target.outside_scale' || code === 'baseline.outside_scale'
     ));
@@ -225,8 +225,8 @@ test(`valid out-of-Scale Target and Baseline values stay quiet and clip in Card,
   expect(result.featureWarnings).toEqual([]);
   expect(result.featureTarget).toBe(100);
   expect(result.featureBaseline).toBe(100);
-  await expect(page.locator('sensor-bar-card-plus .sbcp-messages')).toBeHidden();
-  await expect(page.locator('sensor-bar-card-plus-feature .sbcp-messages')).toBeHidden();
+  await expect(page.locator('sensor-bar-card-overlay .sbcp-messages')).toBeHidden();
+  await expect(page.locator('sensor-bar-card-overlay-feature .sbcp-messages')).toBeHidden();
 });
 }
 
@@ -238,8 +238,8 @@ test('ordinary sensor unavailability does not create a message by itself', async
     await window.__sbcpRenderCard({ config, states });
     await window.__sbcpRenderFeature({ config: {}, context: { entity_id: 'sensor.offline' }, states });
   });
-  await expect(page.locator('sensor-bar-card-plus .sbcp-messages')).toBeHidden();
-  await expect(page.locator('sensor-bar-card-plus-feature .sbcp-messages')).toBeHidden();
+  await expect(page.locator('sensor-bar-card-overlay .sbcp-messages')).toBeHidden();
+  await expect(page.locator('sensor-bar-card-overlay-feature .sbcp-messages')).toBeHidden();
 });
 
 for (const source of ['src', 'dist']) {
@@ -271,8 +271,8 @@ test(`history status messages retain severity, deduplicate, recover, and match b
     window.__historyHosts = { card, feature };
   });
 
-  const card = page.locator('sensor-bar-card-plus');
-  const feature = page.locator('sensor-bar-card-plus-feature');
+  const card = page.locator('sensor-bar-card-overlay');
+  const feature = page.locator('sensor-bar-card-overlay-feature');
   for (const host of [card, feature]) {
     const area = host.locator('.sbcp-messages');
     await expect(area).toBeVisible();
@@ -349,7 +349,7 @@ for (const source of ['src', 'dist']) {
 test(`preset messages retain invalid and missing causes and clear after registry recovery (${source})`, async ({ page }) => {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async () => {
-    let dashboard = { views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: {
+    let dashboard = { views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: {
       paint: { broken: { unsupported: true } },
     } }] }] };
     let eventCallback;
@@ -375,15 +375,15 @@ test(`preset messages retain invalid and missing causes and clear after registry
     } });
   });
 
-  const cardMessages = page.locator('sensor-bar-card-plus .sbcp-messages');
-  const featureMessages = page.locator('sensor-bar-card-plus-feature .sbcp-messages');
+  const cardMessages = page.locator('sensor-bar-card-overlay .sbcp-messages');
+  const featureMessages = page.locator('sensor-bar-card-overlay-feature .sbcp-messages');
   await expect(cardMessages).toContainText('Paint preset “broken” is invalid');
   await expect(cardMessages).toContainText('unsupported preset property');
   await expect(featureMessages).toContainText('Paint preset “missing” was not found');
   await expect(featureMessages).toContainText('Using the inherited paint');
 
   await page.evaluate(() => window.__updateMessageRegistry({ views: [{ cards: [{
-    type: 'custom:sensor-bar-card-plus', preset_library: { paint: {
+    type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {
       broken: { fill_style: 'solid', color: '#22aa66' }, missing: { fill_style: 'solid', color: '#3366aa' },
     } },
   }] }] }));
@@ -397,8 +397,8 @@ test(`multiple empty dashboard Paint libraries are valid without preset referenc
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async () => {
     const dashboard = { views: [{ cards: [
-      { type: 'custom:sensor-bar-card-plus', preset_library: { paint: {} } },
-      { type: 'vertical-stack', cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: {} } }] },
+      { type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {} } },
+      { type: 'vertical-stack', cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: {} } }] },
     ] }] };
     const connection = {
       connected: true,
@@ -411,9 +411,9 @@ test(`multiple empty dashboard Paint libraries are valid without preset referenc
       preset_library: { paint: {} }, entities: [{ entity: 'sensor.master' }],
     } });
   });
-  const area = page.locator('sensor-bar-card-plus .sbcp-messages');
+  const area = page.locator('sensor-bar-card-overlay .sbcp-messages');
   await expect(area).toBeHidden();
-  await expect.poll(() => page.locator('sensor-bar-card-plus').evaluate(element => element._paintPresetRegistry))
+  await expect.poll(() => page.locator('sensor-bar-card-overlay').evaluate(element => element._paintPresetRegistry))
     .toMatchObject({ status: 'ready', libraryCount: 2, conflicts: {} });
 });
 }

@@ -4,7 +4,7 @@ const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
 async function mount(page, host, source) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host }) => {
-    const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const segments = Array.from({ length: 12 }, (_, index) => ({
@@ -13,7 +13,7 @@ async function mount(page, host, source) {
     }));
     const config = { bar: { fill_style: 'band_gradient', segments } };
     if (host === 'Card') config.entities = ['sensor.power'];
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     editor.addEventListener('config-changed', event => editor.setConfig(event.detail.config));
     editor.setConfig(config);
     editor.hass = { states: {} };
@@ -22,7 +22,7 @@ async function mount(page, host, source) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { host });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {

@@ -83,7 +83,7 @@ for (const source of ['src', 'dist']) for (const host of ['Card', 'Entity', 'Fea
     const scope = entity ? 'entity' : 'root';
     const root = makeScope();
     const preset = { color: accent, gradient_stops: [{ pos: 0, color: 'red' }, { pos: 100, color: orange }] };
-    const config = feature ? { ...root, type: 'custom:sensor-bar-card-plus-feature' }
+    const config = feature ? { ...root, type: 'custom:sensor-bar-card-overlay-feature' }
       : { ...root, entities: [{ entity: 'sensor.power', ...(entity ? makeScope() : {}) }], preset_library: { paint: { demo: preset } } };
     const editor = await mount(page, feature ? 'feature' : 'standalone', config, { source });
     const paintFor = name => editor.locator(name === 'bar'

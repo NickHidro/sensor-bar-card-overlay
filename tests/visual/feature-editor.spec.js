@@ -2,12 +2,12 @@ const { expectEditorLayout } = require('./editor-visual-assertions.cjs');
 const { test, expect } = require('./visual-test.cjs');
 const { snapshotName } = require('./snapshot-name.cjs');
 
-const type = 'custom:sensor-bar-card-plus-feature';
+const type = 'custom:sensor-bar-card-overlay-feature';
 async function mountEditor(page, { source = 'src', width = 360, context = { entity_id: 'sensor.parent' }, config = { type } } = {}) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ width, context, config }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const Feature = customElements.get('sensor-bar-card-plus-feature');
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const Feature = customElements.get('sensor-bar-card-overlay-feature');
     const editor = await Feature.getConfigElement();
     window.__featureEditorEvents = [];
     editor.addEventListener('config-changed', event => {
@@ -21,7 +21,7 @@ async function mountEditor(page, { source = 'src', width = 360, context = { enti
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { width, context, config });
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await editor.locator('#card-paint-editor > summary').click();
   return editor;
 }
@@ -29,7 +29,7 @@ const configOf = editor => editor.evaluate(element => structuredClone(element._c
 
 for (const source of ['src', 'dist']) test(`public discovery and inherited/explicit entity UX (${source})`, async ({ page }) => {
   const editor = await mountEditor(page, { source });
-  expect(await page.evaluate(() => window.customCardFeatures.find(feature => feature.type === 'sensor-bar-card-plus-feature').configurable)).toBe(true);
+  expect(await page.evaluate(() => window.customCardFeatures.find(feature => feature.type === 'sensor-bar-card-overlay-feature').configurable)).toBe(true);
   await expect(editor.locator('#feature-entity-status')).toHaveText('Using parent card entity: sensor.parent');
   expect(await page.evaluate(() => window.__featureEditorEvents)).toHaveLength(0);
   await editor.locator('#formatting-unit').fill('W');
@@ -79,7 +79,7 @@ test('shared fields preserve raw advanced config, focused nodes and config echoe
   expect(saved.target).toEqual(config.target);
   expect(saved.future_option).toEqual(config.future_option);
   expect(saved.entity).toBeUndefined();
-  await expect(editor.locator('#title, #layout-height, [data-action="add-entity"], sensor-bar-card-plus-feature')).toHaveCount(0);
+  await expect(editor.locator('#title, #layout-height, [data-action="add-entity"], sensor-bar-card-overlay-feature')).toHaveCount(0);
 });
 
 test('Area/no-parent entity requirement and narrow layout stay usable', async ({ page }) => {

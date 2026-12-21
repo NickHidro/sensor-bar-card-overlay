@@ -13,27 +13,27 @@ const config = () => ({
 async function mountEditor(page, source, saved = config()) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async savedConfig => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.addEventListener('config-changed', event => editor.setConfig(event.detail.config));
     editor.setConfig(savedConfig);
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, saved);
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 async function reopenEditor(page, current, savedOverride) {
   const saved = savedOverride ?? await current.evaluate(editor => structuredClone(editor._draftConfig));
   await page.evaluate(async savedConfig => {
-    const current = document.querySelector('sensor-bar-card-plus-editor');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    const current = document.querySelector('sensor-bar-card-overlay-editor');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.addEventListener('config-changed', event => editor.setConfig(event.detail.config));
     editor.setConfig(savedConfig);
     current.replaceWith(editor);
     await editor.updateComplete;
   }, saved);
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 async function openGroup(editor, selector) {

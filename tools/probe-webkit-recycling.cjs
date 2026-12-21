@@ -33,7 +33,7 @@ async function main() {
       const navigationStarted = Date.now();
       try {
         await page.goto(`http://127.0.0.1:${port}/tests/visual/fixtures/harness.html?source=${source}`);
-        await page.waitForFunction(() => customElements.get('sensor-bar-card-plus'));
+        await page.waitForFunction(() => customElements.get('sensor-bar-card-overlay'));
         navigationMs.push(Date.now() - navigationStarted);
       } finally {
         await context.close();

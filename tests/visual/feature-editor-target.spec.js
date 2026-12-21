@@ -7,9 +7,9 @@ const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
 async function mount(page, source, width, percentage = false) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ width, percentage }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
-    const config = { type: 'custom:sensor-bar-card-plus-feature', future: { keep: true },
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', future: { keep: true },
       target: { at: percentage ? '70%' : { entity: 'sensor.t', value: 70, future: true }, color: 'red', shape: 'triangle', direction: 'outward',
         label: { show: true, text: 'Target energy', show_value: true, show_unit: true, precision: 1, entity: 'sensor.unsupported', future: true },
         when_exceeded: { fill_color: 'var(--accent-color)', future: true }, future: true },
@@ -20,7 +20,7 @@ async function mount(page, source, width, percentage = false) {
     editor.setConfig(config); editor.context = { entity_id: 'sensor.a' }; editor.hass = { states: {} };
     document.querySelector('#mount').style.width = `${width}px`; document.querySelector('#mount').append(editor); await editor.updateComplete;
   }, { width, percentage });
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await expandFeatureGroups(editor);
   return editor;
 }

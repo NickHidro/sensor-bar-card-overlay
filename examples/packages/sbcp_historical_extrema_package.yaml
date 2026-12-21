@@ -1,4 +1,4 @@
-# Reusable historical extrema for Sensor Bar Card Plus.
+# Reusable historical extrema for Sensor Bar Card Overlay.
 # Requires Recorder statistics on source sensors (state_class: measurement).
 # All six rooms share one period selector. Update every 5 minutes.
 # 5-minute stats for <= 7 days; hourly stats for longer periods.

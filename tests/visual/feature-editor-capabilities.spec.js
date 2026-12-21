@@ -2,12 +2,12 @@ const { expectEditorLayout } = require('./editor-visual-assertions.cjs');
 const { expandFeatureGroups } = require('./feature-editor-test-utils.cjs');
 const {test,expect}=require('./visual-test.cjs');
 const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
-const type='custom:sensor-bar-card-plus-feature';
+const type='custom:sensor-bar-card-overlay-feature';
 async function mount(page,source,width=240,{cssInputs=false}={}){
  await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
  await page.evaluate(async({width,type,cssInputs})=>{
-  await customElements.whenDefined('sensor-bar-card-plus-feature');
-  const editor=await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
+  await customElements.whenDefined('sensor-bar-card-overlay-feature');
+  const editor=await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
   const config={type,future:{keep:true,unset:undefined},scale:{min:0,max:100},bar:{animated:false,fill_style:'band_gradient',color:'#123456',solid_fill:false,needle:{show:true,color:'#abcdef',future:true},segments:[{from:0,color:'var(--success-color)',future:{keep:true}},{from:50,color:'orange',future:{keep:true}},{from:80,color:'red',future:{keep:true}}],gradient_stops:[{pos:0,color:'#123456'},{pos:100,color:'#abcdef'}],future:{keep:true}},
    baseline:{at:{percent:35,future:{keep:true}},above:{color:'var(--success-color)'},below:{color:'rgb(100, 0, 0)'},future:{keep:true}},
    target:{at:'75%',shape:'triangle',direction:'outward',color:'#abcdef',label:{show:true,text:'Limit',precision:1},when_exceeded:{fill_color:'red'},future:{keep:true}},
@@ -22,7 +22,7 @@ async function mount(page,source,width=240,{cssInputs=false}={}){
   editor.addEventListener('config-changed',e=>{window.__capabilityEvents.push(structuredClone(e.detail.config));editor.setConfig(e.detail.config);});
   editor.setConfig(config);editor.context={entity_id:'sensor.parent'};editor.hass={states:{}};
   const host=document.querySelector('#mount');host.style.width=`${width}px`;host.style.setProperty('--success-color','green');host.append(editor);await editor.updateComplete;
- },{width,type,cssInputs});const editor=page.locator('sensor-bar-card-plus-feature-editor');await expandFeatureGroups(editor);return editor;
+ },{width,type,cssInputs});const editor=page.locator('sensor-bar-card-overlay-feature-editor');await expandFeatureGroups(editor);return editor;
 }
 const saved=editor=>editor.evaluate(el=>structuredClone(el._config));
 const section=(editor,page,name)=>editor.locator('.section').filter({has:page.getByRole('heading',{name,exact:true})});
@@ -67,7 +67,7 @@ for(const source of ['src','dist'])for(const key of ['target','baseline'])test(`
  await entity.fill('sensor.reference');await editor.locator(`[data-kind="${key}-attribute"]`).fill('temperature');
  await value.fill('');await value.press('Tab');expect((await saved(editor))[key].at).toEqual({entity:{id:'sensor.reference',attribute:'temperature'},...(key==='baseline'?{future:{keep:true}}:{})});
  const cleared=(await saved(editor))[key];for(const name of Object.keys(original[key]).filter(name=>name!=='at'))expect(cleared[name]).toEqual(original[key][name]);
- await editor.evaluate(async(el,key)=>{el.setConfig({type:'custom:sensor-bar-card-plus-feature',[key]:{at:'0%'}});await el.updateComplete;},key);await expect(value).toHaveValue('0%');
+ await editor.evaluate(async(el,key)=>{el.setConfig({type:'custom:sensor-bar-card-overlay-feature',[key]:{at:'0%'}});await el.updateComplete;},key);await expect(value).toHaveValue('0%');
 });
 for(const source of ['src','dist'])test(`Feature CSS colors ${source}: all direct controls, raw text, keyboard, replacement and Gradient Stop boundary`,async({page})=>{
  const editor=await mount(page,source,240,{cssInputs:true});await editor.locator('.generic-marker-toggle').click();

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadCardClass } from '../support/load-card-class.cjs';
 import { patchFeatureExtremumField } from '../../src/feature/feature-editor-extrema.js';
-const type = 'custom:sensor-bar-card-plus-feature', root = { type: 'card' };
+const type = 'custom:sensor-bar-card-overlay-feature', root = { type: 'card' };
 const meta = () => ({ future: { values: [undefined, { keep: true }], unset: undefined }, unset: undefined });
 const extremum = () => ({ enabled: true, color: 'red', direction: 'outward', window: { mode: 'duration', duration: '15m', ...meta() },
   label: { show: true, text: 'Energy', show_value: false, show_unit: false, decimal: 3, entity: 'sensor.unsupported', value: true, unit: true, ...meta() }, ...meta() });

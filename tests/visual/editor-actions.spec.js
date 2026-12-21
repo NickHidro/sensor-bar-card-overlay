@@ -8,8 +8,8 @@ test('Actions selectors round-trip without replacing the focused editor control'
         constructor() { super(); this.tabIndex = 0; }
       });
     }
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({
       tap_action: { action: 'toggle', custom_action_data: { keep: true } },
       entities: [
@@ -23,7 +23,7 @@ test('Actions selectors round-trip without replacing the focused editor control'
     });
     document.querySelector('#mount').append(editor);
   });
-  const editor = page.locator('sensor-bar-card-plus-editor');
+  const editor = page.locator('sensor-bar-card-overlay-editor');
   const cardTap = editor.locator('ha-selector[data-kind="card-action"][data-slot="tap_action"]');
   await cardTap.focus();
   await cardTap.evaluate(element => { element.__keptIdentity = true; });

@@ -65,18 +65,18 @@ import { SeasonalController } from '../seasonal/controller.js';
 import { hasOwnSeasonalMode, normalizeSeasonalMode } from '../seasonal/modes.js';
 
 /**
- * sensor-bar-card-plus - A polished, configurable sensor bar card for Home Assistant
+ * sensor-bar-card-overlay - A polished, configurable sensor bar card for Home Assistant
  *
  * Works great for: power, temperature, humidity, water flow, battery, CO2, and more.
  *
  * Installation:
  *   1. Copy this file to your HA config /www/ folder
- *   2. Add resource in Lovelace: /local/sensor-bar-card-plus.js (type: module)
+ *   2. Add resource in Lovelace: /local/sensor-bar-card-overlay.js (type: module)
  *   3. Restart or refresh browser
  *
  * ─── Global config options (all can be overridden per entity) ───────────────
  *
- *   type: custom:sensor-bar-card-plus
+ *   type: custom:sensor-bar-card-overlay
  *   title: My Sensors             # optional card title
  *   label_position: left          # left | above | inside | off
  *   color_mode: gradient          # gradient | severity | severity_gradient | single
@@ -138,7 +138,7 @@ import { hasOwnSeasonalMode, normalizeSeasonalMode } from '../seasonal/modes.js'
  * ─── Example configs ────────────────────────────────────────────────────────
  *
  *  Power monitoring:
- *   type: custom:sensor-bar-card-plus
+ *   type: custom:sensor-bar-card-overlay
  *   title: Power Usage
  *   color_mode: gradient
  *   entities:
@@ -148,7 +148,7 @@ import { hasOwnSeasonalMode, normalizeSeasonalMode } from '../seasonal/modes.js'
  *       max: 3000
  *
  *  Dynamic scaling from sensors:
- *   type: custom:sensor-bar-card-plus
+ *   type: custom:sensor-bar-card-overlay
  *   title: Grid Peak Monitoring
  *   entities:
  *     - entity: sensor.grid_projected_peak_power
@@ -159,7 +159,7 @@ import { hasOwnSeasonalMode, normalizeSeasonalMode } from '../seasonal/modes.js'
  *       above_target_color: '#FF66AA'
  *
  *  Temperature:
- *   type: custom:sensor-bar-card-plus
+ *   type: custom:sensor-bar-card-overlay
  *   title: Temperatures
  *   color_mode: severity
  *   severity:
@@ -180,7 +180,7 @@ import { hasOwnSeasonalMode, normalizeSeasonalMode } from '../seasonal/modes.js'
  *       max: 40
  *
  *  Humidity:
- *   type: custom:sensor-bar-card-plus
+ *   type: custom:sensor-bar-card-overlay
  *   title: Humidity
  *   color_mode: single
  *   color: '#4a9eff'
@@ -199,7 +199,7 @@ function getKnownState(states, entityId) {
 
 export class SensorBarCard extends HTMLElement {
   static async getConfigElement() {
-    return createConfigEditor('sensor-bar-card-plus-editor');
+    return createConfigEditor('sensor-bar-card-overlay-editor');
   }
 
   constructor() {
@@ -413,10 +413,10 @@ export class SensorBarCard extends HTMLElement {
     this._lastDiagnosticsSignature = signature;
 
     diagnostics.warnings.forEach((diagnostic) => {
-      console.warn(`[sensor-bar-card-plus] ${diagnostic.message}`, diagnostic);
+      console.warn(`[sensor-bar-card-overlay] ${diagnostic.message}`, diagnostic);
     });
     diagnostics.errors.forEach((diagnostic) => {
-      console.warn(`[sensor-bar-card-plus] ${diagnostic.message}`, diagnostic);
+      console.warn(`[sensor-bar-card-overlay] ${diagnostic.message}`, diagnostic);
     });
   }
 

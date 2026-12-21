@@ -23,7 +23,7 @@ function createConnection(config = {}) {
 
 const hassFor = connection => ({ connection, connected: true });
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
-const settingsCard = settings => ({ type: 'custom:sensor-bar-card-plus', dashboard_settings: settings });
+const settingsCard = settings => ({ type: 'custom:sensor-bar-card-overlay', dashboard_settings: settings });
 
 describe('dashboard seasonal settings registry', () => {
   it('discovers one dashboard setting without requiring a Paint library', async () => {
@@ -42,7 +42,7 @@ describe('dashboard seasonal settings registry', () => {
 
   it('applies a dashboard setting across views, nested containers and header/footer/sidebar cards', async () => {
     const connection = createConnection({ views: [
-      { cards: [{ type: 'custom:sensor-bar-card-plus', entity: 'sensor.one' }] },
+      { cards: [{ type: 'custom:sensor-bar-card-overlay', entity: 'sensor.one' }] },
       { header: { card: settingsCard({ easter_eggs: 'always' }) } },
     ] });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'multi-view', vi.fn());
@@ -145,7 +145,7 @@ describe('dashboard seasonal settings registry', () => {
 
   it('keeps existing Paint preset behavior and settings in the same snapshot', async () => {
     const connection = createConnection({ views: [{ cards: [{
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       preset_library: { paint: { warm: { fill_style: 'solid', color: '#ff9800' } } },
       dashboard_settings: { easter_eggs: 'random' },
     }] }] });
@@ -158,9 +158,9 @@ describe('dashboard seasonal settings registry', () => {
 
   it('ignores non-object settings and unknown setting keys', async () => {
     const connection = createConnection({ views: [{ cards: [
-      { type: 'custom:sensor-bar-card-plus', dashboard_settings: 'random' },
-      { type: 'custom:sensor-bar-card-plus', dashboard_settings: { future_occasion: 'easter' } },
-      { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'always' } },
+      { type: 'custom:sensor-bar-card-overlay', dashboard_settings: 'random' },
+      { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { future_occasion: 'easter' } },
+      { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'always' } },
     ] }] });
     const consumer = subscribeDashboardPaintPresets(hassFor(connection), 'unknown', vi.fn());
     await flush();

@@ -62,7 +62,7 @@ async function render(page, { source = 'src', width = 720, config, states = base
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, { width, config, states });
   await page.waitForFunction(() => {
-    const runtime = document.querySelector('sensor-bar-card-plus')._historicalRuntime;
+    const runtime = document.querySelector('sensor-bar-card-overlay')._historicalRuntime;
     return [...runtime.entries.keys()].every(id => runtime.getResult(id) && runtime.getResult(id).status !== 'pending');
   });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -93,7 +93,7 @@ test('Card marker labels across types have no horizontal position transition', a
     visibility: getComputedStyle(node).visibility,
   })))).toEqual(Array.from({ length: 4 }, () => ({ transition: '0s', visibility: 'visible' })));
 
-  await page.locator('sensor-bar-card-plus').evaluate(async card => {
+  await page.locator('sensor-bar-card-overlay').evaluate(async card => {
     card.hass = { ...card._hass, states: { ...card._hass.states,
       'sensor.marker_target': { state: '80', attributes: { unit_of_measurement: 'W' } },
       'sensor.marker_reference': { state: '20', attributes: { unit_of_measurement: 'W' } } } };
@@ -121,7 +121,7 @@ for (const animated of [false, true]) {
       },
       states: states(50, 0, 100, 25),
     });
-    const card = page.locator('sensor-bar-card-plus');
+    const card = page.locator('sensor-bar-card-overlay');
     const readGeometry = () => card.evaluate((element) => {
       const row = element.shadowRoot.querySelector('.row[data-entity]');
       const track = row.querySelector('.bar-track');
@@ -185,7 +185,7 @@ test('Direction visual: four Scale and Bar reveal combinations', async ({ page }
     },
     states: { 'sensor.direction_value': sensor(30, { friendly_name: 'Direction value', unit_of_measurement: '%' }) },
   });
-  const geometry = await page.locator('sensor-bar-card-plus').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
+  const geometry = await page.locator('sensor-bar-card-overlay').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
     clip: row.querySelector('.bar-fill-reveal').style.clipPath,
     paint: getComputedStyle(row.querySelector('[data-layer="base"]')).backgroundImage,
   })));
@@ -213,7 +213,7 @@ test('Direction visual: reverse Scale projects continuous Gradient Paint', async
     },
     states: { 'sensor.direction_value': sensor(80, { friendly_name: 'Direction value', unit_of_measurement: '%' }) },
   });
-  const result = await page.locator('sensor-bar-card-plus').evaluate(card => {
+  const result = await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const row = card.shadowRoot.querySelector('.row[data-entity]');
     return {
       clip: row.querySelector('.bar-fill-reveal').style.clipPath,
@@ -242,7 +242,7 @@ test('Direction visual: Needle position and rail ignore Bar direction', async ({
     },
     states: { 'sensor.direction_value': sensor(30, { friendly_name: 'Direction value', unit_of_measurement: '%' }) },
   });
-  const geometry = await page.locator('sensor-bar-card-plus').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
+  const geometry = await page.locator('sensor-bar-card-overlay').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
     needle: row.querySelector('.needle-marker').style.left,
     clip: row.querySelector('.bar-fill-reveal').style.clipPath,
     paint: getComputedStyle(row.querySelector('[data-layer="base"]')).backgroundImage,
@@ -275,7 +275,7 @@ test('Direction visual: asymmetric Baseline owns reveal origin on both semantic 
       'sensor.direction_below': sensor(-1000, { friendly_name: 'Semantic below', unit_of_measurement: 'W' }),
     },
   });
-  const geometry = await page.locator('sensor-bar-card-plus').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
+  const geometry = await page.locator('sensor-bar-card-overlay').evaluate(card => [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map(row => ({
     baseline: row.querySelector('.baseline-indicator').style.left,
     clip: row.querySelector('.bar-fill-reveal').style.clipPath,
     paint: getComputedStyle(row.querySelector('[data-layer="base"]')).backgroundColor,
@@ -303,7 +303,7 @@ test('Direction visual: reverse Scale projects Target and reference markers insi
     },
     states: { 'sensor.direction_value': sensor(30, { friendly_name: 'Direction value', unit_of_measurement: '%' }) },
   });
-  const geometry = await page.locator('sensor-bar-card-plus').evaluate(card => {
+  const geometry = await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const row = card.shadowRoot.querySelector('.row[data-entity]');
     return {
       current: row.querySelector('.bar-fill-reveal').style.clipPath,
@@ -333,7 +333,7 @@ test('dynamic reverse Scale projects current value, Baseline, and Target as boun
     },
     states: states(50, 100, 25),
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const read = () => card.evaluate(element => {
     const row = element.shadowRoot.querySelector('.row[data-entity]');
     return {
@@ -369,7 +369,7 @@ test('left responsive layout converges across config rebuilds and fresh renderin
     'sensor.small': sensor(1, { friendly_name: 'Small' }),
   };
   const readRows = () => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     return [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map((row) => {
       const entityId = row.dataset.entity;
       const mainLine = row.querySelector('.main-line');
@@ -409,7 +409,7 @@ test('left responsive layout converges across config rebuilds and fresh renderin
 
   const needleOnConfig = { ...config, bar: { ...config.bar, needle: { show: true } } };
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, needleOnConfig);
   await expect.poll(async () => (await readRows()).map(({ entityId, top }) => [entityId, top]))
     .toEqual([['sensor.power', true], ['sensor.small', false]]);
@@ -420,7 +420,7 @@ test('left responsive layout converges across config rebuilds and fresh renderin
   })));
 
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, config);
   await expect.poll(async () => (await readRows()).map(({ entityId, top }) => [entityId, top]))
     .toEqual([['sensor.power', true], ['sensor.small', false]]);
@@ -433,7 +433,7 @@ test('left responsive layout converges across config rebuilds and fresh renderin
     ],
   };
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, noIconConfig);
   await expect.poll(async () => (await readRows()).map(({ entityId, top }) => [entityId, top]))
     .toEqual([['sensor.power', false], ['sensor.small', false]]);
@@ -443,16 +443,16 @@ test('left responsive layout converges across config rebuilds and fresh renderin
 
   const onlyPowerConfig = { ...noIconConfig, entities: [noIconConfig.entities[0]] };
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, onlyPowerConfig);
-  await expect.poll(() => page.locator('sensor-bar-card-plus').evaluate((card) => card._config.entities.filter(row => card._leftModeResponsiveHistory.has(row)).map(row => row.entity)))
+  await expect.poll(() => page.locator('sensor-bar-card-overlay').evaluate((card) => card._config.entities.filter(row => card._leftModeResponsiveHistory.has(row)).map(row => row.entity)))
     .toEqual(['sensor.power']);
 
   const abovePowerConfig = { ...onlyPowerConfig, layout: { label: { position: 'above' } } };
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, abovePowerConfig);
-  await expect.poll(() => page.locator('sensor-bar-card-plus').evaluate((card) => card._config.entities.filter(row => card._leftModeResponsiveHistory.has(row)).map(row => row.entity)))
+  await expect.poll(() => page.locator('sensor-bar-card-overlay').evaluate((card) => card._config.entities.filter(row => card._leftModeResponsiveHistory.has(row)).map(row => row.entity)))
     .toEqual([]);
 
   const freshConfig = { ...config, entities: [{ entity: 'sensor.power' }] };
@@ -465,8 +465,8 @@ test('left responsive layout converges across config rebuilds and fresh renderin
 test('marker editor keeps focused inputs mounted and disclosures usable at narrow width', async ({ page }) => {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async () => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({
       target: { at: { fixed: 65 }, shape: 'diamond' },
       peak: { enabled: true, reset: 'hourly' },
@@ -479,7 +479,7 @@ test('marker editor keeps focused inputs mounted and disclosures usable at narro
     document.querySelector('#mount').style.width = '280px';
   });
 
-  const editor = page.locator('sensor-bar-card-plus-editor');
+  const editor = page.locator('sensor-bar-card-overlay-editor');
   for (const group of ['marker-target', 'marker-peak', 'marker-floor', 'generic-markers']) {
     await expect(editor.locator(`#card-group-${group}`)).toHaveAttribute('aria-expanded', 'false');
   }
@@ -525,7 +525,7 @@ test('glyph-only markers preserve row geometry and below labels use only needed 
   await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Marker lanes',
       label_position: 'off',
       min: 0,
@@ -579,7 +579,7 @@ test('glyph-only markers preserve row geometry and below labels use only needed 
   });
 
   const result = await page.evaluate(() => {
-    const rows = [...document.querySelector('sensor-bar-card-plus').shadowRoot.querySelectorAll('.row[data-entity]')];
+    const rows = [...document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelectorAll('.row[data-entity]')];
     return rows.map((row) => {
       const mainLine = row.querySelector('.main-line');
       const rowRect = row.getBoundingClientRect();
@@ -679,12 +679,12 @@ test('adjacent configured label lanes clear only facing rows and preserve compac
 
   await render(page, {
     width: 720,
-    config: { type: 'custom:sensor-bar-card-plus', label_position: 'off', min: 0, max: 100, entities },
+    config: { type: 'custom:sensor-bar-card-overlay', label_position: 'off', min: 0, max: 100, entities },
     states,
   });
 
   const metrics = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const rows = [...card.shadowRoot.querySelectorAll('.row[data-entity]')];
     const read = (row) => {
       const rowRect = row.getBoundingClientRect();
@@ -773,7 +773,7 @@ test('adjacent configured label lanes clear only facing rows and preserve compac
   }
 
   const dynamicPairGeometry = async () => page.evaluate(() => {
-    const rows = [...document.querySelector('sensor-bar-card-plus').shadowRoot.querySelectorAll('.row[data-entity]')];
+    const rows = [...document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelectorAll('.row[data-entity]')];
     const previous = rows[10];
     const current = rows[11];
     const belowLabel = previous.querySelector('.generic-value-label').getBoundingClientRect();
@@ -783,10 +783,10 @@ test('adjacent configured label lanes clear only facing rows and preserve compac
       facingLabelGap: aboveLabel.top - belowLabel.bottom,
     };
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   for (const state of ['60', 'unavailable']) {
     await page.evaluate((nextState) => {
-      const element = document.querySelector('sensor-bar-card-plus');
+      const element = document.querySelector('sensor-bar-card-overlay');
       element.hass = { states: {
         ...element._hass.states,
         'sensor.adjacent_dynamic_source': {
@@ -812,7 +812,7 @@ test('adjacent configured label lanes clear only facing rows and preserve compac
     { width: 220, position: 'left' },
   ]) {
     const config = {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       min: 0,
       max: 100,
       entities: [
@@ -831,7 +831,7 @@ test('adjacent configured label lanes clear only facing rows and preserve compac
       },
     });
     const layoutMetrics = await page.evaluate(() => {
-      const rows = [...document.querySelector('sensor-bar-card-plus').shadowRoot.querySelectorAll('.row[data-entity]')];
+      const rows = [...document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelectorAll('.row[data-entity]')];
       const previous = rows[0];
       const current = rows[1];
       const below = previous.querySelector('.target-value-label').getBoundingClientRect();
@@ -896,7 +896,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
     await render(page, {
       width: scenario.width,
       config: {
-        type: 'custom:sensor-bar-card-plus',
+        type: 'custom:sensor-bar-card-overlay',
         title: 'Above marker label lane',
         label_width: 180,
         min: 0,
@@ -935,7 +935,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
     });
 
     const result = await page.evaluate(({ selectors, contentSelector, forceTopValue }) => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       const rows = [...card.shadowRoot.querySelectorAll('.row[data-entity]')];
       if (forceTopValue) {
         rows.forEach((row) => card._forceMinimumBarShareTopValue(row, 'left'));
@@ -1085,9 +1085,9 @@ test('above marker labels reserve responsive space while Hero spacing follows la
     }
 
     if (!scenario.position && scenario.width === 720) {
-      const card = page.locator('sensor-bar-card-plus');
+      const card = page.locator('sensor-bar-card-overlay');
       const dynamicRowGeometry = () => page.evaluate(() => {
-        const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+        const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
           .querySelector('.row[data-entity="sensor.with_above_label"]');
         return {
           rowHeight: row.getBoundingClientRect().height,
@@ -1099,7 +1099,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
       const beforeDynamicUpdate = await dynamicRowGeometry();
       for (const value of ['unavailable', '55', 'unavailable']) {
         await page.evaluate((nextValue) => {
-          const element = document.querySelector('sensor-bar-card-plus');
+          const element = document.querySelector('sensor-bar-card-overlay');
           element.hass = { ...element._hass, states: {
             ...element._hass.states,
             'sensor.above_dynamic_source': {
@@ -1121,7 +1121,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
     if (isHero) {
       if (scenario.width === 720) {
         const dynamicHeroGeometry = () => page.evaluate(() => {
-          const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+          const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
             .querySelector('.row[data-entity="sensor.with_above_label"]');
           const rowRect = row.getBoundingClientRect();
           const trackRect = row.querySelector('.bar-track').getBoundingClientRect();
@@ -1142,7 +1142,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
         const resolvedGeometry = await dynamicHeroGeometry();
         for (const value of ['unavailable', '75']) {
           await page.evaluate((nextValue) => {
-            const element = document.querySelector('sensor-bar-card-plus');
+            const element = document.querySelector('sensor-bar-card-overlay');
             element.hass = { ...element._hass, states: {
               ...element._hass.states,
               'sensor.above_dynamic_source': {
@@ -1164,11 +1164,11 @@ test('above marker labels reserve responsive space while Hero spacing follows la
       }
       continue;
     }
-    const marker = page.locator('sensor-bar-card-plus .row[data-entity="sensor.with_above_label"] .peak-marker .peak-inset');
+    const marker = page.locator('sensor-bar-card-overlay .row[data-entity="sensor.with_above_label"] .peak-marker .peak-inset');
     let previousGeometry = null;
     await expect.poll(async () => {
       const currentGeometry = await page.evaluate(() => {
-        const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+        const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
           .querySelector('.row[data-entity="sensor.with_above_label"]');
         return [row, row.querySelector('.bar-track'), row.querySelector('.peak-marker'), row.querySelector('.peak-value-label')]
           .flatMap((element) => {
@@ -1181,11 +1181,11 @@ test('above marker labels reserve responsive space while Hero spacing follows la
       return stable;
     }).toBe(true);
     await marker.hover();
-    await expect.poll(() => page.evaluate(() => document.querySelector('sensor-bar-card-plus').shadowRoot
+    await expect.poll(() => page.evaluate(() => document.querySelector('sensor-bar-card-overlay').shadowRoot
       .querySelector('.row[data-entity="sensor.with_above_label"] .peak-value-label')?.dataset.markerHovered ?? null))
       .toBe('true');
     const hoverState = await page.evaluate(({ selectors }) => {
-      const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+      const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
         .querySelector('.row[data-entity="sensor.with_above_label"]');
       const contents = selectors.map((selector) => row.querySelector(selector)).filter(Boolean);
       return {
@@ -1201,7 +1201,7 @@ test('above marker labels reserve responsive space while Hero spacing follows la
     });
     await page.mouse.move(2, 2);
     await expect.poll(() => page.evaluate(() => {
-      const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+      const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
         .querySelector('.row[data-entity="sensor.with_above_label"]');
       return row.querySelector('.peak-value-label').dataset.markerHovered ?? null;
     })).toBeNull();
@@ -1219,7 +1219,7 @@ test('Hero occupied above-marker lane adds 4px below the header', async ({ page 
   await render(page, {
     width: 520,
     config: {
-      type: 'custom:sensor-bar-card-plus', min: -1000, max: 3000,
+      type: 'custom:sensor-bar-card-overlay', min: -1000, max: 3000,
       layout: { label: { position: 'hero' }, hero: { size: 'small' } },
       entities: [
         { entity: 'sensor.hero_no_above', markers: markers(false) },
@@ -1230,7 +1230,7 @@ test('Hero occupied above-marker lane adds 4px below the header', async ({ page 
       .map((entity) => [entity, sensor(2423, { friendly_name: 'Grid Power' })])),
   });
 
-  const [plain, occupied] = await page.locator('sensor-bar-card-plus').evaluate((card) => {
+  const [plain, occupied] = await page.locator('sensor-bar-card-overlay').evaluate((card) => {
     const round = (value) => Math.round(value * 10) / 10;
     return ['sensor.hero_no_above', 'sensor.hero_above'].map((entity) => {
       const row = card.shadowRoot.querySelector(`.row[data-entity="${entity}"]`);
@@ -1300,7 +1300,7 @@ test('marker labels use a compact card surface with asymmetric offsets and uncha
   await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -1326,7 +1326,7 @@ test('marker labels use a compact card surface with asymmetric offsets and uncha
   });
 
   const metrics = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const root = card.shadowRoot;
     const rows = ['sensor.baseline', 'sensor.above_label', 'sensor.generic_above', 'sensor.below_label'].map((entity) =>
       root.querySelector(`.row[data-entity="${entity}"]`));
@@ -1396,7 +1396,7 @@ test('marker labels use a compact card surface with asymmetric offsets and uncha
 
 for (const source of ['src', 'dist']) test(`marker labels inherit their own marker color and contrast through supported updates (${source})`, async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     label_position: 'off',
     min: 0,
     max: 100,
@@ -1420,7 +1420,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   });
 
   const readLabels = () => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.marker_color_row"]');
     const labels = [
       ['target', row.querySelector('.target-value-label')],
@@ -1472,7 +1472,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   expect(initial.labels[3].color).not.toBe(initial.labels[4].color);
 
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__markerColorLabelRefs = [...card.shadowRoot.querySelectorAll('.target-value-label, .peak-value-label, .floor-value-label, .generic-value-label')];
     card.hass = { states: {
       ...card._hass.states,
@@ -1486,7 +1486,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   expect(afterHass.track).toEqual(initial.track);
   expect(afterHass.labels.map(({ rect }) => [rect.width, rect.height])).toEqual(initial.labels.map(({ rect }) => [rect.width, rect.height]));
   expect(await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     return [...card.shadowRoot.querySelectorAll('.target-value-label, .peak-value-label, .floor-value-label, .generic-value-label')]
       .every((label, index) => label === window.__markerColorLabelRefs[index]);
   })).toBe(true);
@@ -1497,7 +1497,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   Object.assign(nextConfig.entities[0].floor, { color: '#7C3AED' });
   Object.assign(nextConfig.entities[0].markers[0], { color: '#F59E0B' });
   await page.evaluate(async config => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     // setConfig normalizes Target's shared and directional marker views together.
     card.setConfig(config);
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -1516,7 +1516,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   }
 
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__markerColorLabelRefs = [...card.shadowRoot.querySelectorAll('.target-value-label, .peak-value-label, .floor-value-label, .generic-value-label')];
     card.hass = { ...card._hass, states: {
       ...card._hass.states,
@@ -1527,7 +1527,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
   expect(afterConfigAndHass.labels.map(({ id, color, contrast }) => [id, color, contrast]))
     .toEqual(afterConfigChange.labels.map(({ id, color, contrast }) => [id, color, contrast]));
   expect(await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     return [...card.shadowRoot.querySelectorAll('.target-value-label, .peak-value-label, .floor-value-label, .generic-value-label')]
       .every((label, index) => label === window.__markerColorLabelRefs[index]);
   })).toBe(true);
@@ -1536,7 +1536,7 @@ for (const source of ['src', 'dist']) test(`marker labels inherit their own mark
 test('built-in hover promotes only its own overlapping label and restores stacking on leave', async ({ page }) => {
   await render(page, {
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -1548,7 +1548,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
     },
     states: { 'sensor.builtins': sensor(50, { friendly_name: 'Built-in markers' }) },
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const targetGlyph = card.locator('.target-marker .marker-shape-svg path[data-shape="diamond"]');
   await expect.poll(() => card.locator('.row[data-entity="sensor.builtins"]').evaluate(row => {
     const target = row.querySelector('.target-value-label').getBoundingClientRect();
@@ -1556,7 +1556,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
     return target.left < floor.right && target.right > floor.left;
   })).toBe(true);
   const resting = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
     return {
       targetZ: getComputedStyle(row.querySelector('.target-value-label')).zIndex,
       floorZ: getComputedStyle(row.querySelector('.floor-value-label')).zIndex,
@@ -1566,7 +1566,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
   expect(resting).toEqual({ targetZ: '8', floorZ: '8', valueZ: '10' });
   await targetGlyph.hover();
   const hovered = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
     return {
       target: row.querySelector('.target-value-label').dataset.markerHovered ?? null,
       floor: row.querySelector('.floor-value-label').dataset.markerHovered ?? null,
@@ -1590,7 +1590,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
   expect(hovered.targetRect.right).toBeGreaterThan(hovered.floorRect.left);
   await page.mouse.move(2, 2);
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
     return [row.querySelector('.target-value-label').dataset.markerHovered ?? null,
       getComputedStyle(row.querySelector('.target-value-label')).zIndex,
       getComputedStyle(row.querySelector('.floor-value-label')).zIndex,
@@ -1600,7 +1600,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
   const floorGlyph = card.locator('.floor-marker .floor-inset');
   await floorGlyph.hover();
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.builtins"]');
     return [row.querySelector('.target-value-label').dataset.markerHovered ?? null,
       row.querySelector('.floor-value-label').dataset.markerHovered ?? null,
       getComputedStyle(row.querySelector('.floor-value-label')).zIndex,
@@ -1614,7 +1614,7 @@ test('built-in hover promotes only its own overlapping label and restores stacki
 test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on unresolved source updates', async ({ page }) => {
   await render(page, {
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -1629,11 +1629,11 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
       'sensor.marker_b': sensor(52, { friendly_name: 'Marker B', unit_of_measurement: 'kW' }),
     },
   });
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const markerA = card.locator('.generic-marker[data-marker-id="generic-0"] .marker-shape-svg path[data-shape="circle"]');
   const markerB = card.locator('.generic-marker[data-marker-id="generic-1"] .marker-shape-svg path[data-shape="diamond"]');
   const stableBefore = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     const track = row.querySelector('.bar-track');
     const labels = [...row.querySelectorAll('.generic-value-label')];
     window.__markerHoverRefs = {
@@ -1646,7 +1646,7 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
   expect(stableBefore.ids).toEqual(['generic-0', 'generic-1']);
   expect(stableBefore.overlap).toBe(true);
   const resting = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     return {
       labels: [...row.querySelectorAll('.generic-value-label')].map((label) => getComputedStyle(label).zIndex),
       value: getComputedStyle(row.querySelector('.value-right')).zIndex,
@@ -1656,7 +1656,7 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
 
   await markerA.hover();
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     return {
       labels: [...row.querySelectorAll('.generic-value-label')].map((label) => [label.dataset.markerHovered ?? null, getComputedStyle(label).zIndex]),
       value: getComputedStyle(row.querySelector('.value-right')).zIndex,
@@ -1666,7 +1666,7 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
 
   await markerB.hover();
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     return {
       labels: [...row.querySelectorAll('.generic-value-label')].map((label) => [label.dataset.markerHovered ?? null, getComputedStyle(label).zIndex]),
       value: getComputedStyle(row.querySelector('.value-right')).zIndex,
@@ -1674,41 +1674,41 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
     };
   })).toEqual({ labels: [[null, '8'], ['true', '11']], value: '10', cursor: 'none' });
   expect(await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     const labels = [...row.querySelectorAll('.generic-value-label')];
     return [row.getBoundingClientRect().toJSON(), row.querySelector('.main-line').getBoundingClientRect().toJSON(),
       row.querySelector('.bar-track').getBoundingClientRect().toJSON(), ...labels.map((label) => label.getBoundingClientRect().toJSON())];
   })).toEqual(await page.evaluate(() => window.__markerHoverRefs.rects));
 
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = { states: {
       ...card._hass.states,
       'sensor.marker_b': { state: 'unavailable', attributes: { friendly_name: 'Marker B', unit_of_measurement: 'kW' } },
     } };
   });
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     const marker = row.querySelector('.generic-marker[data-marker-id="generic-1"]');
     const label = row.querySelector('.generic-value-label[data-marker-id="generic-1"]');
     return { display: marker.style.display, visibility: getComputedStyle(label).visibility, hover: label.dataset.markerHovered ?? null };
   })).toEqual({ display: 'none', visibility: 'hidden', hover: null });
 
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = { states: {
       ...card._hass.states,
       'sensor.marker_b': { state: '52', attributes: { friendly_name: 'Marker B', unit_of_measurement: 'kW' } },
     } };
   });
   await expect.poll(() => page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     return getComputedStyle(row.querySelector('.generic-value-label[data-marker-id="generic-1"]')).visibility;
   })).toBe('visible');
 
   await page.mouse.move(2, 2);
   const stableAfter = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.generic_row"]');
     const before = window.__markerHoverRefs;
     const markers = [...row.querySelectorAll('.generic-marker')];
     const labels = [...row.querySelectorAll('.generic-value-label')];
@@ -1729,7 +1729,7 @@ test('generic marker hover is per-ID, keeps nodes/geometry stable, and clears on
 test('disconnecting and reconnecting the card clears and restores marker hover through lifecycle callbacks', async ({ page }) => {
   await render(page, {
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -1738,10 +1738,10 @@ test('disconnecting and reconnecting the card clears and restores marker hover t
     },
     states: { 'sensor.hover_lifecycle': sensor(40, { friendly_name: 'Hover lifecycle' }) },
   });
-  const marker = page.locator('sensor-bar-card-plus .generic-marker[data-marker-id="generic-0"] .marker-shape-svg path[data-shape="circle"]');
+  const marker = page.locator('sensor-bar-card-overlay .generic-marker[data-marker-id="generic-0"] .marker-shape-svg path[data-shape="circle"]');
   await marker.hover();
   expect(await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__hoverLifecycleCard = card;
     const label = card.shadowRoot.querySelector('.generic-value-label[data-marker-id="generic-0"]');
     window.__hoverLifecycleLabel = label;
@@ -1764,7 +1764,7 @@ test('disconnecting and reconnecting the card clears and restores marker hover t
     const card = window.__hoverLifecycleCard;
     return {
       connected: card.isConnected,
-      sameCard: document.querySelector('sensor-bar-card-plus') === card,
+      sameCard: document.querySelector('sensor-bar-card-overlay') === card,
       sameLabel: card.shadowRoot.querySelector('.generic-value-label[data-marker-id="generic-0"]') === window.__hoverLifecycleLabel,
       active: !!card._markerHover,
       promoted: window.__hoverLifecycleLabel.dataset.markerHovered ?? null,
@@ -1782,7 +1782,7 @@ test('Floor shares the below lane with Target and renders extrema labels', async
   const mount = await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Peak and Floor',
       label_position: 'off',
       formatting: { decimal: 1 },
@@ -1801,7 +1801,7 @@ test('Floor shares the below lane with Target and renders extrema labels', async
   });
 
   const result = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.floor_marker"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.floor_marker"]');
     const mainLine = row.querySelector('.main-line');
     return {
       above: mainLine.dataset.markerLaneAbove,
@@ -1836,7 +1836,7 @@ test('generic reference markers share both lanes with built-in markers', async (
   const mount = await render(page, {
     width: 620,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Reference markers',
       label_position: 'off',
       min: 0,
@@ -1861,7 +1861,7 @@ test('generic reference markers share both lanes with built-in markers', async (
   });
 
   const result = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.reference_row"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.reference_row"]');
     const mainLine = row.querySelector('.main-line');
     return {
       lanes: [mainLine.dataset.markerLaneAbove, mainLine.dataset.markerLaneBelow],
@@ -1890,7 +1890,7 @@ test('generic reference markers share both lanes with built-in markers', async (
 
 test('marker semantic labels compose safely and update without changing generic association', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     label_position: 'off',
     min: 0,
     max: 100,
@@ -1912,7 +1912,7 @@ test('marker semantic labels compose safely and update without changing generic 
     states: { 'sensor.semantic_labels': sensor(42, { friendly_name: 'Semantic labels' }) },
   });
 
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const initial = await card.evaluate((element) => {
     const row = element.shadowRoot.querySelector('.row[data-entity="sensor.semantic_labels"]');
     window.__semanticGenericNode = row.querySelector('.generic-marker[data-marker-id="generic-0"]');
@@ -1953,7 +1953,7 @@ test('marker semantic labels compose safely and update without changing generic 
 test('generic marker DOM identity survives unresolved and resolved source updates', async ({ page }) => {
   await render(page, {
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Dynamic reference lifecycle',
       label_position: 'off',
       min: 0,
@@ -1973,7 +1973,7 @@ test('generic marker DOM identity survives unresolved and resolved source update
   });
 
   const readMarker = () => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.reference_row"]');
     const marker = row.querySelector('.generic-marker[data-marker-id="generic-0"]');
     const label = row.querySelector('.generic-value-label[data-marker-id="generic-0"]');
@@ -1995,12 +1995,12 @@ test('generic marker DOM identity survives unresolved and resolved source update
     };
   });
   const retainMarker = () => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__genericMarkerNode = card.shadowRoot.querySelector('.generic-marker[data-marker-id="generic-0"]');
   });
   const updateLimit = async (state) => {
     await page.evaluate((nextState) => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       card.hass = {
         states: {
           ...card._hass.states,
@@ -2084,7 +2084,7 @@ test('generic marker label entities update independently and hidden glyph labels
   await render(page, {
     width: 420,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -2110,7 +2110,7 @@ test('generic marker label entities update independently and hidden glyph labels
     },
   });
 
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   const row = card.locator('.row[data-entity="sensor.information_row"]');
   await expect(row.locator('.generic-marker')).toHaveCount(8);
   await expect(row.locator('.generic-value-label')).toHaveCount(4);
@@ -2215,7 +2215,7 @@ test('target marker defaults to diamond and supports explicit triangle overrides
   const mount = await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Target shapes',
       label_position: 'off',
       min: 0,
@@ -2233,7 +2233,7 @@ test('target marker defaults to diamond and supports explicit triangle overrides
   });
 
   const shapes = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     return [...card.shadowRoot.querySelectorAll('.target-marker')].map((marker) => ({
       entity: marker.closest('.row')?.dataset.entity,
       shape: marker.dataset.shape,
@@ -2252,7 +2252,7 @@ test('shared marker renderer reuses the marker node for all six shapes', async (
   await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Shared marker renderer',
       label_position: 'off',
       target: 60,
@@ -2264,7 +2264,7 @@ test('shared marker renderer reuses the marker node for all six shapes', async (
   });
 
   const result = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const marker = card.shadowRoot.querySelector('.target-marker');
     const shapes = ['circle', 'diamond', 'triangle', 'chevron', 'arrow', 'pin'];
     const sameMarker = shapes.map((shape) => {
@@ -2301,7 +2301,7 @@ test('marker shapes preserve inward direction, numeric anchoring, and lane fit',
   await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Marker geometry',
       label_position: 'off',
       target: 60,
@@ -2314,7 +2314,7 @@ test('marker shapes preserve inward direction, numeric anchoring, and lane fit',
   });
 
   const geometry = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const target = card.shadowRoot.querySelector('.target-marker');
     const peak = card.shadowRoot.querySelector('.peak-marker');
     const shapes = ['circle', 'diamond', 'triangle', 'chevron', 'arrow', 'pin'];
@@ -2479,7 +2479,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
   await render(page, {
     width: 720,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       min: 0,
       max: 100,
       markers: [
@@ -2492,7 +2492,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
   });
 
   const points = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.pin_hit_test"]');
     const marker = row.querySelector('.generic-marker[data-marker-id="generic-0"]');
     const svg = marker.querySelector('.marker-shape-svg');
@@ -2512,7 +2512,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
 
   await page.mouse.move(points.body.x, points.body.y);
   await expect.poll(() => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.pin_hit_test"]');
     const label = row.querySelector('.generic-value-label[data-marker-id="generic-0"]');
     return {
@@ -2524,7 +2524,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
 
   await page.mouse.move(points.hole.x, points.hole.y);
   await expect.poll(() => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.pin_hit_test"]');
     const label = row.querySelector('.generic-value-label[data-marker-id="generic-0"]');
     return {
@@ -2534,7 +2534,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
   })).toEqual({ active: null, promoted: null });
 
   const arrowPoint = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const path = card.shadowRoot.querySelector('.generic-marker[data-marker-id="generic-1"] path[data-shape="arrow"]');
     const point = Object.assign(path.ownerSVGElement.createSVGPoint(), { x: 8, y: 12 })
       .matrixTransform(path.getScreenCTM());
@@ -2542,7 +2542,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
   });
   await page.mouse.move(arrowPoint.x, arrowPoint.y);
   await expect.poll(() => page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.pin_hit_test"]');
     const label = row.querySelector('.generic-value-label[data-marker-id="generic-1"]');
     const path = row.querySelector('.generic-marker[data-marker-id="generic-1"] path[data-shape="arrow"]');
@@ -2557,7 +2557,7 @@ test('outward Arrow and Pin hit testing follows painted shapes and leaves the Pi
 test('marker endpoint clipping remains provided by the bar track', async ({ page }) => {
   await render(page, {
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'off',
       min: 0,
       max: 100,
@@ -2569,7 +2569,7 @@ test('marker endpoint clipping remains provided by the bar track', async ({ page
   });
 
   const result = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot.querySelector('.row[data-entity="sensor.endpoint"]');
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelector('.row[data-entity="sensor.endpoint"]');
     const track = row.querySelector('.bar-track');
     return {
       overflow: getComputedStyle(track).overflow,
@@ -2585,7 +2585,7 @@ const scenarios = [
   {
     name: 'normal-no-baseline',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Normal no baseline',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2600,7 +2600,7 @@ const scenarios = [
   {
     name: 'full-width-fill',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Full width fill',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2615,7 +2615,7 @@ const scenarios = [
   {
     name: 'baseline-below-value',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Baseline below value',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2631,7 +2631,7 @@ const scenarios = [
   {
     name: 'baseline-above-value',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Baseline above value',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2647,7 +2647,7 @@ const scenarios = [
   {
     name: 'off-center-baseline',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Off-center baseline',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2666,7 +2666,7 @@ const scenarios = [
   {
     name: 'dynamic-baseline-fallback',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Dynamic baseline fallback',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2697,7 +2697,7 @@ const scenarios = [
   {
     name: 'above-baseline-color',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Above baseline color',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2719,7 +2719,7 @@ const scenarios = [
   {
     name: 'below-baseline-color',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Below baseline color',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2741,7 +2741,7 @@ const scenarios = [
   {
     name: 'both-baseline-colors',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Both baseline colors',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2764,7 +2764,7 @@ const scenarios = [
   {
     name: 'severity-left-edge',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Severity left edge',
       color_mode: 'severity',
       severity,
@@ -2780,7 +2780,7 @@ const scenarios = [
   {
     name: 'gradient-right-edge',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Gradient right edge',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2796,7 +2796,7 @@ const scenarios = [
   {
     name: 'override-left-edge',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Override left edge',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2815,7 +2815,7 @@ const scenarios = [
   {
     name: 'override-right-edge',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Override right edge',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2834,7 +2834,7 @@ const scenarios = [
   {
     name: 'baseline-target',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Baseline target',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2854,7 +2854,7 @@ const scenarios = [
   {
     name: 'normal-above-target',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Normal above target',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2873,7 +2873,7 @@ const scenarios = [
   {
     name: 'baseline-peak',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Baseline peak',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2891,7 +2891,7 @@ const scenarios = [
   {
     name: 'severity',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Severity',
       color_mode: 'severity',
       severity,
@@ -2910,7 +2910,7 @@ const scenarios = [
   {
     name: 'severity-gradient',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Severity gradient',
       color_mode: 'severity_gradient',
       severity,
@@ -2929,7 +2929,7 @@ const scenarios = [
   {
     name: 'gradient',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Gradient',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2948,7 +2948,7 @@ const scenarios = [
   {
     name: 'single',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Single',
       color_mode: 'single',
       color: '#2563eb',
@@ -2967,7 +2967,7 @@ const scenarios = [
   {
     name: 'left-labels',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Left labels',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -2986,7 +2986,7 @@ const scenarios = [
   {
     name: 'above-labels',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Above labels',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -3001,7 +3001,7 @@ const scenarios = [
   {
     name: 'inside-labels',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Inside labels',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -3017,7 +3017,7 @@ const scenarios = [
   {
     name: 'hero-labels',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Hero labels',
       bar: {
         fill_style: 'gradient',
@@ -3044,7 +3044,7 @@ const scenarios = [
     name: 'hero-labels-narrow',
     width: 320,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Hero labels narrow',
       bar: {
         fill_style: 'gradient',
@@ -3072,7 +3072,7 @@ const scenarios = [
     name: 'hero-labels-small-height',
     width: 320,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Hero labels small height',
       bar: {
         fill_style: 'gradient',
@@ -3099,7 +3099,7 @@ const scenarios = [
     name: 'compact-narrow',
     width: 320,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Compact narrow',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -3115,7 +3115,7 @@ const scenarios = [
   {
     name: 'very-small-interval',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Very small interval',
       color_mode: 'severity_gradient',
       severity,
@@ -3143,7 +3143,7 @@ for (const scenario of scenarios) {
 
 test('Baseline indicator follows the themed foreground and dynamic Baseline without moving markers', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     min: 0,
     max: 100,
     target: 60,
@@ -3167,7 +3167,7 @@ test('Baseline indicator follows the themed foreground and dynamic Baseline with
   });
 
   const result = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const row = card.shadowRoot.querySelector('.row[data-entity="sensor.baseline_row"]');
     const track = row.querySelector('.bar-track');
     const indicator = row.querySelector('.baseline-indicator');
@@ -3239,7 +3239,7 @@ test('Baseline indicator follows the themed foreground and dynamic Baseline with
 
 test('Reveal Fill crossing selects adaptive timing and preserves settled Baseline geometry', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     title: 'Baseline severity transition',
     color_mode: 'severity',
     severity,
@@ -3261,7 +3261,7 @@ test('Reveal Fill crossing selects adaptive timing and preserves settled Baselin
   });
 
   const state = await page.evaluate(async () => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = {
       states: {
         'sensor.transitioning': window.__sbcpCreateState(95, {
@@ -3288,7 +3288,7 @@ test('Reveal Fill crossing selects adaptive timing and preserves settled Baselin
 
 test('adaptive Reveal timing leaves Needle timing and disabled animation unchanged', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     min: 0,
     max: 100,
     show_peak: true,
@@ -3301,7 +3301,7 @@ test('adaptive Reveal timing leaves Needle timing and disabled animation unchang
   });
 
   const durations = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = {
       states: {
         'sensor.animation': window.__sbcpCreateState(90, {
@@ -3321,10 +3321,10 @@ test('adaptive Reveal timing leaves Needle timing and disabled animation unchang
 
   const noAnimationConfig = { ...config, animated: false };
   await page.evaluate((nextConfig) => {
-    document.querySelector('sensor-bar-card-plus').setConfig(nextConfig);
+    document.querySelector('sensor-bar-card-overlay').setConfig(nextConfig);
   }, noAnimationConfig);
   const disabledDurations = await page.evaluate(() => {
-    const row = document.querySelector('sensor-bar-card-plus').shadowRoot
+    const row = document.querySelector('sensor-bar-card-overlay').shadowRoot
       .querySelector('.row[data-entity="sensor.animation"]');
     return {
       reveal: getComputedStyle(row.querySelector('.bar-fill-reveal')).transitionDuration,
@@ -3337,7 +3337,7 @@ test('adaptive Reveal timing leaves Needle timing and disabled animation unchang
 
 test('visual regression: normal-above-target-mid-transition-downward', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     title: 'Normal above target transition',
     color_mode: 'gradient',
     gradient_stops: gradientStops,
@@ -3361,7 +3361,7 @@ test('visual regression: normal-above-target-mid-transition-downward', async ({ 
   });
 
   await page.evaluate(async () => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = {
       states: {
         'sensor.transitioning': window.__sbcpCreateState(30, {
@@ -3383,7 +3383,7 @@ for (const [name, colorMode] of [
 ]) {
   test(`visual regression: ${name}`, async ({ page }) => {
     const config = {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: name,
       color_mode: colorMode,
       gradient_stops: colorMode === 'gradient' ? gradientStops : undefined,
@@ -3405,7 +3405,7 @@ for (const [name, colorMode] of [
     });
 
     await page.evaluate(async () => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       card.hass = {
         states: {
           'sensor.transitioning': window.__sbcpCreateState(95, {
@@ -3430,7 +3430,7 @@ test('ha-card wrapper stays stable across config and hass updates', async ({ pag
       width: 720,
       states,
       config: {
-        type: 'custom:sensor-bar-card-plus',
+        type: 'custom:sensor-bar-card-overlay',
         title: 'Card mod stability',
         color_mode: 'gradient',
         gradient_stops: gradientStops,
@@ -3452,7 +3452,7 @@ test('ha-card wrapper stays stable across config and hass updates', async ({ pag
     const initialHaCard = card.shadowRoot.querySelector('ha-card');
 
     card.setConfig({
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Card mod stability updated',
       color_mode: 'gradient',
       gradient_stops: gradientStops,
@@ -3530,7 +3530,7 @@ test('visual regression: above-label-responsive-stack', async ({ page }) => {
       </svg>`;
 
     const decorateHarnessIcons = () => {
-      document.querySelectorAll('sensor-bar-card-plus').forEach((card) => {
+      document.querySelectorAll('sensor-bar-card-overlay').forEach((card) => {
         card.shadowRoot?.querySelectorAll('ha-icon').forEach((icon) => {
           if (icon.dataset.sbcpVisualIcon === 'true') return;
           if (icon.getAttribute('icon') !== 'mdi:solar-power') return;
@@ -3546,7 +3546,7 @@ test('visual regression: above-label-responsive-stack', async ({ page }) => {
     };
 
     const makeCardConfig = (name) => ({
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       layout: {
         height: 40,
         label: {
@@ -3599,7 +3599,7 @@ test('visual regression: above-label-responsive-stack', async ({ page }) => {
       grid.style.gap = '12px';
 
       for (let index = 0; index < columns; index += 1) {
-        const card = document.createElement('sensor-bar-card-plus');
+        const card = document.createElement('sensor-bar-card-overlay');
         card.setConfig(makeCardConfig(name));
         card.hass = { states };
         grid.appendChild(card);
@@ -3657,7 +3657,7 @@ test('visual regression: inside-label-responsive-stack', async ({ page }) => {
       </svg>`;
 
     const decorateHarnessIcons = () => {
-      document.querySelectorAll('sensor-bar-card-plus').forEach((card) => {
+      document.querySelectorAll('sensor-bar-card-overlay').forEach((card) => {
         card.shadowRoot?.querySelectorAll('ha-icon').forEach((icon) => {
           if (icon.dataset.sbcpVisualIcon === 'true') return;
           if (icon.getAttribute('icon') !== 'mdi:solar-power') return;
@@ -3673,7 +3673,7 @@ test('visual regression: inside-label-responsive-stack', async ({ page }) => {
     };
 
     const makeCardConfig = (name) => ({
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       layout: {
         height: 40,
         label: {
@@ -3726,7 +3726,7 @@ test('visual regression: inside-label-responsive-stack', async ({ page }) => {
       grid.style.gap = '12px';
 
       for (let index = 0; index < columns; index += 1) {
-        const card = document.createElement('sensor-bar-card-plus');
+        const card = document.createElement('sensor-bar-card-overlay');
         card.setConfig(makeCardConfig(name));
         card.hass = { states };
         grid.appendChild(card);
@@ -3755,7 +3755,7 @@ test('off mode keeps narrow long values inside the row before hiding the unit', 
   const mount = await render(page, {
     width: 260,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Narrow off values',
       layout: {
         label: {
@@ -3803,7 +3803,7 @@ test('off mode keeps narrow long values inside the row before hiding the unit', 
   });
 
   const result = await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     const rows = [...card.shadowRoot.querySelectorAll('.row[data-entity]')];
     return rows.map((row) => {
       const mainLine = row.querySelector('.main-line');
@@ -3853,7 +3853,7 @@ test('left responsive presentation is stable through stateful shrink and grow tr
   const mount = await render(page, {
     width: 500,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       min: 0,
       max: 100,
       entities: [{ entity: 'sensor.temperature' }],
@@ -3873,14 +3873,14 @@ test('left responsive presentation is stable through stateful shrink and grow tr
   const settleAtWidth = async (width) => {
     await page.evaluate(async (nextWidth) => {
       document.getElementById('mount').style.width = `${nextWidth}px`;
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       card._runPostLayoutPasses();
       await new Promise((resolve) => {
         requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 10))));
       });
     }, width);
     return page.evaluate(() => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       const row = card.shadowRoot.querySelector('.row[data-entity="sensor.temperature"]');
       const mainLine = row.querySelector('.main-line');
       const label = row.querySelector('.label-left');
@@ -3963,7 +3963,7 @@ test('left responsive decisions stay row-local across label/value variants and l
   const mount = await render(page, {
     width: 300,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       min: 0,
       max: 100,
       entities: [
@@ -3991,14 +3991,14 @@ test('left responsive decisions stay row-local across label/value variants and l
   const sampleRows = async (width) => {
     await page.evaluate(async (nextWidth) => {
       document.getElementById('mount').style.width = `${nextWidth}px`;
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       card._runPostLayoutPasses();
       await new Promise((resolve) => {
         requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 30))));
       });
     }, width);
     return page.evaluate(() => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       return [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map((row) => {
         const line = row.querySelector('.main-line');
         const track = row.querySelector('.bar-track');
@@ -4027,7 +4027,7 @@ test('left responsive decisions stay row-local across label/value variants and l
   expect(first.find((row) => row.entity === 'sensor.short_label')?.state).not.toBe(
     first.find((row) => row.entity === 'sensor.long_label')?.state,
   );
-  expect(await page.locator('sensor-bar-card-plus .row[data-entity="sensor.short_label"] .icon-wrap').count()).toBe(0);
+  expect(await page.locator('sensor-bar-card-overlay .row[data-entity="sensor.short_label"] .icon-wrap').count()).toBe(0);
   for (const width of [500, 330, 295, 180, 300]) {
     const firstPass = await sampleRows(width);
     const secondPass = await sampleRows(width);
@@ -4040,8 +4040,8 @@ test('left responsive decisions stay row-local across label/value variants and l
     }
   }
 
-  await page.locator('sensor-bar-card-plus').evaluate((card) => card.setConfig({
-    type: 'custom:sensor-bar-card-plus',
+  await page.locator('sensor-bar-card-overlay').evaluate((card) => card.setConfig({
+    type: 'custom:sensor-bar-card-overlay',
     layout: { label: { position: 'above' } },
     min: 0,
     max: 100,
@@ -4052,7 +4052,7 @@ test('left responsive decisions stay row-local across label/value variants and l
     ],
   }));
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const switchedRows = await page.locator('sensor-bar-card-plus .row[data-entity]').evaluateAll((rows) => rows.map((row) => ({
+  const switchedRows = await page.locator('sensor-bar-card-overlay .row[data-entity]').evaluateAll((rows) => rows.map((row) => ({
     mode: row.querySelector('.main-line').className,
     leftDensity: row.querySelector('.main-line').dataset.leftDensity ?? null,
     forceTopValue: row.querySelector('.row-stack').dataset.forceTopValue ?? null,
@@ -4069,7 +4069,7 @@ test('Left responsive layout preserves marker lanes and positions against its fi
   const mount = await render(page, {
     width: 300,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       label_position: 'left',
       label_width: 100,
       min: 0,
@@ -4096,12 +4096,12 @@ test('Left responsive layout preserves marker lanes and positions against its fi
   const sample = async (width) => {
     await page.evaluate(async (nextWidth) => {
       document.getElementById('mount').style.width = `${nextWidth}px`;
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       card._runPostLayoutPasses();
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     }, width);
     return page.evaluate(() => {
-      const card = document.querySelector('sensor-bar-card-plus');
+      const card = document.querySelector('sensor-bar-card-overlay');
       return [...card.shadowRoot.querySelectorAll('.row[data-entity]')].map((row) => {
         const track = row.querySelector('.bar-track');
         const mainLine = row.querySelector('.main-line');
@@ -4145,7 +4145,7 @@ test('presentation update path keeps target recovery and peak maximum intact', a
     const card = await window.__sbcpRenderCard({
       width: 720,
       config: {
-        type: 'custom:sensor-bar-card-plus',
+        type: 'custom:sensor-bar-card-overlay',
         title: 'Presentation updates',
         layout: {
           label: {
@@ -4265,7 +4265,7 @@ for (const source of ['src', 'dist']) test(`target label precision override stay
     const card = await window.__sbcpRenderCard({
       width: 320,
       config: {
-        type: 'custom:sensor-bar-card-plus',
+        type: 'custom:sensor-bar-card-overlay',
         layout: { label: { position: 'off' } },
         formatting: { decimal: 2 },
         scale: { min: { fixed: 0 }, max: { fixed: 100 } },

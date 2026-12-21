@@ -42,7 +42,7 @@ describe('editor semantic preservation', () => {
     const supported = feature === 'scale' ? forms : feature === 'markers' ? [...forms, '25%'] : [...forms, ...percentForms];
     supported.forEach((source, index) => {
       it(`${feature} source ${index} survives an unrelated title edit`, () => {
-        const config = { type: 'custom:sensor-bar-card-plus', entities: [{ entity: 'sensor.power' }] };
+        const config = { type: 'custom:sensor-bar-card-overlay', entities: [{ entity: 'sensor.power' }] };
         if (feature === 'scale') config.scale = { min: source, max: { fixed: 100 } };
         else if (feature === 'markers') config.markers = [{ at: source, label: { show: true } }];
         else config[feature] = { at: source };
@@ -70,7 +70,7 @@ describe('editor semantic preservation', () => {
     ...['scale', 'baseline', 'target'].flatMap((key) => [null, {}].map((value) => [`${key} replacement ${JSON.stringify(value)}`, { [key]: key === 'scale' ? { min: { fixed: 10 }, max: { fixed: 100 } } : { at: 60 } }, { [key]: key === 'scale' ? { min: value } : { at: value } }])),
   ];
   it.each(cases)('%s preserves effective inheritance', (_name, inherited, local) => {
-    const config = { type: 'custom:sensor-bar-card-plus', ...inherited, entities: [{ entity: 'sensor.power', ...local }] };
+    const config = { type: 'custom:sensor-bar-card-overlay', ...inherited, entities: [{ entity: 'sensor.power', ...local }] };
     expect(semantics(titleRoundTrip(config))).toEqual(semantics(config));
   });
   it.each(['0x10', '0b10'])('Target %s keeps runtime parsing after a real title-only edit', literal => {

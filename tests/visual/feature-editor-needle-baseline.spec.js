@@ -6,9 +6,9 @@ const { ensureDisclosureOpen } = require('./disclosure-test-utils.cjs');
 async function mount(page, source, width, percentage = false) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ width, percentage }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
-    const config = { type: 'custom:sensor-bar-card-plus-feature', future: { keep: true }, target: { at: '80%' }, markers: [{ at: 25 }],
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', future: { keep: true }, target: { at: '80%' }, markers: [{ at: 25 }],
       bar: { fill_style: 'gradient', animated: false, needle: percentage ? { show: false, color: 'var(--accent-color)', future: { keep: true } } : true,
         segments: [{ from: 60, to: 100, color: 'red' }, { from: 0, to: 60, color: 'blue' }], gradient_stops: [{ pos: 100, color: 'red' }, { pos: 0, color: 'blue' }],
       },
@@ -19,7 +19,7 @@ async function mount(page, source, width, percentage = false) {
     editor.setConfig(config); editor.context = { entity_id: 'sensor.a' }; editor.hass = { states: {} };
     document.querySelector('#mount').style.width = `${width}px`; document.querySelector('#mount').append(editor); await editor.updateComplete;
   }, { width, percentage });
-  const editor = page.locator('sensor-bar-card-plus-feature-editor');
+  const editor = page.locator('sensor-bar-card-overlay-feature-editor');
   await expandFeatureGroups(editor);
   return editor;
 }

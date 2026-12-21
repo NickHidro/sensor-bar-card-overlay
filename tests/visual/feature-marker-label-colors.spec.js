@@ -1,7 +1,7 @@
 const { test, expect } = require('./visual-test.cjs');
 const textOnly = text => ({ show: true, text, show_value: false, show_unit: false });
 const frames = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-const feature = page => page.locator('sensor-bar-card-plus-feature');
+const feature = page => page.locator('sensor-bar-card-overlay-feature');
 const markerConfig = color => ({
   scale: { min: 0, max: 100 }, bar: { animated: false, color: '#abcdef' },
   target: { at: 20, ...(color === undefined ? {} : { color }), label: { show: true, text: 'Target', precision: 1 } },
@@ -14,7 +14,7 @@ async function mount(page, source, height, position, config, extraStates = {}) {
   await page.evaluate(async ({ config, height, position, extraStates }) => {
     const states = { 'sensor.power': { state: '50', attributes: { unit_of_measurement: 'W' } }, ...extraStates };
     const history = window.__sbcpHistoryFixture(states, [50]);
-    const card = document.createElement('sensor-bar-card-plus');
+    const card = document.createElement('sensor-bar-card-overlay');
     card.style.setProperty('--some-theme-color', '#aa55ff');
     card.setConfig({ ...config, entities: ['sensor.power'], layout: { label: { position: 'off' } } });
     card.hass = history.hass; document.querySelector('#mount').append(card);
@@ -22,14 +22,14 @@ async function mount(page, source, height, position, config, extraStates = {}) {
     document.querySelector('.feature-host').style.setProperty('--some-theme-color', '#aa55ff');
   }, { config, height, position, extraStates });
   if (config.peak?.enabled || config.floor?.enabled) await expect.poll(() => page.evaluate(() => {
-    const label = document.querySelector('sensor-bar-card-plus-feature')?.shadowRoot.querySelector('#surface')?.getAttribute('aria-label');
+    const label = document.querySelector('sensor-bar-card-overlay-feature')?.shadowRoot.querySelector('#surface')?.getAttribute('aria-label');
     return label?.includes('Peak at 50') && label.includes('Floor at 50');
   })).toBe(true);
   await frames(page);
 }
 async function colors(page) {
   return page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus'), element = document.querySelector('sensor-bar-card-plus-feature');
+    const card = document.querySelector('sensor-bar-card-overlay'), element = document.querySelector('sensor-bar-card-overlay-feature');
     const root = element.shadowRoot, standalone = card.shadowRoot;
     return element._row.markers.filter(marker => marker.labelVisible).map(marker => {
       const glyphSelector = marker.type === 'generic' ? `.generic-marker[data-marker-id="${marker.id}"]` : `.${marker.type}-marker`;

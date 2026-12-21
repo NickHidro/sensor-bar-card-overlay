@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { handleCssColorInput, renderColorInput } from '../../src/editor/shared/editor-controls.js';
 import { createDomEditorFixture, dispatchDomEvent } from '../support/dom-editor-fixture.mjs';
 
-const featureType = 'custom:sensor-bar-card-plus-feature';
+const featureType = 'custom:sensor-bar-card-overlay-feature';
 
 function changeColorPicker(picker, value) {
   picker.value = value;

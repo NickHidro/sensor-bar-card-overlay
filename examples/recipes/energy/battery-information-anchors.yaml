@@ -1,6 +1,6 @@
 # Battery power stays anchored to the bar scale while label-only generic
 # markers show related state and energy information at the track endpoints.
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Battery Information
 
 entities:

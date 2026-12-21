@@ -86,7 +86,7 @@ describe('malformed configuration recovery', () => {
     const element = new Feature();
     vi.spyOn(element, '_render').mockImplementation(() => {});
     element.setConfig({
-      type: 'custom:sensor-bar-card-plus-feature',
+      type: 'custom:sensor-bar-card-overlay-feature',
       entity: 'sensor.power',
       formatting: { decimal: 'x' },
     });
@@ -98,7 +98,7 @@ describe('malformed configuration recovery', () => {
     expect(() => buildBarRenderModel({ numericValue: 42, percent: 42, min: 0, max: 100, markers: [], needle: { show: false }, baselinePercent: null },
       element._resolvedAppearance, { height: 30 })).not.toThrow();
 
-    element.setConfig({ type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.power', formatting: { decimal: 2 } });
+    element.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.power', formatting: { decimal: 2 } });
     element.hass = { states: { 'sensor.power': sensor } };
     await element.updateComplete;
     expect(element._resolvedAppearance.formatting.decimal).toBe(2);

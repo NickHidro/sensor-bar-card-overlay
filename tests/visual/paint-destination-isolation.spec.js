@@ -11,12 +11,12 @@ const paint = (colors, fill_style = 'gradient') => ({
 });
 const initial = {
   card: {
-    type: 'custom:sensor-bar-card-plus', future: { keep: true },
+    type: 'custom:sensor-bar-card-overlay', future: { keep: true },
     preset_library: { paint: { warm: paint(['#1133aa', '#22cc66']), sibling: paint(['#336699', '#996633']) }, custom: { keep: true } },
     bar: { paint: paint(['#990011', '#009922']) },
     entities: [{ entity: 'sensor.power', bar: { paint: paint(['#445566', '#778899']) } }],
   },
-  feature: { type: 'custom:sensor-bar-card-plus-feature', bar: { paint: paint(['#bb4400', '#00aabb']) }, future: true },
+  feature: { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint: paint(['#bb4400', '#00aabb']) }, future: true },
 };
 
 async function mount(page, source, configs = initial) {
@@ -25,7 +25,7 @@ async function mount(page, source, configs = initial) {
     window.__destinationEvents = { card: [], feature: [] };
     window.__nativePaintEvents = [];
     for (const host of ['card', 'feature']) {
-      const tag = host === 'card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+      const tag = host === 'card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
       await customElements.whenDefined(tag);
       const editor = await customElements.get(tag).getConfigElement();
       const parent = document.createElement('section');
@@ -59,7 +59,7 @@ async function mount(page, source, configs = initial) {
 }
 
 function editorFor(page, destination) {
-  return page.locator(destination === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(destination === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 const rootFor = (page, destination) => editorFor(page, destination).locator(`#${rootId(destination)}`);
 const paintAt = (configs, destination) => destination === 'Preset' ? configs.card.preset_library.paint.warm
@@ -89,7 +89,7 @@ async function open(page, destination, palette = 'gradient_stops') {
 
 async function hassUpdate(page) {
   await page.evaluate(() => {
-    for (const editor of document.querySelectorAll('sensor-bar-card-plus-editor, sensor-bar-card-plus-feature-editor')) {
+    for (const editor of document.querySelectorAll('sensor-bar-card-overlay-editor, sensor-bar-card-overlay-feature-editor')) {
       editor.hass = { states: { 'sensor.power': { state: '52', attributes: {} } } };
     }
   });
@@ -481,8 +481,8 @@ for (const source of ['src', 'dist']) {
             probe.remove();
             return image;
           };
-          const card = document.querySelector('sensor-bar-card-plus-editor');
-          const feature = document.querySelector('sensor-bar-card-plus-feature-editor');
+          const card = document.querySelector('sensor-bar-card-overlay-editor');
+          const feature = document.querySelector('sensor-bar-card-overlay-feature-editor');
           const style = node => ({ image: getComputedStyle(node).backgroundImage, opacity: getComputedStyle(node).opacity });
           return {
             list: style(card.shadowRoot.querySelector('.paint-preset-swatch')),

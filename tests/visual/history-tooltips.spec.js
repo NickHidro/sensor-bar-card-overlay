@@ -21,7 +21,7 @@ test('history diagnostics use the shared message area instead of marker tooltips
     await feature.updateComplete;
   });
 
-  for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+  for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
     const messages = host.locator('.sbcp-messages');
     await expect(messages).toContainText('Peak marker · Configured window: today');
     await expect(messages).toContainText('Floor marker · Configured window: 24h');

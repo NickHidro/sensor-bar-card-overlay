@@ -165,7 +165,7 @@ for (const source of ['src', 'dist']) describe(`extremum override summaries (${s
     const FeatureEditor = loadCardClass({ source }).featureEditor;
     const editor = new FeatureEditor();
     const config = {
-      type: 'custom:sensor-bar-card-plus-feature',
+      type: 'custom:sensor-bar-card-overlay-feature',
       peak: { enabled: true, window: 'today', window_entity: 'input_select.peak_window' },
       floor: { enabled: false, window: 'yesterday', window_entity: 'input_select.floor_window' },
     };

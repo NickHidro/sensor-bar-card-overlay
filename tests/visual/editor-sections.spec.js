@@ -5,8 +5,8 @@ const { snapshotName } = require('./snapshot-name.cjs');
 async function mountEditor(page) {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async () => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({
       entities: [{ entity: 'sensor.power', scale: { min: { entity: 'sensor.minimum' } }, formatting: { decimal: 0 } }],
       scale: { min: 10, max: 100 }, formatting: { unit: 'W', decimal: 2 },
@@ -15,7 +15,7 @@ async function mountEditor(page) {
     document.querySelector('#mount').style.width = '360px';
     document.querySelector('#mount').append(editor);
   });
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 test('Scale and Formatting preserve focused fields and inherited override presentation', async ({ page }) => {

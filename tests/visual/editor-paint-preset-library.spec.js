@@ -3,8 +3,8 @@ const { test, expect } = require('./visual-test.cjs');
 async function mount(page, source, width = 320, configOverride = null) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ width, configOverride }) => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     const saved = configOverride ?? {
       title: 'Power',
       preset_library: {
@@ -24,7 +24,7 @@ async function mount(page, source, width = 320, configOverride = null) {
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, { width, configOverride });
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 for (const source of ['src', 'dist']) {
@@ -91,8 +91,8 @@ for (const source of ['src', 'dist']) {
     await page.waitForTimeout(500);
     await editor.evaluate(() => window.clearInterval(window.__presetHassTimer));
     await editor.evaluate(element => {
-      const owner = { type: 'custom:sensor-bar-card-plus', preset_library: structuredClone(element._draftConfig.preset_library) };
-      const duplicate = { type: 'custom:sensor-bar-card-plus', preset_library: { paint: { Thermal: { color: '#aa3300' } } } };
+      const owner = { type: 'custom:sensor-bar-card-overlay', preset_library: structuredClone(element._draftConfig.preset_library) };
+      const duplicate = { type: 'custom:sensor-bar-card-overlay', preset_library: { paint: { Thermal: { color: '#aa3300' } } } };
       window.__presetDashboard = { views: [{ cards: [owner, duplicate] }] };
       element.hass = {
         states: element._hass?.states ?? {},
@@ -134,7 +134,7 @@ for (const source of ['src', 'dist']) {
 
     await editor.evaluate(element => {
       window.__presetDashboard = { views: [{ cards: [{
-        type: 'custom:sensor-bar-card-plus', preset_library: structuredClone(element._draftConfig.preset_library),
+        type: 'custom:sensor-bar-card-overlay', preset_library: structuredClone(element._draftConfig.preset_library),
       }] }] };
       window.__presetRegistryListener?.({ event_type: 'lovelace_updated' });
     });

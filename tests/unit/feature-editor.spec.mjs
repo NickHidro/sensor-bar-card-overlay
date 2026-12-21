@@ -5,7 +5,7 @@ import { renderFormattingSection } from '../../src/editor/sections/formatting.js
 import { renderBarAppearanceSection } from '../../src/editor/sections/bar-appearance.js';
 import { patchFeatureScaleSource } from '../../src/feature/feature-editor-config.js';
 
-const type = 'custom:sensor-bar-card-plus-feature';
+const type = 'custom:sensor-bar-card-overlay-feature';
 const raw = () => ({
   type, future_option: { foo: 'bar' }, min: -10, min_entity: 'sensor.legacy_min',
   unit: 'Wh', decimal: 0, color: 'red', color_mode: 'gradient',
@@ -52,7 +52,7 @@ for (const source of ['src', 'dist']) describe(`Feature editor foundation (${sou
     expect(await classes.feature.getConfigElement()).toBeInstanceOf(classes.featureEditor);
     expect(classes.feature.getStubConfig()).toEqual({ type });
     expect(classes.customCardFeatures).toHaveLength(1);
-    expect(classes.customCardFeatures[0]).toMatchObject({ configurable: true, type: 'sensor-bar-card-plus-feature' });
+    expect(classes.customCardFeatures[0]).toMatchObject({ configurable: true, type: 'sensor-bar-card-overlay-feature' });
     expect(classes.customCardFeatures[0].isSupported({}, { area_id: 'kitchen' })).toBe(true);
     expect(classes.customCardFeatures[0].isSupported({}, { entity_id: 'switch.parent' })).toBe(true);
     expect(events).toHaveLength(0);
@@ -269,7 +269,7 @@ for (const source of ['src', 'dist']) describe(`Feature editor foundation (${sou
         expect(standalone.shadowRoot.innerHTML).toContain(render(standalone._createSectionContext(), { type: 'card' }));
       }
     } finally { vi.unstubAllGlobals(); }
-    for (const excluded of ['id="title"', 'data-kind="entity-name"', 'add-entity', 'entity-0-', 'layout-height', 'hero-size', '<sensor-bar-card-plus-feature']) {
+    for (const excluded of ['id="title"', 'data-kind="entity-name"', 'add-entity', 'entity-0-', 'layout-height', 'hero-size', '<sensor-bar-card-overlay-feature']) {
       expect(editor.shadowRoot.innerHTML).not.toContain(excluded);
     }
   });

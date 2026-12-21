@@ -1,7 +1,7 @@
 {
-  "name": "sensor-bar-card-plus",
-  "version": "1.11.3",
-  "description": "[![GitHub release](https://img.shields.io/github/release/cdelaet/sensor-bar-card-plus.svg)](https://github.com/cdelaet/sensor-bar-card-plus/releases)  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)",
+  "name": "sensor-bar-card-overlay",
+  "version": "0.1.0-beta.1",
+  "description": "Sensor Bar Card Plus with extra layers drawn inside the bar. A fork of cdelaet/sensor-bar-card-plus.",
   "main": "index.js",
   "directories": {
     "example": "examples"
@@ -26,16 +26,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cdelaet/sensor-bar-card-plus.git"
+    "url": "git+https://github.com/NickHidro/sensor-bar-card-overlay.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/cdelaet/sensor-bar-card-plus/issues"
+    "url": "https://github.com/NickHidro/sensor-bar-card-overlay/issues"
   },
-  "homepage": "https://github.com/cdelaet/sensor-bar-card-plus#readme",
+  "homepage": "https://github.com/NickHidro/sensor-bar-card-overlay#readme",
   "devDependencies": {
     "@playwright/test": "^1.60.0",
     "esbuild": "^0.28.1",

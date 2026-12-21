@@ -7,12 +7,12 @@ function generatedArtifacts(directory) {
   if (!fs.existsSync(directory)) return [];
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const filename = path.join(directory, entry.name);
-    if (entry.isDirectory() && (entry.name.startsWith('sensor-bar-card-plus') || /^chunks?$/.test(entry.name))) {
+    if (entry.isDirectory() && (entry.name.startsWith('sensor-bar-card-overlay') || /^chunks?$/.test(entry.name))) {
       return [`${entry.name}/`];
     }
     return entry.isDirectory()
       ? generatedArtifacts(filename).map(name => `${entry.name}/${name}`)
-      : entry.name.startsWith('sensor-bar-card-plus') || /^chunk-.*\.(?:js|mjs|map)$/.test(entry.name)
+      : entry.name.startsWith('sensor-bar-card-overlay') || /^chunk-.*\.(?:js|mjs|map)$/.test(entry.name)
         ? [entry.name] : [];
   }).sort();
 }

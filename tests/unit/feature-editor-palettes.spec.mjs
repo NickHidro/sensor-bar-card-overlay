@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadCardClass } from '../support/load-card-class.cjs';
 const root = { type: 'card' };
-const type = 'custom:sensor-bar-card-plus-feature';
+const type = 'custom:sensor-bar-card-overlay-feature';
 const metadata = () => ({ flag: true, nested: { array: [1, undefined, { deep: true }], empty: undefined }, extra: undefined });
 const raw = style => ({ type, extra: metadata(), target: { at: '80%' }, markers: [{ at: 10 }],
   bar: { fill_style: style, extra: metadata(), animated: false, needle: { show: true },

@@ -4,10 +4,10 @@ import { canonicalizeHistoricalWindow, parseHistoricalWindow, isEligibleHistoric
 import { isSafeCssColorValue } from '../utils/css-values.js';
 import { normalizeSeasonalMode } from '../seasonal/modes.js';
 
-export const UNSUPPORTED_EXTREMA_ALIASES = Symbol.for('sensor-bar-card-plus.unsupported-extrema-aliases');
-export const INVALID_PAINT_OPACITY = Symbol.for('sensor-bar-card-plus.invalid-paint-opacity');
-export const BAR_PAINT_DIAGNOSTICS = Symbol.for('sensor-bar-card-plus.bar-paint-diagnostics');
-export const PAINT_PROPERTY_SOURCES = Symbol.for('sensor-bar-card-plus.paint-property-sources');
+export const UNSUPPORTED_EXTREMA_ALIASES = Symbol.for('sensor-bar-card-overlay.unsupported-extrema-aliases');
+export const INVALID_PAINT_OPACITY = Symbol.for('sensor-bar-card-overlay.invalid-paint-opacity');
+export const BAR_PAINT_DIAGNOSTICS = Symbol.for('sensor-bar-card-overlay.bar-paint-diagnostics');
+export const PAINT_PROPERTY_SOURCES = Symbol.for('sensor-bar-card-overlay.paint-property-sources');
 
 /** Normalize only opacity; private metadata retains the invalid input for later diagnostics. */
 export function normalizePaintOpacity(paint) {

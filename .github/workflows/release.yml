@@ -1,0 +1,72 @@
+# Publishes a GitHub release when a version tag (v1.2.3, or v1.2.3-beta.1 for a pre-release)
+# is pushed. HACS installs the three files attached to it. The job uses the token GitHub gives
+# every workflow run; no stored secret is needed. Replaces upstream's release-dist.yml.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python (for the config converter's tests)
+        id: python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          npm ci --no-audit --no-fund
+          "$PYTHON" -m pip install ruamel.yaml==0.19.1
+
+      - name: Check the tag matches package.json
+        run: |
+          version=$(jq -r .version package.json)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+
+      - name: Check the committed dist matches the source
+        run: npm run verify-dist
+
+      - name: Unit tests
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: npm run test:unit
+
+      # A tag with a suffix (v0.1.0-beta.1) is a pre-release: HACS offers it only with
+      # "show beta versions" on for this repository.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          case "${GITHUB_REF_NAME}" in *-*) pre="--prerelease" ;; esac
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/sensor-bar-card-overlay.js \
+            dist/sensor-bar-card-overlay-editor.js \
+            dist/sensor-bar-card-overlay-seasonal.js \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes ${pre}

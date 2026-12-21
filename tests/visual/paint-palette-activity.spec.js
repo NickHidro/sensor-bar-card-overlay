@@ -13,7 +13,7 @@ function configFor(destination, mode, style) {
   const local = mode === 'override' ? { fill_style: style } : mode === 'preset' ? { preset: 'night' } : {};
   if (mode === 'override' && destination !== 'Entity') local.preset = 'night';
   const config = { bar: { paint: local } };
-  if (destination === 'Feature') config.type = 'custom:sensor-bar-card-plus-feature';
+  if (destination === 'Feature') config.type = 'custom:sensor-bar-card-overlay-feature';
   else config.entities = ['sensor.power'];
   if (destination === 'Entity') {
     config.bar.paint = mode === 'inherited-local' ? { fill_style: style, ...palette } : { preset: 'night' };
@@ -25,9 +25,9 @@ function configFor(destination, mode, style) {
 async function mount(page, source, destination, mode, style) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ destination, config, style }) => {
-    const tag = destination === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = destination === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     const editor = await customElements.get(tag).getConfigElement();
-    let dashboard = { views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: {
+    let dashboard = { views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: {
       paint: { night: { fill_style: style, opacity: 60,
         segments: [{ from: '0%', to: '100%', color: '#123456' }],
         gradient_stops: [{ pos: 0, color: '#1133aa' }, { pos: 100, color: '#22cc66' }],
@@ -58,7 +58,7 @@ async function mount(page, source, destination, mode, style) {
     parent.append(editor);
     await editor.updateComplete;
   }, { destination, config: configFor(destination, mode, style), style: mode === 'override' ? 'solid' : style });
-  const editor = page.locator(destination === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(destination === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   const root = editor.locator(`#${rootId(destination)}`);
   await expect(root.locator('[data-paint-preset="true"] option[value="night"]')).toHaveCount(1);
   if (destination === 'Entity') {

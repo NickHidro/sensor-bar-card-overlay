@@ -38,9 +38,9 @@ describe('visual development server containment', () => {
     expect(harness.status).toBe(200);
     expect(harness.body).toContain('SBCP Visual Harness');
 
-    const source = await request('/src/sensor-bar-card-plus.js');
+    const source = await request('/src/sensor-bar-card-overlay.js');
     expect(source.status).toBe(200);
-    expect(source.body).toContain('sensor-bar-card-plus');
+    expect(source.body).toContain('sensor-bar-card-overlay');
   });
 
   it('stamps source provenance into the common loader and both companions', async () => {
@@ -54,7 +54,7 @@ describe('visual development server containment', () => {
     const seasonalLoader = await request('/src/seasonal-loader.js');
     expect(seasonalLoader.body).toMatch(/const __SBCP_SEASONAL_DIGEST__ = "source:[0-9a-f]{64}";/);
 
-    for (const pathName of ['/src/sensor-bar-card-plus-editor.js', '/src/sensor-bar-card-plus-seasonal.js']) {
+    for (const pathName of ['/src/sensor-bar-card-overlay-editor.js', '/src/sensor-bar-card-overlay-seasonal.js']) {
       const companion = await request(pathName);
       expect(companion.status).toBe(200);
       expect(companion.body).toMatch(/const __SBCP_BUILD_ID__ = "source:[0-9a-f]{64}";/);

@@ -19,20 +19,20 @@ for (const source of ['src', 'dist']) test(`Card and Feature follow HA number fo
     states: { 'sensor.locale': { state: '1234567.89', attributes: { friendly_name: 'Locale value', unit_of_measurement: 'W' } } },
   };
   await page.evaluate(async ({ hass }) => {
-    const element = document.createElement('sensor-bar-card-plus');
+    const element = document.createElement('sensor-bar-card-overlay');
     element.setConfig({ entities: [{ entity: 'sensor.locale' }] });
     element.hass = hass;
     document.querySelector('#mount').append(element);
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, { hass });
-  const value = page.locator('sensor-bar-card-plus .value-right-number').first();
+  const value = page.locator('sensor-bar-card-overlay .value-right-number').first();
   await expect(value).toHaveText('1,234,567.89');
 
   const updated = await page.evaluate(async () => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = { ...card._hass, locale: { language: 'en-US', number_format: 'decimal_comma' } };
-    const feature = document.createElement('sensor-bar-card-plus-feature');
-    feature.setConfig({ type: 'custom:sensor-bar-card-plus-feature' });
+    const feature = document.createElement('sensor-bar-card-overlay-feature');
+    feature.setConfig({ type: 'custom:sensor-bar-card-overlay-feature' });
     feature.hass = card._hass;
     feature.context = { entity_id: 'sensor.locale' };
     document.querySelector('#mount').append(feature);

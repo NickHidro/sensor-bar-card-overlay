@@ -134,7 +134,7 @@ describe('shared Paint destination contract regressions', () => {
     it(`${host}/${source} preserves scalar Baseline sources when enabling Paint`, () => {
       const C = loadCardClass({ source })[host];
       const editor = new C();
-      editor.setConfig({ type: 'custom:sensor-bar-card-plus-feature', entity, baseline: 50 });
+      editor.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', entity, baseline: 50 });
       setDestinationEnabled(editor._createSectionContext(), { type: 'card' }, BASELINE_PAINTS[0], true);
       expect((editor._draftConfig ?? editor._config).baseline).toEqual({ at: 50, above: { paint: {} } });
     });
@@ -142,7 +142,7 @@ describe('shared Paint destination contract regressions', () => {
     it(`${host}/${source} binds Baseline palettes directly without reading legacy Bar aliases`, () => {
       const C = loadCardClass({ source })[host];
       const editor = new C();
-      editor.setConfig({ type: 'custom:sensor-bar-card-plus-feature', entity,
+      editor.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', entity,
         bar: { color: 'pink', segments: [{ from: 0, to: 100, color: 'orange' }],
           gradient_stops: [{ pos: 0, color: 'purple' }, { pos: 100, color: 'purple' }] },
         baseline: { at: 50, above: { paint: {} }, below: { paint: {} } },
@@ -161,7 +161,7 @@ describe('shared Paint destination contract regressions', () => {
       const editor = new C();
       const paint = { fill_style: 'gradient', segments: [{ from: '0%', to: '100%', color: '#123456' }],
         gradient_stops: [{ pos: 0, color: '#000000' }, { pos: 100, color: '#ffffff' }] };
-      editor.setConfig(setPathValue({ type: 'custom:sensor-bar-card-plus-feature', entity, baseline: { at: 50 } }, destination.path, paint));
+      editor.setConfig(setPathValue({ type: 'custom:sensor-bar-card-overlay-feature', entity, baseline: { at: 50 } }, destination.path, paint));
       const sections = editor._paintSections[destination.id];
       const scope = { type: 'card' };
       const segmentSession = sections.segments._getPaletteSession(scope);
@@ -538,7 +538,7 @@ for (const host of ['editor', 'featureEditor']) for (const destination of [BAR_P
     const C = loadCardClass({ source: 'src' })[host];
     const editor = new C();
     const scope = { type: 'card' };
-    const apply = (paint, presets) => editor.setConfig(setPathValue({ type: 'custom:sensor-bar-card-plus-feature', entity,
+    const apply = (paint, presets) => editor.setConfig(setPathValue({ type: 'custom:sensor-bar-card-overlay-feature', entity,
       baseline: { at: 50 }, ...(presets ? { preset_library: { paint: presets } } : {}) }, destination.path, paint));
     const sections = editor._paintSections[destination.id];
     apply({ fill_style: 'gradient' });

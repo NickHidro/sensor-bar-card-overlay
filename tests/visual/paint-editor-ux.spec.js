@@ -7,17 +7,17 @@ async function mount(page, source, destination, inherited = false, width = 360) 
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ destination, inherited, segments, width }) => {
     const feature = destination === 'Feature';
-    const editor = await customElements.get(feature ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus').getConfigElement();
+    const editor = await customElements.get(feature ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay').getConfigElement();
     const paint = inherited ? { preset: 'night' } : { preset: 'night', fill_style: 'gradient', color: '#123456',
       solid_fill: true, opacity: 45, segments: segments.filter((_, i) => i % 2 === 0).slice(0, 3),
       gradient_stops: [{ pos: 0, color: 'var(--accent-color)' }, { pos: 100, color: '#112233' }] };
-    const config = feature ? { type: 'custom:sensor-bar-card-plus-feature', bar: { paint } }
+    const config = feature ? { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint } }
       : destination === 'Entity' ? { bar: { paint: { preset: 'night' } }, entities: [{ entity: 'sensor.power', bar: { paint: inherited ? {} : paint } }] }
         : { bar: { paint }, entities: ['sensor.power'] };
     editor.setConfig(config);
     if (feature) editor.context = { entity_id: 'sensor.power' };
     editor.hass = { states: {}, connection: { connected: true,
-      sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: { night: {
+      sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: { night: {
         fill_style: 'bands', color: 'var(--accent-color)', segments,
         gradient_stops: [{ pos: 0, color: '#aabbcc' }, { pos: 100, color: '#ddeeff' }],
       } } } }] }] }),
@@ -32,7 +32,7 @@ async function mount(page, source, destination, inherited = false, width = 360) 
     parent.append(before, editor, after);
     await editor.updateComplete;
   }, { destination, inherited, segments, width });
-  const editor = page.locator(destination === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(destination === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   const prefix = destination === 'Entity' ? 'entity-0' : 'card';
   const root = editor.locator(`#${prefix}-paint-editor`);
   await expect(root.locator('[data-paint-preset] option[value="night"]')).toHaveCount(1);
@@ -185,16 +185,16 @@ for (const source of ['src', 'dist']) for (const destination of ['Card', 'Entity
 for (const source of ['src', 'dist']) for (const destination of ['Card', 'Entity', 'Feature']) {
   test(`${destination} consolidates CSS color controls across reopen and picker edits (${source})`, async ({ page }) => {
     await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
-    const tag = destination === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor';
+    const tag = destination === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor';
     await page.evaluate(async destination => {
       const feature = destination === 'Feature';
-      const registration = customElements.get(feature ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus');
+      const registration = customElements.get(feature ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay');
       const editor = await registration.getConfigElement();
       const paint = { fill_style: 'gradient', color: 'var(--initial-color)',
         segments: [{ from: 0, color: 'var(--segment-color)' }, { from: 50, color: '#abc' }],
         gradient_stops: [{ pos: 0, color: 'red' }, { pos: 50, color: 'var(--missing-color)' },
           { pos: 100, color: 'rgb(1, 2, 3)' }] };
-      const config = feature ? { type: 'custom:sensor-bar-card-plus-feature', bar: { paint } }
+      const config = feature ? { type: 'custom:sensor-bar-card-overlay-feature', bar: { paint } }
         : destination === 'Entity'
           ? { bar: { paint: { fill_style: 'gradient', color: '#112233' } },
             entities: [{ entity: 'sensor.power', bar: { paint } }] }
@@ -272,7 +272,7 @@ for (const source of ['src', 'dist']) for (const destination of ['Card', 'Entity
 
     await editor.evaluate(async (oldEditor, { destination, saved }) => {
       const feature = destination === 'Feature';
-      const registration = customElements.get(feature ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus');
+      const registration = customElements.get(feature ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay');
       const reopened = await registration.getConfigElement();
       reopened.setConfig(saved);
       if (feature) reopened.context = { entity_id: 'sensor.power' };

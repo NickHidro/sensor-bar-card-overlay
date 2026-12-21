@@ -15,8 +15,8 @@ for (const source of ['src', 'dist']) {
     expect(second.editor.isConnected).toBe(true);
     expect(first.window.customElements.get('ha-entity-picker')).toBeUndefined();
     expect(second.window.customElements.get('ha-entity-picker')).toBeDefined();
-    expect(first.window.customElements.get('sensor-bar-card-plus-editor')).toBe(first.editor.constructor);
-    expect(second.window.customElements.get('sensor-bar-card-plus-feature-editor')).toBe(second.editor.constructor);
+    expect(first.window.customElements.get('sensor-bar-card-overlay-editor')).toBe(first.editor.constructor);
+    expect(second.window.customElements.get('sensor-bar-card-overlay-feature-editor')).toBe(second.editor.constructor);
 
     first.editor.setConfig({ title: 'Before', entity: 'sensor.one' });
     const emitted = [];

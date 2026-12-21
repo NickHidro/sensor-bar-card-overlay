@@ -1,7 +1,7 @@
 
 
 # ============================================================================
-# Sensor Bar Card Plus Recipe: Needle Gauge Basics
+# Sensor Bar Card Overlay Recipe: Needle Gauge Basics
 # ============================================================================
 #
 # This recipe demonstrates the most basic form of needle mode.
@@ -28,7 +28,7 @@
 #
 # ============================================================================
 
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Needle Gauge Basics
 
 entities:

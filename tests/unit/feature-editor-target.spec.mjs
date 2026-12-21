@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { loadCardClass } from '../support/load-card-class.cjs';
-const type = 'custom:sensor-bar-card-plus-feature', root = { type: 'card' };
+const type = 'custom:sensor-bar-card-overlay-feature', root = { type: 'card' };
 const meta = () => ({ future: { items: [undefined, { keep: true }], unset: undefined }, unset: undefined });
 const raw = () => ({ type, ...meta(), target_color: 'blue', show_target_label: true, above_target_color: 'blue',
   target: { enabled: false, at: { fixed: 70, entity: 'sensor.t', ...meta() }, color: 'red', shape: 'triangle', direction: 'outward',

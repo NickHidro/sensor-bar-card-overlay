@@ -92,7 +92,7 @@ describe('historical runtime host integration', () => {
 
     const tileFeature = feature();
     tileFeature._requestUpdate = () => {};
-    tileFeature.setConfig({ type: 'custom:sensor-bar-card-plus-feature', entity,
+    tileFeature.setConfig({ type: 'custom:sensor-bar-card-overlay-feature', entity,
       peak: { enabled: true, window: 'today', window_entity: 'input_select.shared_window' } });
     tileFeature._reconcile();
     tileFeature.hass = makeHass('15m');

@@ -1,6 +1,6 @@
 const registriesByConnection = new WeakMap();
 const REGISTRY_PATH = 'sbcp_fragments.paint_presets';
-const MASTER_TYPE = 'custom:sensor-bar-card-plus';
+const MASTER_TYPE = 'custom:sensor-bar-card-overlay';
 const DASHBOARD_SETTING_KEYS = Object.freeze(['easter_eggs']);
 
 function visitCards(config, visit) {

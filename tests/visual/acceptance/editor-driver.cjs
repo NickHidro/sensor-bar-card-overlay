@@ -13,7 +13,7 @@ function seed(host) {
       segments: [{ from: 0, to: 50, color: '#112233', future: 'first' }, { from: 50, to: 100, color: '#445566', future: 'second' }],
       gradient_stops: [{ pos: 0, color: 'red', future: 'first' }, { pos: 100, color: 'red', future: 'second' }] },
     formatting: { unit: 'W', decimal: 2 } };
-  return { type: `custom:sensor-bar-card-plus${host === 'feature' ? '-feature' : ''}`, ...physical, future: { keep: true },
+  return { type: `custom:sensor-bar-card-overlay${host === 'feature' ? '-feature' : ''}`, ...physical, future: { keep: true },
     ...(host === 'standalone' ? { title: 'Power', layout: { height: 32, label: { position: 'hero', width: 150 }, hero: { value_size: 80 } },
       entities: [{ entity: 'sensor.power', ...structuredClone(physical), layout: { height: 32, label: { position: 'hero', width: 150 }, hero: { value_size: 80 } } }, { entity: 'sensor.other', name: 'Other' }] } : {}) };
 }
@@ -34,8 +34,8 @@ async function mount(page, host, config = seed(host), options = {}) {
       set disabled(value) { this.shadowRoot.querySelector('input').disabled=!!value; this.toggleAttribute('disabled',!!value); }
       get disabled() { return this.shadowRoot.querySelector('input').disabled; }
     });
-    const tag = host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor';
-    const runtimeTag = host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor';
+    const runtimeTag = host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(runtimeTag);
     const editor = await customElements.get(runtimeTag).getConfigElement(); window.__acceptance={host,tag,saved:structuredClone(config),events:[],echoes:0};
     window.__acceptanceAttach = editor => {
@@ -54,7 +54,7 @@ async function mount(page, host, config = seed(host), options = {}) {
     if(options.tall){const spacer=document.createElement('div');spacer.style.height='850px';container.append(spacer);}
     container.append(editor); await editor.updateComplete;
   }, {host,config,options});
-  return page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 const saved = page => page.evaluate(()=>structuredClone(window.__acceptance.saved));
 const count = page => page.evaluate(()=>window.__acceptance.events.length);

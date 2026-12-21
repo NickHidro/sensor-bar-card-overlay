@@ -210,7 +210,7 @@ describe('decorative effects editor controls', () => {
 
   it('prevents claiming a dashboard setting owned by another card and allows a local override', async () => {
     const dashboardConfig = { views: [{ cards: [
-      { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'never' } },
+      { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'never' } },
     ] }] };
     const { editor, events } = await createEditor({ entity: 'sensor.power' }, dashboardConfig);
     const checkbox = editor.shadowRoot.querySelector('#decorative-effects-dashboard-off');
@@ -227,7 +227,7 @@ describe('decorative effects editor controls', () => {
 
   it('removes an owned non-off dashboard setting without exposing it as an option', async () => {
     const dashboardConfig = { views: [{ cards: [
-      { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'always' } },
+      { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'always' } },
     ] }] };
     const { editor, events } = await createEditor({
       entity: 'sensor.power', dashboard_settings: { easter_eggs: 'always', future: { keep: true } },

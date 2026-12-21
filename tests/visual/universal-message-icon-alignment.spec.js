@@ -26,7 +26,7 @@ for (const source of ['src', 'dist']) {
       await feature.updateComplete;
     });
 
-    const hosts = [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')];
+    const hosts = [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')];
     for (const host of hosts) {
       const area = host.locator('.sbcp-messages');
       for (const severity of ['info', 'warning', 'error']) {

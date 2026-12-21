@@ -2,7 +2,7 @@
 
 The Screenshot dashboard is for manually curated documentation and presentation captures. Keep broad interactive QA in the Playground, copyable configurations in Recipes, compatibility examples in Heritage, and automated regression images in Playwright. Do not use Playwright snapshots as documentation artwork. The v1.7 capture manifest and its versioned views remain unchanged; v1.9 gets a separate `Direction Showcase v1.9` view.
 
-The Direction Showcase has been implemented and manually accepted in `examples/dashboards/sensor-bar-card-plus-screenshots.yaml` at path `sensor-bar-card-plus-direction-showcase-v19`. It is the comprehensive runnable/demo surface for v1.9 Direction behavior. This manifest records its compositions and the final public documentation image selection.
+The Direction Showcase has been implemented and manually accepted in `examples/dashboards/sensor-bar-card-overlay-screenshots.yaml` at path `sensor-bar-card-overlay-direction-showcase-v19`. It is the comprehensive runnable/demo surface for v1.9 Direction behavior. This manifest records its compositions and the final public documentation image selection.
 
 ## Showcase compositions and selected image
 

@@ -102,7 +102,7 @@ function expectNoDeprecatedEditedKeys(target) {
 
 // Initial markup includes collapsed controls. Logic and markup tests use the
 // lightweight fixture without disclosure setup; live DOM tests opt in to jsdom.
-describe('Sensor Bar Card Plus editor', () => {
+describe('Sensor Bar Card Overlay editor', () => {
   it('exposes Normal by default and edits only the card-level direction paths', () => {
     const editor = createEditor();
     const events = trackConfigEvents(editor);
@@ -1986,7 +1986,7 @@ describe('Sensor Bar Card Plus editor', () => {
     const events = trackConfigEvents(editor);
 
     editor.setConfig({
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       entities: [{
         bar: { color: '#ff9800', needle: true },
         formatting: { decimal: 2, unit: 'W' },

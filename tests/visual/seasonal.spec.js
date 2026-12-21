@@ -13,7 +13,7 @@ const seasonalCards = [
   {
     label: 'standard',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Standard fill',
       entity: 'sensor.seasonal_power',
       easter_eggs: 'forced',
@@ -24,7 +24,7 @@ const seasonalCards = [
   {
     label: 'needle-hero',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Hero needle',
       entities: [{
         entity: 'sensor.seasonal_temperature',
@@ -38,7 +38,7 @@ const seasonalCards = [
     label: 'compact',
     width: 240,
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       entity: 'sensor.seasonal_battery',
       layout: { height: 28, label: { position: 'inside' } },
       easter_eggs: 'forced',
@@ -47,7 +47,7 @@ const seasonalCards = [
   {
     label: 'multi',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Multi-sensor',
       entities: [
         { entity: 'sensor.seasonal_temperature', name: 'Indoor' },
@@ -60,7 +60,7 @@ const seasonalCards = [
   {
     label: 'bidirectional',
     config: {
-      type: 'custom:sensor-bar-card-plus',
+      type: 'custom:sensor-bar-card-overlay',
       title: 'Bidirectional',
       entity: 'sensor.seasonal_grid',
       baseline: { at: { fixed: 0 }, above: { color: '#34d399' }, below: { color: '#ef4444' } },
@@ -83,7 +83,7 @@ async function renderCards(page, cards = seasonalCards, width = 900) {
 
 function cardMetrics(page) {
   return page.evaluate(() => [...document.querySelectorAll('#mount [data-seasonal-card]')].map(wrapper => {
-    const card = wrapper.querySelector('sensor-bar-card-plus');
+    const card = wrapper.querySelector('sensor-bar-card-overlay');
     const haCard = card.shadowRoot.querySelector('ha-card');
     const root = card.shadowRoot.querySelector('.sbcp-seasonal');
     const rows = card.shadowRoot.querySelector('.rows');
@@ -107,10 +107,10 @@ function cardMetrics(page) {
 
 test('forced seasonal effects render independently on representative SBCP cards', async ({ page }, testInfo) => {
   await renderCards(page);
-  const cards = page.locator('sensor-bar-card-plus');
+  const cards = page.locator('sensor-bar-card-overlay');
   await expect(cards).toHaveCount(seasonalCards.length);
 
-  await expect.poll(async () => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-plus')]
+  await expect.poll(async () => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-overlay')]
     .map(card => card.shadowRoot.querySelectorAll('.sbcp-seasonal-item').length)
     .every(count => count > 0)), { timeout: 6000 }).toBe(true);
 
@@ -167,7 +167,7 @@ test('forced seasonal effects render independently on representative SBCP cards'
 
 test('seasonal overlay never changes Card dimensions', async ({ page }) => {
   const config = {
-    type: 'custom:sensor-bar-card-plus',
+    type: 'custom:sensor-bar-card-overlay',
     title: 'Dimension check',
     entities: [
       { entity: 'sensor.seasonal_temperature', name: 'Indoor' },
@@ -178,7 +178,7 @@ test('seasonal overlay never changes Card dimensions', async ({ page }) => {
     { label: 'forced', config: { ...config, easter_eggs: 'forced' } },
     { label: 'never', config: { ...config, easter_eggs: 'never' } },
   ], 760);
-  const cards = page.locator('sensor-bar-card-plus');
+  const cards = page.locator('sensor-bar-card-overlay');
   await expect.poll(() => cards.first().locator('.sbcp-seasonal-item').count(), { timeout: 6000 }).toBeGreaterThan(0);
   const metrics = await cardMetrics(page);
   const [forced, disabled] = metrics;
@@ -195,7 +195,7 @@ test('dashboard-level forced settings apply across cards while a local override 
   await page.evaluate(async ({ states }) => {
     const dashboard = {
       views: [{ cards: [
-        { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'forced' } },
+        { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'forced' } },
       ] }],
     };
     window.__visualHistory = window.__sbcpHistoryFixture(states, [50], { dashboardConfig: dashboard });
@@ -205,18 +205,18 @@ test('dashboard-level forced settings apply across cards while a local override 
         {
           label: 'inherits',
           hass: window.__visualHistory.hass,
-          config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power' },
+          config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power' },
         },
         {
           label: 'override',
           hass: window.__visualHistory.hass,
-          config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power', easter_eggs: 'never' },
+          config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power', easter_eggs: 'never' },
         },
       ],
     });
   }, { states });
 
-  const cards = page.locator('sensor-bar-card-plus');
+  const cards = page.locator('sensor-bar-card-overlay');
   await expect.poll(() => cards.nth(0).locator('.sbcp-seasonal-item').count(), { timeout: 6000 }).toBeGreaterThan(0);
   await page.waitForTimeout(2200);
   await expect(cards.nth(1).locator('.sbcp-seasonal')).toHaveCount(0);
@@ -227,25 +227,25 @@ test('dashboard discovery is shared and does not re-read on sensor updates', asy
   await page.evaluate(async ({ states }) => {
     const dashboard = {
       views: [{ cards: [
-        { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'forced' } },
+        { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'forced' } },
       ] }],
     };
     window.__visualHistory = window.__sbcpHistoryFixture(states, [50], { dashboardConfig: dashboard });
     await window.__sbcpRenderCards({
       width: 760,
       cards: [
-        { config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power' }, hass: window.__visualHistory.hass },
-        { config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_temperature' }, hass: window.__visualHistory.hass },
+        { config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power' }, hass: window.__visualHistory.hass },
+        { config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_temperature' }, hass: window.__visualHistory.hass },
       ],
     });
   }, { states });
-  const card = page.locator('sensor-bar-card-plus').first();
+  const card = page.locator('sensor-bar-card-overlay').first();
   await expect.poll(() => card.locator('.sbcp-seasonal-item').count(), { timeout: 4000 }).toBeGreaterThan(0);
   const reads = await page.evaluate(() => window.__visualHistory.dashboardReads.count);
   expect(reads).toBe(1);
   for (let index = 0; index < 8; index += 1) {
     await page.evaluate(index => {
-      const element = document.querySelector('sensor-bar-card-plus');
+      const element = document.querySelector('sensor-bar-card-overlay');
       element.hass = {
         ...element._hass,
         states: { ...element._hass.states, 'sensor.seasonal_power': { state: String(70 + index), attributes: { unit_of_measurement: 'kW' } } },
@@ -259,7 +259,7 @@ test('dashboard discovery is shared and does not re-read on sensor updates', asy
 test('duplicate dashboard seasonal definitions are reported through Messages', async ({ page }) => {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async ({ states }) => {
-    const definition = { type: 'custom:sensor-bar-card-plus', dashboard_settings: { easter_eggs: 'always' } };
+    const definition = { type: 'custom:sensor-bar-card-overlay', dashboard_settings: { easter_eggs: 'always' } };
     const dashboard = { views: [{ cards: [definition, { ...definition }] }] };
     window.__visualHistory = window.__sbcpHistoryFixture(states, [50], { dashboardConfig: dashboard });
     await window.__sbcpRenderCards({
@@ -270,7 +270,7 @@ test('duplicate dashboard seasonal definitions are reported through Messages', a
       }],
     });
   }, { states });
-  const messages = page.locator('sensor-bar-card-plus').locator('.sbcp-messages');
+  const messages = page.locator('sensor-bar-card-overlay').locator('.sbcp-messages');
   await expect.poll(() => messages.isVisible(), { timeout: 4000 }).toBe(true);
   await expect(messages).toContainText('defined by 2 Cards');
   await expect(messages).toContainText('Seasonal decorations');
@@ -280,10 +280,10 @@ test('seasonal effects follow the local Christmas calendar', async ({ page }) =>
   await page.clock.install({ time: new Date('2026-12-25T12:00:00') });
   await renderCards(page, [{
     label: 'christmas-day',
-    config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power' },
+    config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power' },
   }], 420);
   await expect.poll(
-    () => page.locator('sensor-bar-card-plus').locator('.sbcp-seasonal-item').count(),
+    () => page.locator('sensor-bar-card-overlay').locator('.sbcp-seasonal-item').count(),
     { timeout: 7000 },
   ).toBeGreaterThan(0);
 
@@ -293,20 +293,20 @@ test('seasonal effects follow the local Christmas calendar', async ({ page }) =>
     window.__visualHistory = window.__sbcpHistoryFixture(states, [50]);
     await window.__sbcpRenderCards({
       width: 420,
-      cards: [{ config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power' }, hass: window.__visualHistory.hass }],
+      cards: [{ config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power' }, hass: window.__visualHistory.hass }],
     });
   }, { states });
   await page.waitForTimeout(6500);
-  await expect(page.locator('sensor-bar-card-plus').locator('.sbcp-seasonal')).toHaveCount(0);
+  await expect(page.locator('sensor-bar-card-overlay').locator('.sbcp-seasonal')).toHaveCount(0);
 });
 
 test('reduced motion keeps a brief fade-only seasonal effect', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await renderCards(page, [{
     label: 'reduced',
-    config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power', easter_eggs: 'forced' },
+    config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power', easter_eggs: 'forced' },
   }], 420);
-  const card = page.locator('sensor-bar-card-plus');
+  const card = page.locator('sensor-bar-card-overlay');
   await expect.poll(() => card.locator('.sbcp-seasonal-item').count(), { timeout: 6000 }).toBeGreaterThan(0);
   const result = await card.evaluate(element => {
     const root = element.shadowRoot.querySelector('.sbcp-seasonal');
@@ -335,12 +335,12 @@ test('seasonal artwork renders on light and dark card surfaces', async ({ page }
       await window.__sbcpRenderCards({
         width: 420,
         cards: [{
-          config: { type: 'custom:sensor-bar-card-plus', entity: 'sensor.seasonal_power', easter_eggs: 'forced' },
+          config: { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.seasonal_power', easter_eggs: 'forced' },
           hass: window.__visualHistory.hass,
         }],
       });
     }, { states, theme });
-    const card = page.locator('sensor-bar-card-plus');
+    const card = page.locator('sensor-bar-card-overlay');
     await expect.poll(() => card.locator('.sbcp-seasonal-item').count(), { timeout: 6000 }).toBeGreaterThan(0);
     await expect.poll(() => card.locator('.sbcp-seasonal-item').first().evaluate(item => item.naturalWidth))
       .toBeGreaterThan(0);

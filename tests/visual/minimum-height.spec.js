@@ -31,14 +31,14 @@ async function renderRows(page, entities, { width = 720, position = 'off' } = {}
     });
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, { entities, width, position });
-  await expect(page.locator('sensor-bar-card-plus .row[data-entity]')).toHaveCount(entities.length);
+  await expect(page.locator('sensor-bar-card-overlay .row[data-entity]')).toHaveCount(entities.length);
   for (const entity of entities.filter(item => item.peak?.enabled)) {
-    await expect(page.locator(`sensor-bar-card-plus .row[data-entity="${entity.entity}"] .peak-marker`)).not.toHaveCSS('display', 'none');
+    await expect(page.locator(`sensor-bar-card-overlay .row[data-entity="${entity.entity}"] .peak-marker`)).not.toHaveCSS('display', 'none');
   }
 }
 
 async function readGeometry(page) {
-  return page.locator('sensor-bar-card-plus').evaluate((card) => {
+  return page.locator('sensor-bar-card-overlay').evaluate((card) => {
     const root = card.shadowRoot;
     const box = (node) => {
       const rect = node.getBoundingClientRect();
@@ -257,7 +257,7 @@ test('24px opposing inward markers at exactly 50% retain painted-glyph clearance
       hass: history.hass,
     });
   });
-  await expect(page.locator('sensor-bar-card-plus .row[data-entity="sensor.aligned_peak_floor"] .peak-marker')).not.toHaveCSS('display', 'none');
+  await expect(page.locator('sensor-bar-card-overlay .row[data-entity="sensor.aligned_peak_floor"] .peak-marker')).not.toHaveCSS('display', 'none');
   const { rows } = await readGeometry(page);
   expect(rows).toHaveLength(3);
   const expected = [
@@ -350,7 +350,7 @@ for (const position of ['left', 'above', 'inside', 'hero']) {
 test('24px Needle endpoint clipping preserves a visible full-height stripe', async ({ page }) => {
   await renderRows(page, [{ entity: 'sensor.needle', bar: { needle: { show: true } } }]);
   for (const value of [0, 100]) {
-    await page.locator('sensor-bar-card-plus').evaluate((card, value) => {
+    await page.locator('sensor-bar-card-overlay').evaluate((card, value) => {
       card.hass = { states: { 'sensor.needle': { state: String(value), attributes: { unit_of_measurement: 'W' } } } };
     }, value);
     const geometry = await readGeometry(page);

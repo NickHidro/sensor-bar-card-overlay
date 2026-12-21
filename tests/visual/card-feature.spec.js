@@ -9,7 +9,7 @@ async function mount(page, options = {}) {
     ...options,
   }), options);
 }
-const feature = page => page.locator('sensor-bar-card-plus-feature').first();
+const feature = page => page.locator('sensor-bar-card-overlay-feature').first();
 
 for (const source of ['src', 'dist']) {
   test(`Card registry updates reconcile owner and consumer Messages without duplicates (${source})`, async ({ page }) => {
@@ -17,12 +17,12 @@ for (const source of ['src', 'dist']) {
     await page.evaluate(async () => {
       window.history.replaceState({}, '', '/dashboard-paint/view');
       const configs = [
-        { type: 'custom:sensor-bar-card-plus', entity: 'sensor.power',
+        { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power',
           preset_library: { paint: { Thermal: { fill_style: 'solid', color: '#ff0000' }, Energy: { color: '#00ff00' } } },
           bar: { paint: { preset: 'Thermal' } } },
-        { type: 'custom:sensor-bar-card-plus', entity: 'sensor.power',
+        { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power',
           preset_library: { paint: { Thermal: { fill_style: 'solid', color: '#0000ff' }, Sunset: { color: '#ffaa00' } } } },
-        { type: 'custom:sensor-bar-card-plus', entity: 'sensor.power' },
+        { type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power' },
       ];
       window.__paintDashboard = { views: [{ cards: structuredClone(configs) }] };
       window.__paintRegistryFetches = 0;
@@ -35,7 +35,7 @@ for (const source of ['src', 'dist']) {
       const hass = { connected: true, connection, states: { 'sensor.power': window.__sbcpCreateState(42) } };
       const mount = document.querySelector('#mount');
       window.__paintCards = configs.map(config => {
-        const card = document.createElement('sensor-bar-card-plus');
+        const card = document.createElement('sensor-bar-card-overlay');
         card.setConfig(config);
         mount.append(card);
         card.hass = hass;
@@ -43,7 +43,7 @@ for (const source of ['src', 'dist']) {
       });
     });
 
-    const card = index => page.locator('sensor-bar-card-plus').nth(index);
+    const card = index => page.locator('sensor-bar-card-overlay').nth(index);
     const messages = index => card(index).locator('.sbcp-messages');
     const warningCount = index => messages(index).locator('.sbcp-message-count[data-severity="warning"] span:last-child');
     await expect(messages(0).locator('.sbcp-message')).toHaveCount(2);
@@ -68,7 +68,7 @@ for (const source of ['src', 'dist']) {
     const fetchCount = await page.evaluate(() => window.__paintRegistryFetches);
     await page.evaluate(() => {
       const cardB = window.__paintCards[1];
-      cardB.setConfig({ type: 'custom:sensor-bar-card-plus', entity: 'sensor.power' });
+      cardB.setConfig({ type: 'custom:sensor-bar-card-overlay', entity: 'sensor.power' });
       window.__paintDashboard = { views: [{ cards: [
         structuredClone(window.__paintCards[0]._actionConfig),
         structuredClone(window.__paintCards[1]._actionConfig),
@@ -102,7 +102,7 @@ test('Direction visual: standalone and Card Feature rendering stay in parity', a
   }, config);
   await page.evaluate(() => {
     const mount = document.querySelector('#mount');
-    const card = mount.querySelector('sensor-bar-card-plus');
+    const card = mount.querySelector('sensor-bar-card-overlay');
     const host = mount.querySelector('.feature-host');
     host.style.width = '390px';
     for (const [element, label] of [[card, 'Standalone'], [host, 'Card Feature']]) {
@@ -124,8 +124,8 @@ test('Direction visual: standalone and Card Feature rendering stay in parity', a
       };
     };
     return {
-      card: read(document.querySelector('sensor-bar-card-plus').shadowRoot),
-      feature: read(document.querySelector('sensor-bar-card-plus-feature').shadowRoot),
+      card: read(document.querySelector('sensor-bar-card-overlay').shadowRoot),
+      feature: read(document.querySelector('sensor-bar-card-overlay-feature').shadowRoot),
     };
   });
   expect(result.card).toEqual(result.feature);
@@ -153,7 +153,7 @@ for (const [width, height, position] of [[640, 42, 'bottom'], [96, 24, 'inline']
     }, { config, width, height, position });
 
     const expectedPaint = 'linear-gradient(to right, rgb(0, 128, 0) 0%, rgb(255, 165, 0) 50%, rgb(255, 0, 0) 100%)';
-    const card = page.locator('sensor-bar-card-plus');
+    const card = page.locator('sensor-bar-card-overlay');
     for (const element of [feature(page), card]) {
       const paint = element.locator('[data-layer="base"]');
       await expect(paint).toBeVisible();
@@ -171,8 +171,8 @@ for (const [width, height, position] of [[640, 42, 'bottom'], [96, 24, 'inline']
     // Exercise both adapters' patch paths as well as their initial rendering.
     await page.evaluate(async () => {
       const states = { 'sensor.power': window.__sbcpCreateState(65.2) };
-      document.querySelector('sensor-bar-card-plus').hass = { states };
-      const feature = document.querySelector('sensor-bar-card-plus-feature');
+      document.querySelector('sensor-bar-card-overlay').hass = { states };
+      const feature = document.querySelector('sensor-bar-card-overlay-feature');
       feature.hass = { states };
       await feature.updateComplete;
     });
@@ -359,19 +359,19 @@ test('coexisting hosts share history while keeping feature scale state independe
     await window.__sbcpRenderFeature({ config, hass: fixture.hass });
     await window.__sbcpRenderFeature({ config, hass: { ...fixture.hass, states: { ...fixture.hass.states, 'sensor.min': window.__sbcpCreateState(-20), 'sensor.max': window.__sbcpCreateState(60) } } });
   });
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-plus-feature')].every(el => el.shadowRoot.querySelector('#surface')?.getAttribute('aria-label')?.includes('Peak at 80')))).toBe(true);
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-overlay-feature')].every(el => el.shadowRoot.querySelector('#surface')?.getAttribute('aria-label')?.includes('Peak at 80')))).toBe(true);
   expect(await page.evaluate(() => window.historyFixture.subscriptions)).toBe(1);
   expect(await page.evaluate(() => window.historyFixture.requests.length)).toBeGreaterThan(0);
   await page.evaluate(async () => {
     window.historyFixture.update('sensor.power', 40);
     const next = { ...window.historyFixture.hass, states: { ...window.historyFixture.hass.states, 'sensor.min': window.__sbcpCreateState(90), 'sensor.max': window.__sbcpCreateState(10) } };
-    for (const el of document.querySelectorAll('sensor-bar-card-plus-feature')) el.hass = next;
+    for (const el of document.querySelectorAll('sensor-bar-card-overlay-feature')) el.hass = next;
   });
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-plus-feature')].every(el => {
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('sensor-bar-card-overlay-feature')].every(el => {
     const label = el.shadowRoot.querySelector('#surface')?.getAttribute('aria-label');
     return label?.includes('Peak at 80') && label.includes('Floor at 40');
   }))).toBe(true);
-  const features = page.locator('sensor-bar-card-plus-feature');
+  const features = page.locator('sensor-bar-card-overlay-feature');
   await expect(features.nth(0).locator('.peak-marker')).toHaveCSS('left', '512px');
   await expect(features.nth(0).locator('.floor-marker')).toHaveCSS('left', '256px');
   await expect(features.nth(1).locator('.peak-marker')).toHaveCSS('left', '640px');
@@ -467,13 +467,13 @@ test('theme changes remain inherited and passive glyphs leave parent interaction
 test('reloading the resource in the browser preserves elements and discovery entries', async ({ page }) => {
   await mount(page);
   const result = await page.evaluate(async () => {
-    const ctor = customElements.get('sensor-bar-card-plus-feature');
-    await import('/src/sensor-bar-card-plus.js?reload=feature-test');
+    const ctor = customElements.get('sensor-bar-card-overlay-feature');
+    await import('/src/sensor-bar-card-overlay.js?reload=feature-test');
     return {
-      sameConstructor: ctor === customElements.get('sensor-bar-card-plus-feature'),
-      cards: window.customCards.filter(card => card.type === 'sensor-bar-card-plus').length,
-      features: window.customCardFeatures.filter(feature => feature.type === 'sensor-bar-card-plus-feature').length,
-      visible: !document.querySelector('sensor-bar-card-plus-feature').shadowRoot.querySelector('#bar').hidden,
+      sameConstructor: ctor === customElements.get('sensor-bar-card-overlay-feature'),
+      cards: window.customCards.filter(card => card.type === 'sensor-bar-card-overlay').length,
+      features: window.customCardFeatures.filter(feature => feature.type === 'sensor-bar-card-overlay-feature').length,
+      visible: !document.querySelector('sensor-bar-card-overlay-feature').shadowRoot.querySelector('#bar').hidden,
     };
   });
   expect(result).toEqual({ sameConstructor: true, cards: 1, features: 1, visible: true });
@@ -494,7 +494,7 @@ test('feature reconnect and a new instance recover shared Recorder history', asy
     first.remove();
     window.historyFixture.update('sensor.power', 20);
     host.append(first);
-    window.fresh = document.createElement('sensor-bar-card-plus-feature');
+    window.fresh = document.createElement('sensor-bar-card-overlay-feature');
     window.fresh.setConfig(first._config); window.fresh.hass = window.historyFixture.hass;
     host.append(window.fresh);
   });

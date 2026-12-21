@@ -27,7 +27,7 @@ async function render(page, mode, rows = variants) {
       scale: { min: -2000000000000, max: 2000000000000 }, bar: { animated: false }, entities,
     }, states });
     // The harness's HA icon stub has no painted content; use a fixed-size SVG.
-    document.querySelector('sensor-bar-card-plus').shadowRoot.querySelectorAll('ha-icon').forEach((icon) => {
+    document.querySelector('sensor-bar-card-overlay').shadowRoot.querySelectorAll('ha-icon').forEach((icon) => {
       icon.style.cssText = 'display:block;width:20px;height:20px';
       icon.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M12 0 2 12h7l-1 8 10-12h-7z"/></svg>';
     });
@@ -35,7 +35,7 @@ async function render(page, mode, rows = variants) {
 }
 
 async function measure(page, width) {
-  return page.locator('sensor-bar-card-plus').evaluate(async (card, width) => {
+  return page.locator('sensor-bar-card-overlay').evaluate(async (card, width) => {
     if (width !== undefined) document.querySelector('#mount').style.width = `${width}px`;
     // Allow ResizeObserver and the coalesced two-stage layout pass to complete.
     for (let i = 0; i < 8; i++) await new Promise(requestAnimationFrame);
@@ -131,12 +131,12 @@ test('Above fitting preserves a wide unit and is independent of previous hidden 
   await measure(page, 140);
   const recovered = await measure(page, 720);
   // Re-running responsive sizing at identical geometry must be idempotent.
-  await page.locator('sensor-bar-card-plus').evaluate((card) => card._runPostLayoutPasses());
+  await page.locator('sensor-bar-card-overlay').evaluate((card) => card._runPostLayoutPasses());
   expect(await measure(page)).toEqual(recovered);
   expect(recovered).toEqual(wide);
   for (const width of [320, 240, 200, 140]) {
     const rows = await measure(page, width);
-    await page.locator('sensor-bar-card-plus').evaluate((card) => card._runPostLayoutPasses());
+    await page.locator('sensor-bar-card-overlay').evaluate((card) => card._runPostLayoutPasses());
     expect(await measure(page)).toEqual(rows);
   }
 });
@@ -157,7 +157,7 @@ test('Inside keeps a fully fitting long reading before name and matches its expa
 test('Inside content density changes at its measured value-relative boundaries', async ({ page }) => {
   await render(page, 'inside', [{ id: 'relative', name: 'Power', value: '7.2',
     unit: 'kilowatt-hours equivalent per household with calibration correction', icon: false }]);
-  const natural = await page.locator('sensor-bar-card-plus').evaluate((card) => {
+  const natural = await page.locator('sensor-bar-card-overlay').evaluate((card) => {
     const value = card.shadowRoot.querySelector('.inside-value');
     return card._measureInsideValueMarkupWidth(value, '7.20', decodeURIComponent(value.dataset.unit), false);
   });
@@ -177,7 +177,7 @@ test('Inside content density changes at its measured value-relative boundaries',
 for (const mode of ['above', 'inside', 'off', 'left', 'hero']) {
   test(`${mode} 24px adjacent rows preserve marker-label reservations`, async ({ page }) => {
     await render(page, mode, variants.filter((v) => ['name', 'unit', 'disabled'].includes(v.id)));
-    await page.locator('sensor-bar-card-plus').evaluate((card) => {
+    await page.locator('sensor-bar-card-overlay').evaluate((card) => {
       card.setConfig({ ...card._config, layout: { height: 24, label: { position: card._config.entities[0].layout.label.position } },
         bar: { animated: false }, entities: card._config.entities.map((entity) => ({
           entity: entity.entity, name: entity.name, icon: entity.icon,
@@ -191,7 +191,7 @@ for (const mode of ['above', 'inside', 'off', 'left', 'hero']) {
     });
     for (const width of [720, 320, 180, 140, 180, 720]) {
       await measure(page, width);
-      const rows = await page.locator('sensor-bar-card-plus').evaluate((card) => {
+      const rows = await page.locator('sensor-bar-card-overlay').evaluate((card) => {
         const visible = (n) => getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().height > 0;
         const box = (n) => { const r = n.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; };
         return [...card.shadowRoot.querySelectorAll('.row')].map((row) => ({
@@ -244,7 +244,7 @@ test('Inside compacts pill padding before hiding a number that fits the rail int
   await render(page, 'inside', [{ id: 'padding', name: 'Power', value: '123456789012345678901234.56',
     unit: 'kilowatt-hours equivalent per household' }]);
   await measure(page, 260);
-  const width = await page.locator('sensor-bar-card-plus').evaluate((card) => {
+  const width = await page.locator('sensor-bar-card-overlay').evaluate((card) => {
     const value = card.shadowRoot.querySelector('.inside-value');
     const inner = value.closest('.bar-inner-label');
     value.dataset.valueFit = 'normal';
@@ -419,7 +419,7 @@ async function renderLeftConvergence(page, width) {
 }
 
 async function settleLeftConvergence(page, width) {
-  return page.locator('sensor-bar-card-plus').evaluate(async (card, width) => {
+  return page.locator('sensor-bar-card-overlay').evaluate(async (card, width) => {
     if (width !== undefined) document.querySelector('#mount').style.width = `${width}px`;
     const visible = (node) => !!node && getComputedStyle(node).display !== 'none'
       && getComputedStyle(node).visibility !== 'hidden' && node.getBoundingClientRect().width > 0;
@@ -515,7 +515,7 @@ for (const finalWidth of [115, 360, 450, 460, 470, 720]) {
       expect(helpers[0].top).toBe(finalWidth < 460);
       // Equivalent geometry with deliberately conflicting prior placement must
       // also converge; this isolates history from all content measurements.
-      await page.locator('sensor-bar-card-plus').evaluate((card) => {
+      await page.locator('sensor-bar-card-overlay').evaluate((card) => {
         [...card.shadowRoot.querySelectorAll('.row')].forEach((row, index) => {
           card._leftModeResponsiveHistory.set(card._config.entities[Number(row.dataset.rowIndex)], index % 2 === 0);
         });

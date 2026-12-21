@@ -15,7 +15,7 @@ const set = (config, path, value) => {
 
 async function mount(page, source, host, destination, paint, parentPaint, presets) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
-  const config = { type: host === 'Feature' ? 'custom:sensor-bar-card-plus-feature' : 'custom:sensor-bar-card-plus',
+  const config = { type: host === 'Feature' ? 'custom:sensor-bar-card-overlay-feature' : 'custom:sensor-bar-card-overlay',
     scale: { min: 0, max: 100 }, bar: { animated: false }, baseline: { at: 50 }, target: { at: 60 }, future: { keep: true },
     ...(host === 'Feature' ? {} : { entities: [{ entity: 'sensor.power', future: true }] }),
   };
@@ -23,14 +23,14 @@ async function mount(page, source, host, destination, paint, parentPaint, preset
   if (parentPaint !== undefined) set(config, pathFor(destination), parentPaint);
   if (paint !== undefined) set(scope, pathFor(destination), paint);
   await page.evaluate(async ({ config, host, destination, presets }) => {
-    const tag = host === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = host === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const runtime = document.createElement(tag);
     const states = { 'sensor.power': { entity_id: 'sensor.power', state: ['baseline-below', 'target-below'].includes(destination) ? '20' : '80', attributes: {} } };
     const hass = { states, ...(presets ? { connection: {
       connected: true,
-      sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-plus', preset_library: { paint: presets } }] }] }),
+      sendMessagePromise: async () => ({ views: [{ cards: [{ type: 'custom:sensor-bar-card-overlay', preset_library: { paint: presets } }] }] }),
       subscribeEvents: async () => () => {}, addEventListener() {}, removeEventListener() {},
     } } : {}) };
     const parent = document.createElement('section');
@@ -53,14 +53,14 @@ async function mount(page, source, host, destination, paint, parentPaint, preset
     await editor.updateComplete;
     await runtime.updateComplete;
   }, { config, host, destination, presets });
-  return page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  return page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
 }
 
 async function mountMultiEntityEditor(page, source) {
   const editor = await mount(page, source, 'Card', 'bar');
   await page.evaluate(() => {
-    const editor = document.querySelector('sensor-bar-card-plus-editor');
-    const runtime = document.querySelector('sensor-bar-card-plus');
+    const editor = document.querySelector('sensor-bar-card-overlay-editor');
+    const runtime = document.querySelector('sensor-bar-card-overlay');
     const config = structuredClone(window.__paintConfig);
     config.entities = ['sensor.one', 'sensor.two', 'sensor.three'].map((entity, index) => ({
       entity, name: `Entity ${index + 1}`,
@@ -142,7 +142,7 @@ const savedPaint = (page, host, destination) => page.evaluate(({ host, path }) =
 }, { host, path: pathFor(destination) });
 
 function layer(page, host, destination) {
-  const runtime = page.locator(host === 'Feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus');
+  const runtime = page.locator(host === 'Feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay');
   return runtime.locator(`.bar-paint-layer[data-layer="${destination === 'bar' ? 'base' : destination === 'target-above' ? 'above-target' : destination === 'target-below' ? 'below-target' : destination}"]`);
 }
 
@@ -353,8 +353,8 @@ for (const source of ['src', 'dist']) for (const host of hosts) for (const desti
     set(updated, pathFor(destination), { preset: 'Temperature Colors' });
     await page.evaluate(async next => {
       window.__paintConfig = structuredClone(next);
-      const editor = document.querySelector('sensor-bar-card-plus-editor');
-      const runtime = document.querySelector('sensor-bar-card-plus');
+      const editor = document.querySelector('sensor-bar-card-overlay-editor');
+      const runtime = document.querySelector('sensor-bar-card-overlay');
       editor.setConfig(next); runtime.setConfig(next);
       await Promise.all([editor.updateComplete, runtime.updateComplete]);
     }, updated);
@@ -370,8 +370,8 @@ for (const source of ['src', 'dist']) for (const host of hosts) for (const desti
     set(changedAgain, pathFor(destination), parent);
     await page.evaluate(async next => {
       window.__paintConfig = structuredClone(next);
-      const editor = document.querySelector('sensor-bar-card-plus-editor');
-      const runtime = document.querySelector('sensor-bar-card-plus');
+      const editor = document.querySelector('sensor-bar-card-overlay-editor');
+      const runtime = document.querySelector('sensor-bar-card-overlay');
       editor.setConfig(next); runtime.setConfig(next);
       await Promise.all([editor.updateComplete, runtime.updateComplete]);
     }, changedAgain);
@@ -402,8 +402,8 @@ for (const source of ['src', 'dist']) for (const host of hosts) for (const desti
     set(next, pathFor(destination), { preset: 'Temperature Colors', color: '#778899' });
     await page.evaluate(async config => {
       window.__paintConfig = structuredClone(config);
-      const editor = document.querySelector('sensor-bar-card-plus-editor');
-      const runtime = document.querySelector('sensor-bar-card-plus');
+      const editor = document.querySelector('sensor-bar-card-overlay-editor');
+      const runtime = document.querySelector('sensor-bar-card-overlay');
       editor.setConfig(config); runtime.setConfig(config);
       await Promise.all([editor.updateComplete, runtime.updateComplete]);
     }, next);
@@ -591,8 +591,8 @@ for (const source of ['src', 'dist']) for (const host of hosts) test(`${host} le
     scope.bar.opacity = 65;
     scope.bar.future_legacy_metadata = { keep: true };
     window.__paintConfig = structuredClone(config);
-    const editor = document.querySelector('sensor-bar-card-plus-editor, sensor-bar-card-plus-feature-editor');
-    const runtime = document.querySelector('sensor-bar-card-plus, sensor-bar-card-plus-feature');
+    const editor = document.querySelector('sensor-bar-card-overlay-editor, sensor-bar-card-overlay-feature-editor');
+    const runtime = document.querySelector('sensor-bar-card-overlay, sensor-bar-card-overlay-feature');
     editor.setConfig(config);
     runtime.setConfig(config);
     await Promise.all([editor.updateComplete, runtime.updateComplete]);
@@ -760,48 +760,48 @@ for (const source of ['src', 'dist']) test(`Entity Bar None uses the same defaul
   await expect(preset).toBeFocused();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const afterNone = await page.evaluate(() => ({
-    options: [...document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    options: [...document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor [data-paint-preset="true"]').options].map(option => option.textContent),
-    editorPaint: getComputedStyle(document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    editorPaint: getComputedStyle(document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor .paint-editor-swatch')).backgroundImage,
-    editorOpacity: getComputedStyle(document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    editorOpacity: getComputedStyle(document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor .paint-editor-swatch')).opacity,
-    runtimePaint: getComputedStyle(document.querySelector('sensor-bar-card-plus')
+    runtimePaint: getComputedStyle(document.querySelector('sensor-bar-card-overlay')
       .shadowRoot.querySelector('.bar-paint-layer[data-layer="base"]')).backgroundImage,
-    runtimeOpacity: getComputedStyle(document.querySelector('sensor-bar-card-plus')
+    runtimeOpacity: getComputedStyle(document.querySelector('sensor-bar-card-overlay')
       .shadowRoot.querySelector('.bar-paint-layer[data-layer="base"]')).opacity,
-    inherit: document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    inherit: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-bar-inherit').checked,
-    summary: document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    summary: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-group-bar-summary').textContent,
-    fillStyle: document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    fillStyle: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor [data-paint-property="fill_style"]').value,
-    selectedPreset: document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    selectedPreset: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor [data-paint-preset="true"]').value,
-    opacitySource: document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    opacitySource: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor [data-paint-source="opacity"]').textContent,
     events: window.__paintEvents.length,
     scroll: window.__entityNoneScroll.scrollTop,
     top: window.__entityNoneMounted[1].getBoundingClientRect().top,
     mounted: window.__entityNoneMounted.every(node => node?.isConnected)
-      && window.__entityNoneMounted[0] === document.querySelector('sensor-bar-card-plus-editor').shadowRoot.querySelector('#entity-0-paint-editor'),
+      && window.__entityNoneMounted[0] === document.querySelector('sensor-bar-card-overlay-editor').shadowRoot.querySelector('#entity-0-paint-editor'),
   }));
   const fillStyle = paint.locator('[data-paint-property="fill_style"]');
   await fillStyle.selectOption('bands');
   await expect.poll(() => savedPaint(page, 'Entity', 'bar')).toEqual({ opacity: 65, preset: null, fill_style: 'bands' });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const afterBands = await page.evaluate(() => ({
-    editorPaint: getComputedStyle(document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    editorPaint: getComputedStyle(document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor .paint-editor-swatch')).backgroundImage,
-    editorOpacity: getComputedStyle(document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    editorOpacity: getComputedStyle(document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor .paint-editor-swatch')).opacity,
-    runtimePaint: getComputedStyle(document.querySelector('sensor-bar-card-plus')
+    runtimePaint: getComputedStyle(document.querySelector('sensor-bar-card-overlay')
       .shadowRoot.querySelector('.bar-paint-layer[data-layer="base"]')).backgroundImage,
-    runtimeOpacity: getComputedStyle(document.querySelector('sensor-bar-card-plus')
+    runtimeOpacity: getComputedStyle(document.querySelector('sensor-bar-card-overlay')
       .shadowRoot.querySelector('.bar-paint-layer[data-layer="base"]')).opacity,
     events: window.__paintEvents.length,
     mounted: window.__entityNoneMounted.every(node => node?.isConnected)
-      && window.__entityNoneMounted[0] === document.querySelector('sensor-bar-card-plus-editor').shadowRoot.querySelector('#entity-0-paint-editor'),
+      && window.__entityNoneMounted[0] === document.querySelector('sensor-bar-card-overlay-editor').shadowRoot.querySelector('#entity-0-paint-editor'),
   }));
   const hasDefaultPalette = value => ['rgb(76, 175, 80)', 'rgb(255, 152, 0)', 'rgb(244, 67, 54)']
     .every(color => value.includes(color));
@@ -866,17 +866,17 @@ for (const source of ['src', 'dist']) test(`Entity Bar inheritance clears local 
   const summary = editor.locator('#entity-0-group-bar-summary');
   const before = await page.evaluate(() => ({
     config: structuredClone(window.__paintConfig.entities[0]),
-    checked: document.querySelector('sensor-bar-card-plus-editor').shadowRoot.querySelector('#entity-0-bar-inherit').checked,
-    summary: document.querySelector('sensor-bar-card-plus-editor').shadowRoot.querySelector('#entity-0-group-bar-summary').textContent,
-    entityPaint: getComputedStyle(document.querySelector('sensor-bar-card-plus-editor').shadowRoot
+    checked: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot.querySelector('#entity-0-bar-inherit').checked,
+    summary: document.querySelector('sensor-bar-card-overlay-editor').shadowRoot.querySelector('#entity-0-group-bar-summary').textContent,
+    entityPaint: getComputedStyle(document.querySelector('sensor-bar-card-overlay-editor').shadowRoot
       .querySelector('#entity-0-paint-editor .paint-editor-swatch')).backgroundImage,
   }));
   await inherit.click();
   await expect.poll(() => page.evaluate(() => window.__paintEvents.length)).toBe(1);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const after = await page.evaluate(() => {
-    const editor = document.querySelector('sensor-bar-card-plus-editor');
-    const runtime = document.querySelector('sensor-bar-card-plus');
+    const editor = document.querySelector('sensor-bar-card-overlay-editor');
+    const runtime = document.querySelector('sensor-bar-card-overlay');
     const paint = editor.shadowRoot.querySelector('#entity-0-paint-editor');
     return {
       config: structuredClone(window.__paintConfig.entities[0]),
@@ -948,8 +948,8 @@ for (const source of ['src', 'dist']) test(`Target None retains local gradient s
       'sensor.sbcp_playground_scale_max': '100', 'sensor.sbcp_playground_target': '50' };
     window.__targetHass = { ...window.__targetHass, states: { ...window.__targetHass.states,
       ...Object.fromEntries(Object.entries(states).map(([key, state]) => [key, { state, attributes: {} }])) } };
-    document.querySelector('sensor-bar-card-plus').hass = window.__targetHass;
-    document.querySelector('sensor-bar-card-plus-editor').hass = window.__targetHass;
+    document.querySelector('sensor-bar-card-overlay').hass = window.__targetHass;
+    document.querySelector('sensor-bar-card-overlay-editor').hass = window.__targetHass;
   });
   await openTarget(editor, 'Card', ['above']);
   const paint = editor.locator('#target-above-paint-editor');

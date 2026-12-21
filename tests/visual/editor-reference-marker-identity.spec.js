@@ -4,12 +4,12 @@ async function mount(page, source, host, nested = false, picker = false) {
   if (picker) await page.addInitScript(() => customElements.define('ha-entity-picker', class extends HTMLElement {}));
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host, nested }) => {
-    const runtimeTag = host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const runtimeTag = host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(runtimeTag);
     const editor = await customElements.get(runtimeTag).getConfigElement();
     window.__identityEvents = [];
     editor.addEventListener('config-changed', e => { window.__identityEvents.push(structuredClone(e.detail.config)); editor.setConfig(e.detail.config); });
-    editor.setConfig({ type: `custom:${host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus'}`, entities: ['sensor.parent'], markers: Array.from({ length: 3 }, () => ({ at: { fixed: 50 } })) });
+    editor.setConfig({ type: `custom:${host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay'}`, entities: ['sensor.parent'], markers: Array.from({ length: 3 }, () => ({ at: { fixed: 50 } })) });
     if (host === 'feature') editor.context = { entity_id: 'sensor.parent' };
     editor.hass = { states: {} };
     const mount = document.querySelector('#mount'); mount.style.width = '240px';
@@ -17,7 +17,7 @@ async function mount(page, source, host, nested = false, picker = false) {
     const before = document.createElement('div'); before.style.height = '850px';
     mount.append(before, editor); await editor.updateComplete;
   }, { host, nested });
-  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   await editor.locator('#card-group-generic-markers').click();
   for (let index = 0; index < 3; index++) await rows(editor).nth(index).locator('.generic-marker-toggle').click();
   return editor;

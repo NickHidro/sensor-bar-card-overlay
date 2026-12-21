@@ -8,14 +8,14 @@ const scaleSegments = colors.map((color, index) => ({ from: boundaries[index], t
 async function mount(page, host, source) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ host }) => {
-    const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+    const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     const config = { scale: { min: { fixed: 15 }, max: { fixed: 25 } },
       bar: { fill_style: 'band_gradient', color: '#123456', segments: structuredClone(window.__scaleSegments),
         gradient_stops: [{ pos: 0, color: '#123456' }, { pos: 45, color: '#abcdef' }, { pos: 100, color: '#fedcba' }] } };
     if (host === 'Card') config.entities = ['sensor.temperature'];
-    else config.type = 'custom:sensor-bar-card-plus-feature';
+    else config.type = 'custom:sensor-bar-card-overlay-feature';
     window.__headerPreviewEvents = 0;
     editor.addEventListener('config-changed', () => { window.__headerPreviewEvents += 1; });
     editor.setConfig(config);
@@ -24,7 +24,7 @@ async function mount(page, host, source) {
     document.querySelector('#mount').style.width = '360px';
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
-    const runtime = document.createElement('sensor-bar-card-plus');
+    const runtime = document.createElement('sensor-bar-card-overlay');
     runtime.setConfig({ ...config, entities: ['sensor.temperature'] });
     runtime.hass = { states: { 'sensor.temperature': { state: '20', attributes: {} } } };
     document.body.append(runtime);
@@ -32,7 +32,7 @@ async function mount(page, host, source) {
     window.__headerPreviewEditor = editor;
     window.__headerPreviewRuntime = runtime;
   }, { host });
-  return page.locator(host === 'Card' ? 'sensor-bar-card-plus-editor' : 'sensor-bar-card-plus-feature-editor');
+  return page.locator(host === 'Card' ? 'sensor-bar-card-overlay-editor' : 'sensor-bar-card-overlay-feature-editor');
 }
 
 for (const source of ['src', 'dist']) for (const host of ['Card', 'Feature']) {

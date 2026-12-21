@@ -5,9 +5,9 @@ const configRow = (entity, index) => ({ entity, name: `Row ${index}`, target: { 
 const state = (index, value = (index + 1) * 10) => ({ state: String(value), attributes: { friendly_name: `Sensor ${index}`, unit_of_measurement: ['W', 'kWh', '°C'][index], icon: ['mdi:flash', 'mdi:home', 'mdi:thermometer'][index] } });
 test('a missing first entity never puts B reading and markers into C identity', async ({ page }) => {
   await render(page, ids.map(configRow), { [ids[1]]: state(1), [ids[2]]: state(2) });
-  await page.evaluate(() => { const card = document.querySelector('sensor-bar-card-plus');
+  await page.evaluate(() => { const card = document.querySelector('sensor-bar-card-overlay');
     card.hass = window.__sbcpHistoryFixture(card._hass.states, [30]).hass; });
-  const c = page.locator('sensor-bar-card-plus .row[data-entity="sensor.c"]');
+  const c = page.locator('sensor-bar-card-overlay .row[data-entity="sensor.c"]');
   await expect(c.locator('.peak-marker')).not.toHaveCSS('display', 'none');
   await expect(c.locator('.above-bar-label-value')).toContainText('30');
   await expect(c.locator('.above-bar-label-value')).toContainText('°C');
@@ -20,12 +20,12 @@ async function render(page, rows, states) {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async ({ rows, states }) => {
     await window.__sbcpRenderCard({ width: 720, config: { layout: { label: { position: 'above' } }, scale: { min: 0, max: 100 }, bar: { animated: false }, entities: rows }, states });
-    document.querySelector('sensor-bar-card-plus').addEventListener('hass-action', e => { window.__clickedEntity = e.detail.config.entity; });
+    document.querySelector('sensor-bar-card-overlay').addEventListener('hass-action', e => { window.__clickedEntity = e.detail.config.entity; });
   }, { rows, states });
 }
 async function update(page, states) {
   await page.evaluate(states => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     if (window.__rowHistory) {
       for (const [id, state] of Object.entries(states)) if (id === window.__historyEntity) window.__rowHistory.update(id, state.state);
       card.hass = { ...window.__rowHistory.hass, states };
@@ -34,7 +34,7 @@ async function update(page, states) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function checkRows(page, rows, states) {
-  const actual = await page.locator('sensor-bar-card-plus .rows > .row').evaluateAll(nodes => nodes.map(node => ({
+  const actual = await page.locator('sensor-bar-card-overlay .rows > .row').evaluateAll(nodes => nodes.map(node => ({
     entity: node.dataset.entity, index: node.dataset.rowIndex,
     name: node.querySelector('.above-bar-label-name')?.textContent ?? node.querySelector('.above-bar-label')?.textContent,
     value: node.querySelector('.above-bar-label-value')?.textContent,
@@ -66,7 +66,7 @@ async function checkRows(page, rows, states) {
     expect(actual[index].index).toBe(String(index));
   });
   for (let index = 0; index < rows.length; index++) if (states[rows[index].entity]) {
-    await page.locator('sensor-bar-card-plus .rows > .row').nth(index).click();
+    await page.locator('sensor-bar-card-overlay .rows > .row').nth(index).click();
     expect(await page.evaluate(() => window.__clickedEntity)).toBe(rows[index].entity);
   }
 }
@@ -83,7 +83,7 @@ test('Direction config replacement snaps, then ordinary value changes still anim
     await window.__sbcpRenderCard({ width: 720, config: initial, states: { 'sensor.direction_lifecycle': window.__sbcpCreateState(25) } });
   }, config('normal'));
 
-  const changedConfig = await page.locator('sensor-bar-card-plus').evaluate(card => {
+  const changedConfig = await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const previous = card.shadowRoot.querySelector('.bar-fill-reveal');
     card.setConfig({ scale: { min: 0, max: 100, direction: 'reverse' }, bar: { direction: 'normal', animated: true }, entities: [{ entity: 'sensor.direction_lifecycle' }] });
     const reveal = card.shadowRoot.querySelector('.bar-fill-reveal');
@@ -96,7 +96,7 @@ test('Direction config replacement snaps, then ordinary value changes still anim
   expect(changedConfig.replaced).toBe(true);
   expect(changedConfig.clip).toContain('25%'); // value 25 projects to 75% on the reversed Scale
 
-  await page.locator('sensor-bar-card-plus').evaluate(card => {
+  await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const reveal = card.shadowRoot.querySelector('.bar-fill-reveal');
     window.__directionSamples = [];
     window.__directionTransitionEnded = false;
@@ -115,7 +115,7 @@ test('Direction config replacement snaps, then ordinary value changes still anim
     requestAnimationFrame(sample);
   });
   await expect.poll(() => page.evaluate(() => window.__directionTransitionEnded)).toBe(true);
-  const transition = await page.locator('sensor-bar-card-plus').evaluate(card => ({
+  const transition = await page.locator('sensor-bar-card-overlay').evaluate(card => ({
     started: window.__directionTransitionStarted,
     samples: window.__directionSamples,
     finalInline: card.shadowRoot.querySelector('.bar-fill-reveal').style.clipPath,
@@ -126,7 +126,7 @@ test('Direction config replacement snaps, then ordinary value changes still anim
   expect(new Set(transition.samples).size).toBeGreaterThan(1);
   expect(transition.finalInline).toContain('75%');
 
-  const noMotion = await page.locator('sensor-bar-card-plus').evaluate(card => {
+  const noMotion = await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const disabled = { scale: { min: 0, max: 100, direction: 'reverse' }, bar: { direction: 'normal', animated: false }, entities: [{ entity: 'sensor.direction_lifecycle' }] };
     card.setConfig(disabled);
     card.hass = { states: { 'sensor.direction_lifecycle': window.__sbcpCreateState(30) } };
@@ -173,7 +173,7 @@ test('missing row before duplicate primary rows preserves identity through reord
   let states = { [ids[1]]: state(1) }; await render(page, rows, states); await checkRows(page, rows, states);
   for (const next of [[rows[2], rows[0], rows[1]], [rows[0], configRow(ids[2], 3)], [configRow(ids[2], 4)]]) {
     rows = next;
-    await page.evaluate(rows => { const card = document.querySelector('sensor-bar-card-plus'); card.setConfig({ layout: { label: { position: 'above' } }, bar: { animated: false }, entities: rows }); }, rows);
+    await page.evaluate(rows => { const card = document.querySelector('sensor-bar-card-overlay'); card.setConfig({ layout: { label: { position: 'above' } }, bar: { animated: false }, entities: rows }); }, rows);
     await checkRows(page, rows, states);
     states = { ...states, [ids[2]]: state(2), [ids[0]]: state(0) }; await update(page, states); await checkRows(page, rows, states);
   }
@@ -181,16 +181,16 @@ test('missing row before duplicate primary rows preserves identity through reord
 test('presence reconstruction preserves normalized rows, extrema and dynamic Scale history', async ({ page }) => {
   await render(page, [configRow(ids[0], 0), configRow(ids[1], 1)], { [ids[0]]: state(0, 90), [ids[1]]: state(1, 20), 'sensor.min': { state: '0' }, 'sensor.max': { state: '200' } });
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__historyEntity = 'sensor.a'; window.__rowHistory = window.__sbcpHistoryFixture(card._hass.states, [90]);
     card.hass = window.__rowHistory.hass;
     card.setConfig({ scale: { min: { entity: 'sensor.min' }, max: { entity: 'sensor.max' } }, bar: { animated: false }, entities: [{ entity: 'sensor.a', peak: { enabled: true }, floor: { enabled: true } }, { entity: 'sensor.b' }] });
     window.__ownedRows = card._config.entities; window.__ownedScales = card._rowScales;
   });
-  await expect(page.locator('sensor-bar-card-plus .row[data-entity="sensor.a"] .peak-marker')).not.toHaveCSS('display', 'none');
+  await expect(page.locator('sensor-bar-card-overlay .row[data-entity="sensor.a"] .peak-marker')).not.toHaveCSS('display', 'none');
   await update(page, { [ids[0]]: state(0, 20), 'sensor.min': { state: '300' }, 'sensor.max': { state: '200' } });
   await update(page, { [ids[0]]: state(0, 70), [ids[1]]: state(1, 20), 'sensor.min': { state: '300' }, 'sensor.max': { state: '200' } });
-  const result = await page.locator('sensor-bar-card-plus').evaluate(card => ({ same: card._config.entities === window.__ownedRows && card._rowScales === window.__ownedScales, scale: card._rowScales.get(card._config.entities[0]), peak: card.shadowRoot.querySelector('.peak-marker').style.left, floor: card.shadowRoot.querySelector('.floor-marker').style.left }));
+  const result = await page.locator('sensor-bar-card-overlay').evaluate(card => ({ same: card._config.entities === window.__ownedRows && card._rowScales === window.__ownedScales, scale: card._rowScales.get(card._config.entities[0]), peak: card.shadowRoot.querySelector('.peak-marker').style.left, floor: card.shadowRoot.querySelector('.floor-marker').style.left }));
   expect(result).toEqual({ same: true, scale: { min: 0, max: 200 }, peak: '45%', floor: '10%' });
 });
 
@@ -199,19 +199,19 @@ test('ordinary updates preserve nodes and duplicate Scale caches remain independ
   const states = { [ids[0]]: state(0), [ids[1]]: state(1, 90), 'sensor.min': { state: '0' }, 'sensor.max': { state: '200' } };
   await render(page, rows, states);
   await page.evaluate(() => {
-    const card = document.querySelector('sensor-bar-card-plus');
+    const card = document.querySelector('sensor-bar-card-overlay');
     window.__historyEntity = 'sensor.b'; window.__rowHistory = window.__sbcpHistoryFixture(card._hass.states, [90]);
     card.hass = window.__rowHistory.hass;
     const rows = card._config.entities.map((row, index) => ({ entity: row.entity, name: row.name, peak: { enabled: index === 1 }, floor: { enabled: index === 2 }, scale: index === 2 ? { min: { entity: 'sensor.min' }, max: { entity: 'sensor.max' } } : { min: 0, max: 100 } }));
     card.setConfig({ bar: { animated: false }, entities: rows });
     window.__beforeNodes = [...card.shadowRoot.querySelectorAll('.row')];
   });
-  await expect(page.locator('sensor-bar-card-plus .row[data-entity="sensor.b"] .peak-marker').first()).not.toHaveCSS('display', 'none');
+  await expect(page.locator('sensor-bar-card-overlay .row[data-entity="sensor.b"] .peak-marker').first()).not.toHaveCSS('display', 'none');
   await update(page, { ...states, [ids[1]]: state(1, 20) });
-  expect(await page.locator('sensor-bar-card-plus').evaluate(card => [...card.shadowRoot.querySelectorAll('.row')].every((node, i) => node === window.__beforeNodes[i]))).toBe(true);
+  expect(await page.locator('sensor-bar-card-overlay').evaluate(card => [...card.shadowRoot.querySelectorAll('.row')].every((node, i) => node === window.__beforeNodes[i]))).toBe(true);
   await update(page, { [ids[1]]: state(1, 70), 'sensor.min': { state: '300' }, 'sensor.max': { state: '200' } });
   await update(page, { ...states, [ids[1]]: state(1, 70), 'sensor.min': { state: '300' } });
-  expect(await page.locator('sensor-bar-card-plus').evaluate(card => ({
+  expect(await page.locator('sensor-bar-card-overlay').evaluate(card => ({
     scales: card._config.entities.slice(1).map(row => card._rowScales.get(row)),
     peaks: [...card.shadowRoot.querySelectorAll('.peak-marker')].filter(n => getComputedStyle(n).display !== 'none' && getComputedStyle(n).visibility !== 'hidden').map(n => n.style.left),
     floors: [...card.shadowRoot.querySelectorAll('.floor-marker')].filter(n => getComputedStyle(n).display !== 'none' && getComputedStyle(n).visibility !== 'hidden').map(n => n.style.left),
@@ -220,7 +220,7 @@ test('ordinary updates preserve nodes and duplicate Scale caches remain independ
 for (const transition of ['presence', 'configuration']) {
   test(`deferred layout work ignores replaced nodes after ${transition} change`, async ({ page }) => {
     await render(page, ids.map(configRow), Object.fromEntries(ids.map((id, i) => [id, state(i)])));
-    const result = await page.locator('sensor-bar-card-plus').evaluate((card, transition) => {
+    const result = await page.locator('sensor-bar-card-overlay').evaluate((card, transition) => {
       const originalRAF = window.requestAnimationFrame;
       const pending = [];
       const visited = [];
@@ -253,7 +253,7 @@ for (const transition of ['presence', 'configuration']) {
 
 test('duplicate Left rows own hysteresis independently and keep it through reorder', async ({ page }) => {
   await render(page, [configRow(ids[0], 0)], { [ids[0]]: state(0) });
-  const actual = await page.locator('sensor-bar-card-plus').evaluate(card => {
+  const actual = await page.locator('sensor-bar-card-overlay').evaluate(card => {
     const a = { entity: 'sensor.a', name: 'Long identifying name' };
     const b = { entity: 'sensor.a', name: 'Short' };
     card.setConfig({ entities: [a, b] });
@@ -300,10 +300,10 @@ test('container-only resize works after repeated same-instance reconnects and pr
         { entity: 'sensor.a', name: 'Floor owner', floor: { enabled: true } }, { entity: 'sensor.b' }],
     }, hass: window.__rowHistory.hass });
   }, states);
-  await expect(page.locator('sensor-bar-card-plus .row[data-entity="sensor.a"] .peak-marker').first()).not.toHaveCSS('display', 'none');
+  await expect(page.locator('sensor-bar-card-overlay .row[data-entity="sensor.a"] .peak-marker').first()).not.toHaveCSS('display', 'none');
   const resize = async (width, height) => {
     await page.evaluate(width => { document.querySelector('#mount').style.width = `${width}px`; }, width);
-    await expect.poll(() => page.locator('sensor-bar-card-plus .bar-track').first()
+    await expect.poll(() => page.locator('sensor-bar-card-overlay .bar-track').first()
       .evaluate(node => node.getBoundingClientRect().height)).toBe(height);
     expect(await page.evaluate(() => window.__activeCardObservers.size)).toBe(1);
   };
@@ -344,9 +344,9 @@ test('container-only resize works after repeated same-instance reconnects and pr
   expect(windowListenerCalls).toBe(1);
   await update(page, { ...states, [ids[0]]: state(0, 20) });
   await update(page, { 'sensor.min': { state: '300' }, 'sensor.max': { state: '200' } });
-  await expect(page.locator('sensor-bar-card-plus .rows')).toContainText('Entity not found: sensor.a');
+  await expect(page.locator('sensor-bar-card-overlay .rows')).toContainText('Entity not found: sensor.a');
   await update(page, { [ids[0]]: state(0, 70), [ids[1]]: state(1), 'sensor.min': { state: '300' }, 'sensor.max': { state: '200' } });
-  expect(await page.locator('sensor-bar-card-plus').evaluate(card => ({
+  expect(await page.locator('sensor-bar-card-overlay').evaluate(card => ({
     sameCard: card === window.__reconnectedCard,
     sameRows: card._config.entities === window.__reconnectedRows,
     sameScales: card._rowScales === window.__reconnectedScales,
@@ -361,7 +361,7 @@ test('container-only resize works after repeated same-instance reconnects and pr
 for (const stage of ['outer', 'inner']) for (const reconnect of [false, true]) {
   test(`disconnect invalidates queued ${stage} layout work${reconnect ? ' even after reconnect' : ''}`, async ({ page }) => {
     await render(page, [configRow(ids[0], 0)], { [ids[0]]: state(0) });
-    const result = await page.locator('sensor-bar-card-plus').evaluate((card, { stage, reconnect }) => {
+    const result = await page.locator('sensor-bar-card-overlay').evaluate((card, { stage, reconnect }) => {
       const nativeRAF = window.requestAnimationFrame;
       const pending = [];
       const mutations = [];
@@ -395,7 +395,7 @@ for (const order of ['normal', 'reverse']) {
     const rows = [configRow(ids[0], 0)];
     const latest = { [ids[0]]: state(0, 70) };
     const early = await page.evaluate(({ order, rows, latest }) => {
-      const card = document.createElement('sensor-bar-card-plus');
+      const card = document.createElement('sensor-bar-card-overlay');
       document.querySelector('#mount').appendChild(card);
       const config = { layout: { label: { position: 'above' } }, bar: { animated: false }, entities: rows };
       if (order === 'normal') card.setConfig(config);
@@ -415,6 +415,6 @@ for (const order of ['normal', 'reverse']) {
     const later = { [ids[0]]: state(0, 80) };
     await update(page, later);
     await checkRows(page, rows, later);
-    expect(await page.locator('sensor-bar-card-plus .row').evaluate(row => row === window.__initializedRow)).toBe(true);
+    expect(await page.locator('sensor-bar-card-overlay .row').evaluate(row => row === window.__initializedRow)).toBe(true);
   });
 }

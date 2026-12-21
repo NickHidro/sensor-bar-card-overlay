@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { loadCardClass } from '../support/load-card-class.cjs';
-const type='custom:sensor-bar-card-plus-feature',root={type:'card'};
+const type='custom:sensor-bar-card-overlay-feature',root={type:'card'};
 const metadata=()=>({future:{nested:[undefined,{keep:true}],unset:undefined},unset:undefined});
 const raw=()=>({type,...metadata(),scale:{min:-100,max:100},
  bar:{animated:false,fill_style:'band_gradient',solid_fill:false,color:'#123456',needle:{show:true,color:'#abcdef',...metadata()},segments:[{from:-100,color:'var(--low)',...metadata()},{from:'50%',color:'orange',...metadata()},{from:60,color:'red',...metadata()}],gradient_stops:[{pos:0,color:'#123456'},{pos:100,color:'#abcdef'}],...metadata()},

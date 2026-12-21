@@ -1,14 +1,17 @@
-![Sensor Bar Card Plus](images/branding/new-logo-500.png)
+# Sensor Bar Card Overlay
 
-# Sensor Bar Card Plus
+[![GitHub Release](https://img.shields.io/github/v/release/NickHidro/sensor-bar-card-overlay?include_prereleases)](https://github.com/NickHidro/sensor-bar-card-overlay/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[![GitHub Release](https://img.shields.io/github/v/release/cdelaet/sensor-bar-card-plus)](https://github.com/cdelaet/sensor-bar-card-plus/releases)
-[![Validate](https://github.com/cdelaet/sensor-bar-card-plus/actions/workflows/validate.yml/badge.svg)](https://github.com/cdelaet/sensor-bar-card-plus/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/License: MIT-yellow.svg)](https://github.com/cdelaet/sensor-bar-card-plus/blob/main/LICENSE)
+A fork of [Sensor Bar Card Plus](https://github.com/cdelaet/sensor-bar-card-plus) by cdelaet, which itself builds on [Sensor Bar Card](https://github.com/TommySharpNZ/sensor-bar-card) by TommySharpNZ. It has its own card, editor and file names, so it installs beside the original. It is based on Sensor Bar Card Plus v1.11.3 and follows its configuration.
 
-Sensor Bar Card Plus (SBCP) presents numeric sensor values as configurable bars or gauges in Home Assistant dashboards. Use it as a standalone card or as a native Card Feature inside a Tile card. It is useful when a value needs visual context: its scale, operating range, target, historic extrema, or relationship to a neutral point.
+This version is the original card under the fork's names. Planned additions, both drawn inside the filled part of a bar and sized from entities: shading for the part of a charge that can't be used, and an inset pill for an amount set aside for something else.
 
-![Sensor Bar Card Plus showcase](images/showcase-v1.11.1.png)
+The rest of this page is the original's documentation with the names changed.
+
+Sensor Bar Card Overlay (SBCP) presents numeric sensor values as configurable bars or gauges in Home Assistant dashboards. Use it as a standalone card or as a native Card Feature inside a Tile card. It is useful when a value needs visual context: its scale, operating range, target, historic extrema, or relationship to a neutral point.
+
+![Sensor Bar Card Overlay showcase](images/showcase-v1.11.1.png)
 
 Both presentations support structured YAML, animated reveal fills, Needle gauges, five fill styles, dynamic Scales, independent Scale and Bar Direction, Baseline fill origins, directional Target and Baseline Paint, Peak/Floor and Reference Markers, and a Visual Editor. Universal Paint gives the Bar and each overlay the same fill controls; named Paint presets can be shared by cards on one dashboard. The standalone card also supports multiple entities, attribute values, tap, hold and double-tap actions, five label layouts including Hero, per-entity overrides, and responsive row content.
 
@@ -16,24 +19,17 @@ Now you have no excuse not to build that pretty dashboard. Go forth and dash tho
 
 ## Install
 
-### Home Assistant Marketplace
+### Home Assistant Marketplace (HACS)
 
-Starting with Home Assistant 2026.11, the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/) is the recommended way to install and update Sensor Bar Card Plus:
-
-1. Open **Settings > Marketplace**.
-2. Search for **Sensor Bar Card Plus** or `sensor-bar-card-plus`, then open its Dashboard listing.
-3. Select **Install**, review the version, and confirm.
-4. Reload your browser to load the card.
-
-Marketplace installs the core bundle and its two companion modules together: the Visual Editor companion and a lazy-loaded companion used by optional features. Only the core is registered as a dashboard resource. It normally registers that resource automatically at `/local/community/sensor-bar-card-plus/sensor-bar-card-plus.js` with its own version query string. If dashboard resources are managed through YAML, use the complete resource URL shown in the Marketplace install dialog and add it to that YAML configuration. Existing HACS installations remain installed when upgrading Home Assistant to 2026.11 and move to Marketplace updates.
-
-Manual installation remains available, including for Home Assistant versions before 2026.11. This does not change SBCP's supported Home Assistant versions.
+1. Open the Marketplace, then its menu, then **Custom repositories**.
+2. Add `https://github.com/NickHidro/sensor-bar-card-overlay` with the type **Dashboard**.
+3. Open **Sensor Bar Card Overlay**, install it, then reload your browser.
 
 ### Manual
 
-1. Download all three files from the same [release](https://github.com/cdelaet/sensor-bar-card-plus/releases): `sensor-bar-card-plus.js`, `sensor-bar-card-plus-editor.js` and `sensor-bar-card-plus-seasonal.js`.
+1. Download all three files from the same [release](https://github.com/NickHidro/sensor-bar-card-overlay/releases): `sensor-bar-card-overlay.js`, `sensor-bar-card-overlay-editor.js` and `sensor-bar-card-overlay-seasonal.js`.
 2. Copy all three files to the same directory, for example `/config/www/`.
-3. Under **Settings > Dashboards > Resources**, add only `/local/sensor-bar-card-plus.js` as a JavaScript Module resource. If resources are managed through YAML, add that same URL to the dashboard resource configuration.
+3. Under **Settings > Dashboards > Resources**, add only `/local/sensor-bar-card-overlay.js` as a JavaScript Module resource. If resources are managed through YAML, add that same URL to the dashboard resource configuration.
 4. Refresh your browser.
 
 The Visual Editor companion loads when an editor is opened. The third companion module is requested only when an optional feature that uses it is active, so ordinary use does not download it. On upgrade, replace both companion files first, then the core file, and refresh Home Assistant. The filenames stay fixed; no manual stale-hash cleanup is required. If you are upgrading from an older two-file installation, add the third companion file from the same release before or with the new core. If an update leaves a companion unavailable, refresh Home Assistant; if the problem persists, download all three matching files again.
@@ -42,12 +38,12 @@ The Visual Editor companion loads when an editor is opened. The third companion 
 
 ### Start with the Visual Editor
 
-In Home Assistant, add **Sensor Bar Card Plus** from the card picker, choose your entity, and configure the Scale and appearance in the Visual Editor with its live preview. You can switch to YAML at any time. The example below is the same kind of standalone card written out explicitly.
+In Home Assistant, add **Sensor Bar Card Overlay** from the card picker, choose your entity, and configure the Scale and appearance in the Visual Editor with its live preview. You can switch to YAML at any time. The example below is the same kind of standalone card written out explicitly.
 
 This example shows a power sensor on a 0–3000 W scale, with a gradient fill and a 2500 W target:
 
 ~~~yaml
-type: custom:sensor-bar-card-plus
+type: custom:sensor-bar-card-overlay
 title: Caravan Power
 layout:
   label:
@@ -78,17 +74,17 @@ The filled track moves with the sensor reading, while the target marks the confi
 
 ## Card Feature
 
-The native Home Assistant Card Feature puts a compact SBCP Bar inside a Tile card, in either Bottom or Inline placement. The same installed `sensor-bar-card-plus.js` resource provides both presentations; **no second JavaScript resource is needed**.
+The native Home Assistant Card Feature puts a compact SBCP Bar inside a Tile card, in either Bottom or Inline placement. The same installed `sensor-bar-card-overlay.js` resource provides both presentations; **no second JavaScript resource is needed**.
 
 ![Grid power Tile with an SBCP Bar and compact marker labels](docs/images/examples/feature-grid.png)
 
-Add **Sensor Bar Card Plus** in the Tile's feature picker and configure it with the Visual Editor, or use Tile YAML:
+Add **Sensor Bar Card Overlay** in the Tile's feature picker and configure it with the Visual Editor, or use Tile YAML:
 
 ```yaml
 type: tile
 entity: sensor.house_power
 features:
-  - type: custom:sensor-bar-card-plus-feature
+  - type: custom:sensor-bar-card-overlay-feature
     scale:
       min: { fixed: 0 }
       max: { fixed: 3000 }
@@ -267,12 +263,12 @@ Existing standalone dashboards do not require a syntax migration for v1.11.0. Ta
 - [Configuration Reference](docs/configuration.md) — shared syntax, options, defaults, and Card Feature applicability.
 - [Examples Guide](docs/examples.md) — compare layouts, fills, and references with focused, copyable YAML.
 - [Recipe Catalogue](examples/recipes/README.md) — practical, copyable configurations for common use cases.
-- [Example Dashboards](examples/dashboards/sensor-bar-card-plus-playground.yaml) — larger working configurations and feature demonstrations in the interactive Playground.
+- [Example Dashboards](examples/dashboards/sensor-bar-card-overlay-playground.yaml) — larger working configurations and feature demonstrations in the interactive Playground.
 - [Contributor and development guide](CONTRIBUTING.md)
 
 ## About, support and license
 
-Sensor Bar Card Plus was inspired by [Sensor Bar Card by TommySharpNZ](https://github.com/TommySharpNZ/sensor-bar-card). SBCP uses its own card type (`custom:sensor-bar-card-plus`) and resource filename (`sensor-bar-card-plus.js`), so both cards can coexist. Manual installations use `/local/sensor-bar-card-plus.js`; Marketplace installations use the registered path under `/local/community/sensor-bar-card-plus/`.
+Sensor Bar Card Overlay was inspired by [Sensor Bar Card by TommySharpNZ](https://github.com/TommySharpNZ/sensor-bar-card). SBCP uses its own card type (`custom:sensor-bar-card-overlay`) and resource filename (`sensor-bar-card-overlay.js`), so both cards can coexist. Manual installations use `/local/sensor-bar-card-overlay.js`; Marketplace installations use the registered path under `/local/community/sensor-bar-card-overlay/`.
 
 If SBCP improves your Home Assistant dashboard, you can [support continued development on Ko-fi](https://ko-fi.com/chrisdelaet).
 

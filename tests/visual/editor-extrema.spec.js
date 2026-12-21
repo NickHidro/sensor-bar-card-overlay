@@ -4,8 +4,8 @@ for (const source of ['src', 'dist']) for (const host of ['standalone', 'feature
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async host => {
     window.__mountWindowHelperEditor = async config => {
-      const tag = host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
-      const editorTag = host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor';
+      const tag = host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
+      const editorTag = host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor';
       await customElements.whenDefined(tag);
       document.querySelector(editorTag)?.remove();
       const editor = await customElements.get(tag).getConfigElement();
@@ -23,14 +23,14 @@ for (const source of ['src', 'dist']) for (const host of ['standalone', 'feature
       await editor.updateComplete;
     };
     const config = host === 'feature'
-      ? { type: 'custom:sensor-bar-card-plus-feature', peak: { enabled: true, window: 'today' }, floor: { enabled: true, window: 'yesterday' } }
+      ? { type: 'custom:sensor-bar-card-overlay-feature', peak: { enabled: true, window: 'today' }, floor: { enabled: true, window: 'yesterday' } }
       : { entities: ['sensor.a'], peak: { enabled: true, window: 'today' }, floor: { enabled: true, window: 'yesterday' } };
     window.__windowHelperInitial = structuredClone(config);
     window.__windowHelperEvents = [];
     await window.__mountWindowHelperEditor(config);
   }, host);
 
-  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   for (const key of ['peak', 'floor']) {
     const group = editor.locator(`#card-group-marker-${key}`);
     if (await group.getAttribute('aria-expanded') === 'false') await group.click();
@@ -52,7 +52,7 @@ for (const source of ['src', 'dist']) for (const host of ['standalone', 'feature
 
   // Simulate Cancel by reopening from the unchanged parent config.
   await page.evaluate(config => window.__mountWindowHelperEditor(config), await page.evaluate(() => window.__windowHelperInitial));
-  const reopened = page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const reopened = page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   const reopenedPeak = reopened.locator('#peak-window-entity'), reopenedFloor = reopened.locator('#floor-window-entity');
   for (const key of ['peak', 'floor']) {
     const group = reopened.locator(`#card-group-marker-${key}`);
@@ -65,7 +65,7 @@ for (const source of ['src', 'dist']) for (const host of ['standalone', 'feature
   saved = await page.evaluate(() => structuredClone(window.__windowHelperEvents.at(-1)));
   // Reopen with the parent-echoed saved config to verify persistence.
   await page.evaluate(config => window.__mountWindowHelperEditor(config), saved);
-  const persisted = page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const persisted = page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   const persistedPeak = persisted.locator('#peak-window-entity'), persistedFloor = persisted.locator('#floor-window-entity');
   await expect(persistedPeak).toHaveValue('input_select.shared_window');
   await expect(persistedFloor).toHaveValue('input_select.floor_window');
@@ -101,13 +101,13 @@ for (const key of ['peak', 'floor']) test(`standalone ${key} root/entity control
   const browserSuffix = browserName === 'webkit' ? '-webkit' : '';
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async () => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     editor.setConfig({ entities: ['sensor.a'], peak: { enabled: true, color: 'red', direction: 'outward', reset: '15m', label: { show: true, text: 'Peak energy', precision: 1 } }, floor: { enabled: true, color: 'var(--accent-color)', direction: 'inward', reset: 'weekly', label: { show: true, text: 'Floor energy', decimal: 2 } } });
     editor.addEventListener('config-changed', event => editor.setConfig(event.detail.config));
     document.querySelector('#mount').style.width = '360px'; document.querySelector('#mount').append(editor);
   });
-  const editor = page.locator('sensor-bar-card-plus-editor');
+  const editor = page.locator('sensor-bar-card-overlay-editor');
   await editor.locator(`#card-group-marker-${key}`).click();
   await expectEditorLayout(editor.locator(`.card-subgroup[data-group="marker-${key}"]`), expect);
   await editor.locator(`#${key}-window`).focus(); await editor.locator(`#${key}-window`).press('ArrowDown');
@@ -133,16 +133,16 @@ for (const key of ['peak', 'floor']) test(`standalone ${key} root/entity control
 for (const host of ['standalone', 'feature']) test(`${host} history help follows light and dark theme colors`, async ({ page }) => {
   await page.goto('/tests/visual/fixtures/harness.html');
   await page.evaluate(async host => {
-    const tag = host === 'feature' ? 'sensor-bar-card-plus-feature' : 'sensor-bar-card-plus';
+    const tag = host === 'feature' ? 'sensor-bar-card-overlay-feature' : 'sensor-bar-card-overlay';
     await customElements.whenDefined(tag);
     const editor = await customElements.get(tag).getConfigElement();
     editor.setConfig(host === 'feature'
-      ? { type: 'custom:sensor-bar-card-plus-feature', peak: { enabled: true } }
+      ? { type: 'custom:sensor-bar-card-overlay-feature', peak: { enabled: true } }
       : { entities: ['sensor.a'], peak: { enabled: true } });
     document.querySelector('#mount').append(editor);
     await editor.updateComplete;
   }, host);
-  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-plus-feature-editor' : 'sensor-bar-card-plus-editor');
+  const editor = page.locator(host === 'feature' ? 'sensor-bar-card-overlay-feature-editor' : 'sensor-bar-card-overlay-editor');
   await editor.locator('#card-group-marker-peak').click();
   const help = editor.locator('.card-subgroup[data-group="marker-peak"] small.section-note')
     .filter({ hasText: 'selected helper option overrides this static window' });

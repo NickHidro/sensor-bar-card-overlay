@@ -24,7 +24,7 @@ async function mountDelayedHistory(page, source) {
     const mount = document.querySelector('#mount');
     mount.innerHTML = '';
     const makeCard = (entity, markers) => {
-      const card = document.createElement('sensor-bar-card-plus');
+      const card = document.createElement('sensor-bar-card-overlay');
       card.setConfig({ ...markers, entities: [entity] });
       card.hass = hass;
       mount.append(card);
@@ -32,7 +32,7 @@ async function mountDelayedHistory(page, source) {
     };
     const cardA = makeCard('sensor.history_a', config);
     const cardB = makeCard('sensor.history_b', { peak: config.peak });
-    const feature = document.createElement('sensor-bar-card-plus-feature');
+    const feature = document.createElement('sensor-bar-card-overlay-feature');
     feature.setConfig({ ...config, entity: 'sensor.history_feature' });
     feature.hass = hass;
     mount.append(feature);
@@ -144,10 +144,10 @@ for (const source of ['src', 'dist']) {
       const config = { ...markers, bar: { segments: [
         { from: 0, to: 60, color: '#00ff00' }, { from: 50, to: 100, color: '#ff0000' },
       ] } };
-      const card = document.createElement('sensor-bar-card-plus');
+      const card = document.createElement('sensor-bar-card-overlay');
       card.setConfig({ ...config, entities: ['sensor.history_warning'] }); card.hass = hass;
       document.querySelector('#mount').append(card);
-      const feature = document.createElement('sensor-bar-card-plus-feature');
+      const feature = document.createElement('sensor-bar-card-overlay-feature');
       feature.setConfig({ ...config, entity: 'sensor.history_warning' }); feature.hass = hass;
       document.querySelector('#mount').append(feature);
       window.__historyLoading = { calls, hosts: [card, feature] };
@@ -157,7 +157,7 @@ for (const source of ['src', 'dist']) {
       && window.__historyLoading.hosts.every(host => [...host._historicalRuntime.entries.keys()]
         .every(id => host._historicalRuntime.results.get(id)?.status === 'pending')));
 
-    for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+    for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
       const pending = await host.evaluate(element => ({
         visible: !element.shadowRoot.querySelector('.sbcp-messages').hidden,
         warnings: element._diagnostics.warnings.map(item => item.code),
@@ -174,7 +174,7 @@ for (const source of ['src', 'dist']) {
     await resolveRecorderCalls(page, 'failure');
     await page.waitForFunction(() => window.__historyLoading.hosts.every(host => [...host._historicalRuntime.entries.keys()]
       .every(id => host._historicalRuntime.results.get(id)?.status === 'unavailable')));
-    for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+    for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
       const counts = await host.evaluate(element => ({
         warnings: element.shadowRoot.querySelectorAll('.sbcp-message[data-severity="warning"]').length,
         errors: element.shadowRoot.querySelectorAll('.sbcp-message[data-severity="error"]').length,
@@ -203,7 +203,7 @@ for (const source of ['src', 'dist']) {
     await page.waitForFunction(() => window.__historyLoading.refreshDone
       && window.__historyLoading.hosts.every(host => [...host._historicalRuntime.entries.keys()]
         .every(id => host._historicalRuntime.results.get(id)?.status === 'unavailable')));
-    for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+    for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
       await expect(host.locator('.sbcp-messages .sbcp-message[data-severity="error"]')).toHaveCount(2);
       await expect(host.locator('.sbcp-messages')).toContainText('History is temporarily unavailable');
       await expect(host.locator('.sbcp-messages')).toContainText('Fixed segments overlap');
@@ -214,10 +214,10 @@ for (const source of ['src', 'dist']) {
     await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
     await page.evaluate(async config => {
       const hass = { states: { 'sensor.history_status': { state: '50', attributes: {} } } };
-      const card = document.createElement('sensor-bar-card-plus');
+      const card = document.createElement('sensor-bar-card-overlay');
       card.setConfig({ ...config, entities: ['sensor.history_status'] }); card.hass = hass;
       document.querySelector('#mount').append(card);
-      const feature = document.createElement('sensor-bar-card-plus-feature');
+      const feature = document.createElement('sensor-bar-card-overlay-feature');
       feature.setConfig({ ...config, entity: 'sensor.history_status' }); feature.hass = hass;
       document.querySelector('#mount').append(feature);
       window.__historyStatusHosts = [card, feature];
@@ -225,11 +225,11 @@ for (const source of ['src', 'dist']) {
       window.__historyStatusResults = { peak: { value: null, status: 'pending' }, floor: { value: null, status: 'pending' } };
       for (const host of window.__historyStatusHosts) {
         host._historicalRuntime.getResult = id => window.__historyStatusResults[JSON.parse(id)[2]];
-        if (host.localName === 'sensor-bar-card-plus') host._update(); else host._requestUpdate();
+        if (host.localName === 'sensor-bar-card-overlay') host._update(); else host._requestUpdate();
       }
       await window.__historyStatusHosts[1].updateComplete;
     }, historyConfig);
-    for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+    for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
       await expect(host.locator('.sbcp-messages')).toBeHidden();
     }
 
@@ -240,11 +240,11 @@ for (const source of ['src', 'dist']) {
       };
       window.__historyStatusResults = results;
       for (const host of window.__historyStatusHosts) {
-        if (host.localName === 'sensor-bar-card-plus') host._update(); else host._requestUpdate();
+        if (host.localName === 'sensor-bar-card-overlay') host._update(); else host._requestUpdate();
       }
       await window.__historyStatusHosts[1].updateComplete;
     });
-    for (const host of [page.locator('sensor-bar-card-plus'), page.locator('sensor-bar-card-plus-feature')]) {
+    for (const host of [page.locator('sensor-bar-card-overlay'), page.locator('sensor-bar-card-overlay-feature')]) {
       await expect(host.locator('.sbcp-messages')).toBeVisible();
       await expect(host.locator('.sbcp-messages .sbcp-message[data-severity="warning"]')).toHaveCount(2);
       await expect(host.locator('.sbcp-messages .sbcp-message-count[data-severity="info"] span:last-child')).toHaveText('0');

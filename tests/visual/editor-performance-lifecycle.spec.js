@@ -7,22 +7,22 @@ const issue36 = JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures/iss
 async function mountIssue36(page, source) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async config => {
-    await customElements.whenDefined('sensor-bar-card-plus');
-    const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay');
+    const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
     config.entities.forEach((entry, index) => { entry.entity = `sensor.issue36_${index}`; });
     editor.setConfig(config);
     document.querySelector('#mount').append(editor);
     editor.hass = { states: Object.fromEntries(config.entities.map((entry, index) => [entry.entity, { state: String(20 + index) }])) };
     window.__issue36Editor = editor;
   }, structuredClone(issue36));
-  return page.locator('sensor-bar-card-plus-editor');
+  return page.locator('sensor-bar-card-overlay-editor');
 }
 
 async function mountFeature(page, source, config, hass) {
   await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
   await page.evaluate(async ({ config, hass }) => {
-    await customElements.whenDefined('sensor-bar-card-plus-feature');
-    const editor = await customElements.get('sensor-bar-card-plus-feature').getConfigElement();
+    await customElements.whenDefined('sensor-bar-card-overlay-feature');
+    const editor = await customElements.get('sensor-bar-card-overlay-feature').getConfigElement();
     editor.setConfig(config);
     editor.context = { entity_id: 'sensor.feature_parent' };
     editor.hass = hass;
@@ -30,12 +30,12 @@ async function mountFeature(page, source, config, hass) {
     window.__featureEditor = editor;
     await editor.updateComplete;
   }, { config, hass });
-  return page.locator('sensor-bar-card-plus-feature-editor');
+  return page.locator('sensor-bar-card-overlay-feature-editor');
 }
 
 for (const source of ['src', 'dist']) {
   test(`Feature unrelated hass updates skip configuration rendering (${source})`, async ({ page }) => {
-    const config = { type: 'custom:sensor-bar-card-plus-feature', scale: {
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', scale: {
       min: { entity: 'sensor.feature_min' }, max: { entity: 'sensor.feature_max' },
     }, bar: { fill_style: 'band_gradient', segments: Array.from({ length: 47 }, (_, index) => ({
       from: index, to: index + 1, color: '#4a9eff',
@@ -94,7 +94,7 @@ for (const source of ['src', 'dist']) {
   });
 
   test(`Feature dependencies refresh selectively and preserve focused helper and attribute controls (${source})`, async ({ page }) => {
-    const config = { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.feature_parent', attribute: 'power',
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.feature_parent', attribute: 'power',
       color: 'var(--accent-color)', peak: { enabled: true, window_entity: 'input_select.period_0' },
       scale: { min: { entity: 'sensor.feature_min' }, max: { entity: 'sensor.feature_max' } } };
     const hass = { states: {
@@ -155,7 +155,7 @@ for (const source of ['src', 'dist']) {
   });
 
   test(`Feature retains detached updates and cancels deferred work across reconnects (${source})`, async ({ page }) => {
-    const config = { type: 'custom:sensor-bar-card-plus-feature', entity: 'sensor.initial',
+    const config = { type: 'custom:sensor-bar-card-overlay-feature', entity: 'sensor.initial',
       scale: { min: 0, max: 100 }, bar: { fill_style: 'band_gradient', segments: Array.from({ length: 47 }, (_, index) => ({
         from: index, to: index + 1, color: '#4a9eff',
       })) }, peak: { enabled: true } };
@@ -237,7 +237,7 @@ for (const source of ['src', 'dist']) {
   for (const host of ['Card', 'Feature']) test(`${host} dynamic Scale refreshes every Paint destination swatch (${source})`, async ({ page }) => {
     await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
     const result = await page.evaluate(async ({ host }) => {
-      const tag = host === 'Card' ? 'sensor-bar-card-plus' : 'sensor-bar-card-plus-feature';
+      const tag = host === 'Card' ? 'sensor-bar-card-overlay' : 'sensor-bar-card-overlay-feature';
       await customElements.whenDefined(tag);
       const editor = await customElements.get(tag).getConfigElement();
       const paint = () => ({ fill_style: 'bands', solid_fill: true, color: '#777777', segments: [
@@ -247,7 +247,7 @@ for (const source of ['src', 'dist']) {
         baseline: { at: 50, above: { paint: paint() }, below: { paint: paint() } },
         target: { at: 100, when_above: { paint: paint() }, when_below: { paint: paint() } } };
       if (host === 'Card') config.entities = ['sensor.power'];
-      else config.type = 'custom:sensor-bar-card-plus-feature';
+      else config.type = 'custom:sensor-bar-card-overlay-feature';
       if (host === 'Feature') editor.context = { entity_id: 'sensor.power' };
       editor.setConfig(config);
       editor.hass = { states: { 'sensor.dynamic_max': { state: '100' } } };
@@ -422,8 +422,8 @@ for (const source of ['src', 'dist']) {
   test(`unrelated state updates stay independent across entity counts (${source})`, async ({ page }) => {
     await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
     const profiles = await page.evaluate(async () => {
-      await customElements.whenDefined('sensor-bar-card-plus');
-      const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+      await customElements.whenDefined('sensor-bar-card-overlay');
+      const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
       document.querySelector('#mount').append(editor);
       const counts = { paintSyncs: 0 };
       const sync = editor._syncPaintEditors.bind(editor);
@@ -451,8 +451,8 @@ for (const source of ['src', 'dist']) {
   test(`window helper inventory refreshes only when helper options change (${source})`, async ({ page }) => {
     await page.goto(`/tests/visual/fixtures/harness.html?source=${source}`);
     const result = await page.evaluate(async () => {
-      await customElements.whenDefined('sensor-bar-card-plus');
-      const editor = await customElements.get('sensor-bar-card-plus').getConfigElement();
+      await customElements.whenDefined('sensor-bar-card-overlay');
+      const editor = await customElements.get('sensor-bar-card-overlay').getConfigElement();
       editor.setConfig({ peak: { enabled: true, window_entity: 'input_select.period_0' },
         entities: [{ entity: 'sensor.power' }] });
       document.querySelector('#mount').append(editor);
