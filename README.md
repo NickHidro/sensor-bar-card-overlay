@@ -7,7 +7,7 @@ A fork of [Sensor Bar Card Plus](https://github.com/cdelaet/sensor-bar-card-plus
 
 It adds three things, all sized or filled from entities:
 
-- **`reserve`**: cross-hatching, or a solid color, over the part of the fill that can't be used.
+- **`reserve`**: diagonal lines, or a solid color, over the part of the fill that can't be used.
 - **`allocation`**: an inset pill at the end of the fill for an amount set aside for something else, in a different color where it crosses the reserve.
 - **`extra_value`**: a second value pill inside the bar.
 

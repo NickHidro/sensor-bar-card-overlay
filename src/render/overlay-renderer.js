@@ -48,6 +48,14 @@ export function patchOverlays(reveal, overlays) {
   }
 }
 
+// Diagonal lines as one dashed vector stroke, used as a mask so any CSS color works.
+// Repeating gradients are not antialiased evenly, which gave lines of mixed thickness.
+// The dash period is 10px / sqrt(2): lines are exactly 10px apart along the bar, so
+// each one covers the same pixels, and the 2400px image repeats without a seam.
+const HATCH_MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="200"><path d="M-1000-1000L3000 3000" stroke="#000" stroke-width="6000" stroke-dasharray="1.5 5.57107"/></svg>',
+)}")`;
+
 const transition = 'var(--sbcp-reveal-duration, 600ms) cubic-bezier(0.4,0,0.2,1)';
 
 export const overlayStyles = `
@@ -66,9 +74,15 @@ export const overlayStyles = `
         .bar-reserve-layer[data-style="hatch"] {
           box-sizing: border-box;
           border: 1px solid var(--sbco-reserve-color);
-          background:
-            repeating-linear-gradient(45deg, var(--sbco-reserve-color) 0 1.5px, transparent 1.5px 7px),
-            repeating-linear-gradient(-45deg, var(--sbco-reserve-color) 0 1.5px, transparent 1.5px 7px);
+          background: none;
+        }
+        .bar-reserve-layer[data-style="hatch"]::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: var(--sbco-reserve-color);
+          -webkit-mask: ${HATCH_MASK} 0 0 repeat-x;
+          mask: ${HATCH_MASK} 0 0 repeat-x;
         }
         .bar-allocation-layer {
           left: 0;

@@ -164,7 +164,7 @@ export class OverlaysSection {
       ${amount('Reserve amount')}
       <div class="field-row"><label for="${id('style')}">Style</label>
         <select id="${id('style')}" ${route('select', 'style')}>
-          <option value="hatch"${style === 'hatch' ? ' selected' : ''}>Cross-hatching over the bar color</option>
+          <option value="hatch"${style === 'hatch' ? ' selected' : ''}>Diagonal lines over the bar color</option>
           <option value="solid"${style === 'solid' ? ' selected' : ''}>Solid color</option>
         </select></div>
       ${color('color', 'Reserve color')}`;

@@ -77,3 +77,33 @@ test('overlays: second value sits after the value and gives way on a narrow bar'
   expect(await read(420)).toEqual({ text: '32.2 kWh free', shown: true, valueShown: true, ordered: true });
   expect(await read(200)).toMatchObject({ shown: false, valueShown: true });
 });
+
+test('overlays: hatching lines all have the same thickness', async ({ page }) => {
+  await page.goto('/tests/visual/fixtures/harness.html');
+  await page.evaluate(async () => {
+    await window.__sbcpRenderCard({ width: 400, states: { 'sensor.charge': { state: '90', attributes: {} } },
+      config: { easter_eggs: 'never', layout: { label: { position: 'off' } }, entities: [{ entity: 'sensor.charge', icon: false,
+        bar: { animated: false, paint: { fill_style: 'solid', color: '#ffffff' } }, reserve: { amount: 70, color: '#000000' } }] } });
+  });
+  const png = (await page.locator('sensor-bar-card-overlay .bar-track').screenshot()).toString('base64');
+  const widths = await page.evaluate(async source => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${source}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(8, 12, 180, 1).data;
+    const lines = [];
+    let sum = 0;
+    for (let x = 0; x < 180; x += 1) {
+      const ink = 1 - pixels[x * 4] / 255;
+      if (ink > 0.02) sum += ink;
+      else if (sum) { lines.push(sum); sum = 0; }
+    }
+    return lines.slice(1, -1);
+  }, png);
+  expect(widths.length).toBeGreaterThan(10);
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(0.2);
+});

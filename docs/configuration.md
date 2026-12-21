@@ -1521,7 +1521,7 @@ Marks the start of the fill, up to `amount`, as a part that can't be used. It is
 | Option | Default | Description |
 |---|---|---|
 | `amount` | required | Size of the reserve |
-| `style` | `hatch` | `hatch`: diagonal cross-hatching with a thin border, over the bar's own color. `solid`: one color |
+| `style` | `hatch` | `hatch`: diagonal lines with a thin border, over the bar's own color. `solid`: one color |
 | `color` | `#616161` for `hatch`, `#d9776f` for `solid` | Color of the lines or of the solid part |
 
 ### `allocation`
