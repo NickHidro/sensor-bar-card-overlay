@@ -16,6 +16,7 @@ import {
 } from './marker-view-model.js';
 import { resolveDirectionalTargets } from './directional-targets.js';
 import { getNeedleBorderColor } from './bar-render-model.js';
+import { resolveRowOverlays } from './overlay-model.js';
 
 function getDefaultEntityIcon(stateObj, entityId = '') {
   const deviceClass = String(stateObj?.attributes?.device_class ?? '').trim();
@@ -324,6 +325,7 @@ export function buildRowViewModel(options) {
     floorStatus: floorState.status,
     historyDiagnostics: historyDiagnostics(entityId, peakState, floorState),
     markers,
+    overlays: resolveRowOverlays(hass, entityConfig, { min: safeMin, max: safeMax, unit: targetUnit, decimal }),
     markerLaneOccupancy: getMarkerLaneOccupancy(entityConfig),
     markerLabelLaneOccupancy: getMarkerLabelLaneOccupancy(entityConfig),
     segments: entityConfig?.bar?.segments ?? null,

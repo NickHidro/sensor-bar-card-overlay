@@ -1,3 +1,5 @@
+import { overlayStyles } from './overlay-renderer.js';
+
 // Separate chunks let the standalone card preserve its existing CSS rule order.
 // Adapters supply --sbcp-row-height in their own DOM; layout and labels stay outside.
 const markerTransition = '0.6s cubic-bezier(0.4,0,0.2,1)';
@@ -47,7 +49,7 @@ export const barTrackStyles = `
           transition: left ${markerTransition};
           z-index: 3;
         }
-`;
+${overlayStyles}`;
 
 export const barMarkerStyles = `
         /* ── Shared marker base ── */
@@ -322,6 +324,10 @@ export const barMarkerStyles = `
 export function getBarAnimationStyles(selector) {
   return `
         ${selector} .bar-fill-reveal,
+        ${selector} .bar-reserve-layer,
+        ${selector} .bar-allocation-layer,
+        ${selector} .bar-allocation-overlap,
+        ${selector} .bar-allocation-label,
         ${selector} .bar-fill-reveal.needle-mode .bar-paint-layer[data-layer="above-target"],
         ${selector} .bar-fill-reveal.needle-mode .bar-paint-layer[data-layer="below-target"],
         ${selector} .needle-marker,

@@ -1,4 +1,5 @@
 import { getTargetDirections } from './directional-targets.js';
+import { validateOverlayConfig } from './overlays.js';
 import { getFiniteNumber, looksLikeEntityId, UNSUPPORTED_EXTREMA_ALIASES, BAR_PAINT_DIAGNOSTICS, PAINT_PROPERTY_SOURCES } from './normalize.js';
 
 function createDiagnostic(code, message, path, entity = null) {
@@ -348,6 +349,7 @@ function validateConfigScope(diagnostics, config, path, entity = null, inherited
       'Decimal places must be a whole number from 0 to 20; using default formatting.', `${path}.formatting.decimal`, entity);
   }
   validateBaselineSuppressesNeedle(diagnostics, config, path, entity);
+  validateOverlayConfig(config, path, entity, (...issue) => addWarning(diagnostics, ...issue));
   validateExtremumReset(diagnostics, config, path, entity);
   validateMarkerDirections(diagnostics, config, path, entity);
   validateBuiltinMarkerLabels(diagnostics, config, path, entity);

@@ -57,6 +57,7 @@ import { releasePaintPresetConsumer, syncPaintPresetConsumer } from '../dashboar
 import { authoredPaintProperties, resolveScopedPaintPreset } from '../view-model/paint-preset-resolver.js';
 import { resolveDestinationPaint, scopeUsesPaintPreset } from '../view-model/paint-destinations.js';
 import { resolveBaselinePaints } from '../view-model/baseline-paint-resolver.js';
+import { getOverlayEntities } from '../config/overlays.js';
 import { resolveTargetAbovePaint, resolveTargetBelowPaint } from '../view-model/target-above-paint-resolver.js';
 import * as barRenderModel from '../view-model/bar-render-model.js';
 import * as barRenderer from '../render/bar-renderer.js';
@@ -337,6 +338,7 @@ export class SensorBarCard extends HTMLElement {
       bar: row.bar, baseline: row.baseline, formatting: row.formatting,
       target_marker: row.target_marker, peak_marker: row.peak_marker,
       floor_marker: row.floor_marker, generic_markers: row.generic_markers,
+      reserve: row.reserve, allocation: row.allocation, extra_value: row.extra_value,
     }));
     // Consume unchanged rows one-to-one, then preserve only unique remaining
     // old/new pairs for an entity. Ambiguous edited duplicates start fresh.
@@ -821,6 +823,7 @@ export class SensorBarCard extends HTMLElement {
         ecfg.scale?.min?.entity,
         ecfg.scale?.max?.entity,
         ecfg.baseline?.at?.entity,
+        ...getOverlayEntities(ecfg),
         ...getTargetSourceEntities(ecfg),
         ecfg.peak_marker?.window_entity,
         ecfg.floor_marker?.window_entity,
@@ -1452,6 +1455,16 @@ ${getBarAnimationStyles('.row[data-bar-animated="false"]')}
           max-width: 100%;
           display: inline-flex;
           align-items: baseline;
+        }
+        .bar-inner-label .inside-value:has(+ .inside-extra) {
+          margin-left: auto;
+        }
+        .bar-inner-label .inside-extra {
+          flex: 0 0 auto;
+          margin-left: 0;
+        }
+        .bar-inner-label .inside-extra[data-hide-extra="true"] {
+          display: none;
         }
         .bar-inner-label .inside-value[data-hide-value="true"] {
           display: none;
@@ -2150,7 +2163,41 @@ ${barMarkerStyles}
       valueEl.dataset.hideUnit = chosen.hideUnit ? 'true' : 'false';
       valueEl.dataset.hideValue = chosen.hideValue ? 'true' : 'false';
       if (mainLine) mainLine.dataset.hideInsideIcon = hideIcon ? 'true' : 'false';
+      this._fitInsideExtra(innerLabel, nameEl, valueEl, hideIcon ? withoutIconWidth : withIconWidth, chosen, nameWidth);
     });
+  }
+
+  // The second value pill is the first to go: it shows only when the name keeps
+  // a useful width and the main value is unaffected.
+  _fitInsideExtra(innerLabel, nameEl, valueEl, trackWidth, chosen, nameWidth) {
+    const extraEl = innerLabel.querySelector('.inside-extra');
+    if (!extraEl) return;
+    const text = extraEl.textContent.trim();
+    let hide = !text || chosen.hideValue || chosen.hideUnit;
+    if (!hide) {
+      const layer = this.shadowRoot.querySelector('.measure-layer');
+      const measure = (el, html) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bar-inner-label';
+        wrapper.style.cssText = 'position:static;display:block;padding:0';
+        const clone = el.cloneNode(false);
+        clone.style.cssText = 'display:inline-block;max-width:none;overflow:visible';
+        clone.removeAttribute('data-hide-extra');
+        clone.innerHTML = html;
+        wrapper.appendChild(clone);
+        layer.replaceChildren(wrapper);
+        return clone.getBoundingClientRect().width;
+      };
+      const extraWidth = layer ? measure(extraEl, extraEl.innerHTML) : extraEl.scrollWidth;
+      const valueWidth = layer ? measure(valueEl, valueEl.innerHTML) : valueEl.scrollWidth;
+      const gap = this._getNumericStyleValue(innerLabel, 'gap', 0) || 4;
+      const padding = this._getNumericStyleValue(innerLabel, 'padding-left', 0)
+        + this._getNumericStyleValue(innerLabel, 'padding-right', 0);
+      const nameNeeds = chosen.hideName ? 0 : gap + Math.min(
+        nameWidth, this._getInsideUsefulNameWidth(nameEl, (nameEl.textContent || '').trim(), nameWidth) + 16);
+      hide = Math.ceil(valueWidth + extraWidth + gap + padding + nameNeeds) > trackWidth;
+    }
+    this._setDatasetIfChanged(extraEl, 'hideExtra', hide ? 'true' : 'false');
   }
 
   _classifyInsideDensity(trackWidth, valueWidth) {
@@ -3370,7 +3417,7 @@ ${barMarkerStyles}
       targetPercent: targetPct, baselinePercent: baselinePct,
       targetPaintPercent: rowViewModel?.targetPaintPercent,
       targetBelowPaintPercent: rowViewModel?.targetBelowPaintPercent,
-      needle: needleState, markers: markerModels,
+      needle: needleState, markers: markerModels, overlays: rowViewModel?.overlays,
     }, ecfg, { height: 'var(--sbcp-row-height)', color });
     const targetValueLabel = markerModels.filter(marker => marker.type === 'target' && marker.labelVisible)
       .map(marker => this._renderTargetLabel(marker)).join('');
@@ -3410,7 +3457,8 @@ ${barMarkerStyles}
     const innerLabel = lp === 'inside' ? `
       <div class="bar-inner-label">
         <span class="inside-name">${escapedName}</span>
-        <span class="inside-value" data-display="${this._encodeDataAttr(stateDisplay)}" data-unit="${this._encodeDataAttr(unit)}" data-hide-unit="false" data-hide-value="false">${this._formatInsideValueMarkup(stateDisplay, unit, false)}</span>
+        <span class="inside-value" data-display="${this._encodeDataAttr(stateDisplay)}" data-unit="${this._encodeDataAttr(unit)}" data-hide-unit="false" data-hide-value="false">${this._formatInsideValueMarkup(stateDisplay, unit, false)}</span>${ecfg.extra_value?.enabled ? `
+        <span class="inside-extra" data-hide-extra="${rowViewModel?.overlays?.extraText ? 'false' : 'true'}">${escapeHtml(rowViewModel?.overlays?.extraText ?? '')}</span>` : ''}
       </div>` : '';
 
     const leftLabel  = lp === 'left'
@@ -3520,6 +3568,8 @@ ${barMarkerStyles}
         valueSpan.dataset.hideValue = 'false';
         valueSpan.innerHTML = this._formatInsideValueMarkup(display, displayUnit, false);
       }
+      const extraSpan = innerLabel.querySelector('.inside-extra');
+      if (extraSpan) this._setTextIfChanged(extraSpan, rowViewModel.overlays?.extraText ?? '');
     }
     const heroHeader = row.querySelector('.hero-header');
     if (heroHeader) {

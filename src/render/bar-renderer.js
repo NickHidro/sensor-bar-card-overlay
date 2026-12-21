@@ -2,6 +2,7 @@ import { normalizeMarkerShape } from '../view-model/marker-view-model.js';
 import { getEffectiveMarkerColor, getMarkerContrastColor } from '../view-model/bar-render-model.js';
 import { escapeHtml, setStyleIfChanged, setStyleTextIfChanged, setDatasetIfChanged, setClassNameIfChanged } from '../utils/dom.js';
 import { safeCssColor } from '../utils/css-values.js';
+import { patchOverlays, renderOverlays } from './overlay-renderer.js';
 
 // Operates inside the adapter's existing DOM. No entity, history or layout state.
 
@@ -121,6 +122,7 @@ export function patchBar(root, model, { revealDuration = 600 } = {}) {
     setStyleTextIfChanged(fillReveal, `${model.fill.revealStyle};--sbcp-reveal-duration:${revealDuration}ms`);
     setClassNameIfChanged(fillReveal, `bar-fill-reveal${model.fill.needleMode ? ' needle-mode' : ''}${model.animated ? '' : ' no-anim'}`);
     reconcilePaintLayers(fillReveal, model.fill.paintLayers);
+    patchOverlays(fillReveal, model.overlays);
   }
   if (baselineIndicator) {
     const baselinePosition = model.baseline.positionPercent ?? model.baseline.percent;
@@ -189,7 +191,7 @@ export function renderBar(model, { insideContent = '' } = {}) {
   }).join('');
   return `<div class="bar-track">
                 <div class="bar-fill-reveal${fillState.needleMode ? ' needle-mode' : ''}${model.animated ? '' : ' no-anim'}" style="${escapeHtml(fillState.revealStyle)}">
-${paintLayers}
+${paintLayers}${renderOverlays(model.overlays)}
                 </div>
                 ${baselineIndicator}
                 ${insideContent}

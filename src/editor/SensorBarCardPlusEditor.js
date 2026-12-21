@@ -86,6 +86,7 @@ function paletteSourceSignature(config, destination = BAR_PAINT) {
 }
 
 import { NeedleSection } from './sections/needle.js';
+import { OVERLAY_GROUPS, OverlaysSection } from './sections/overlays.js';
 import { BaselineSection } from './sections/baseline.js';
 import { TargetSection } from './sections/target.js';
 import { ExtremaSection, migrateExtremaConfig } from './sections/extrema.js';
@@ -133,6 +134,7 @@ export class SensorBarCardPlusEditor extends HTMLElement {
     this._segmentsSection = this._paintSections.bar.segments;
     this._gradientStopsSection = this._paintSections.bar.gradientStops;
     this._needleSection = new NeedleSection(this._createSectionContext());
+    this._overlaysSection = new OverlaysSection(this._createSectionContext());
     this._baselineSection = new BaselineSection(this._createSectionContext());
     this._targetSection = new TargetSection(this._createSectionContext());
     this._extremaSection = new ExtremaSection(this._createSectionContext());
@@ -470,6 +472,7 @@ export class SensorBarCardPlusEditor extends HTMLElement {
         syncColorInput(this.shadowRoot, `${prefix}${key}-color`, marker.color, key === 'peak' ? '#888' : '#888888', colorOptions);
       }
       this._referenceMarkersSection.syncControls(this._hass, false, scope, colorOptions);
+      this._syncOverlayControls(scope, colorOptions);
     }
     syncCssColorDrafts(this.shadowRoot, this._cssColorDrafts);
   }
@@ -882,6 +885,7 @@ export class SensorBarCardPlusEditor extends HTMLElement {
     this._setElementText('card-group-marker-peak-summary', this._getMarkerResetSummary('peak'));
     this._setElementText('card-group-marker-floor-summary', this._getMarkerResetSummary('floor'));
     this._setElementText('card-group-baseline-summary', this._getCardBaselineSummary());
+    this._syncOverlayControls({ type: 'card' });
     this._setElementText('card-group-generic-markers-summary', this._getGenericMarkersSummary({ type: 'card' }));
     this._setElementText('card-group-segments-summary', this._getSegmentsSummary({ type: 'card' }));
     this._setElementText('card-group-gradient-stops-summary', this._getGradientStopsSummary({ type: 'card' }));
@@ -902,6 +906,7 @@ export class SensorBarCardPlusEditor extends HTMLElement {
       this._setElementValue(`entity-${index}-formatting-decimal`, getEffectiveFormattingValue(formattingContext, scope, 'decimal'));
       this._setElementChecked(`entity-${index}-scale-inherit`, !hasScaleOverride(this._createSectionContext(), scope));
       this._setElementChecked(`entity-${index}-baseline-inherit`, !this._hasBaselineOverride(scope));
+      this._syncOverlayControls(scope);
       this._setElementChecked(`entity-${index}-needle-inherit`, !this._hasNeedleOverride(scope));
       this._setElementChecked(`entity-${index}-needle-mode`, this._needleSection._getEffectiveScopedNeedleConfig(scope).mode === 'enabled');
       this._setElementChecked(`entity-${index}-peak-inherit`, !this._hasPeakOverride(scope));
@@ -932,6 +937,14 @@ export class SensorBarCardPlusEditor extends HTMLElement {
       this._setElementText(`entity-${index}-group-layout-summary`, this._getLayoutSummary(scope));
       this._setElementText(`entity-${index}-group-formatting-summary`, this._getFormattingSummary(scope));
     }
+  }
+
+  _syncOverlayControls(scope, colorOptions = { cssColorDrafts: this._cssColorDrafts }) {
+    this._overlaysSection.sync(this.shadowRoot, scope, {
+      setText: (id, value) => this._setElementText(id, value),
+      setChecked: (id, value) => this._setElementChecked(id, value),
+      colorOptions,
+    });
   }
 
   _queuePostRenderFocus(selector) {
@@ -1574,9 +1587,9 @@ export class SensorBarCardPlusEditor extends HTMLElement {
     const pathKey = path.join('.');
     switch (pathKey) {
       case '':
-        return ['type', 'title', 'entities', 'scale', 'target', 'baseline', 'peak', 'floor', 'layout', 'formatting', 'bar'];
+        return ['type', 'title', 'entities', 'scale', 'target', 'baseline', 'reserve', 'allocation', 'extra_value', 'peak', 'floor', 'layout', 'formatting', 'bar'];
       case 'entities.*':
-        return ['entity', 'name', 'icon', 'scale', 'target', 'baseline', 'peak', 'floor', 'layout', 'formatting', 'bar'];
+        return ['entity', 'name', 'icon', 'scale', 'target', 'baseline', 'reserve', 'allocation', 'extra_value', 'peak', 'floor', 'layout', 'formatting', 'bar'];
       case 'scale':
         return ['min', 'max'];
       case 'scale.min':
@@ -1592,6 +1605,12 @@ export class SensorBarCardPlusEditor extends HTMLElement {
         return ['fill_color'];
       case 'baseline':
         return ['enabled', 'at', 'above', 'below'];
+      case 'reserve':
+        return ['enabled', 'amount', 'style', 'color'];
+      case 'allocation':
+        return ['enabled', 'amount', 'inset', 'color', 'overlap_color', 'label'];
+      case 'extra_value':
+        return ['enabled', 'entity', 'text', 'precision'];
       case 'baseline.above':
       case 'baseline.below':
         return ['color'];
@@ -1691,7 +1710,8 @@ export class SensorBarCardPlusEditor extends HTMLElement {
     // before dropping explicit input; never emit the normalized runtime object.
     const meaning = (raw) => {
       const normalized = normalizeCardConfig({ ...raw, ...(!raw.entities && !raw.entity ? { entities: [] } : {}) });
-      const featureKeys = ['layout', 'scale', 'bar', 'baseline', 'formatting', 'target_marker', 'peak_marker', 'floor_marker', 'generic_markers'];
+      const featureKeys = ['layout', 'scale', 'bar', 'baseline', 'formatting', 'target_marker', 'peak_marker', 'floor_marker', 'generic_markers',
+        'reserve', 'allocation', 'extra_value'];
       const scope = (value) => ({
         ...Object.fromEntries(featureKeys.map(key => [key, value[key]])),
         scale: Object.fromEntries(['min', 'max'].map(key => [key, {
@@ -3774,10 +3794,15 @@ ${this._renderDecorativeEffectsSection()}
 	                          index, group: 'bar', title: 'Bar', summary: this._getBarAppearanceSummary(scope),
 	                          content: `${barAppearance}${baselineGroup}${needleGroup}`,
 	                        });
+	                        const overlayGroups = OVERLAY_GROUPS.map(({ key, title }) => this._renderOverrideGroup({
+	                          index, group: `overlay-${key}`, title, summary: this._overlaysSection.getSummary(scope, key),
+	                          content: this._overlaysSection.render(scope, key),
+	                        })).join('');
 	                        return `
                           ${layoutGroup}
                           ${scaleGroup}
                           ${barGroup}
+                          ${overlayGroups}
 	                          ${targetGroup}
 	                          ${peakGroup}
 	                          ${floorGroup}
@@ -3838,6 +3863,18 @@ ${this._renderScaleSection({ type: 'card' })}
 ${renderBarAppearanceSection(this._createSectionContext(), { type: 'card' }, () => `${this._baselineSection.render({ type: 'card' }, options => this._renderCardGroup(options), { root: this.shadowRoot,
   registry: this._paintPresetRegistry, paletteValues: (paintScope, direction) => this._baselinePaintPaletteValues(paintScope, direction),
   paintChildren: directionalPaintChildren(this._paintSections, 'baseline', opts => this._renderCardGroup(opts)) })}${this._renderCardGroup({ group: 'needle', title: 'Needle', summary: this._getNeedleSummary({ type: 'card' }), content: this._needleSection.render({ type: 'card' }) })}`, { heading: 'Bar', root: this.shadowRoot, animation: true, paintPresetRegistry: this._paintPresetRegistry, paletteValues: this._paintPaletteValues({ type: 'card' }), paintChildren: () => renderPaintPalette(this._paintSections.bar, { type: 'card' }, opts => this._renderCardGroup(opts)) })}
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Overlays</h3>
+            <div class="section-note">Defaults for every bar. Most cards set these per entity, under Overrides.</div>
+          </div>
+          <div class="field-grid">
+            ${OVERLAY_GROUPS.map(({ key, title }) => this._renderCardGroup({ group: `overlay-${key}`, title,
+              summary: this._overlaysSection.getSummary({ type: 'card' }, key),
+              content: this._overlaysSection.render({ type: 'card' }, key) })).join('')}
+          </div>
+        </div>
 
 ${renderMarkersSection({
   renderGroup: options => this._renderCardGroup(options),
@@ -4183,6 +4220,12 @@ ${this._renderFormattingSection({ type: 'card' })}
       }
 
 
+      if (kind === 'overlay-entity') {
+        picker.value = this._overlaysSection.getPickerValue(picker);
+        picker.label = '';
+        return;
+      }
+
       if (kind === 'generic-marker-entity') {
         const scope = this._getGenericMarkerScope(picker);
         const marker = this._getGenericMarkers(scope)[Number(picker.dataset.markerIndex)];
@@ -4207,6 +4250,7 @@ ${this._renderFormattingSection({ type: 'card' })}
       'ha-entity-picker[data-kind="entity-override-min-entity-source"]',
       'ha-entity-picker[data-kind="entity-override-max-entity-source"]',
       'ha-entity-picker[data-kind="entity-baseline-entity-source"]',
+      'ha-entity-picker[data-kind="overlay-entity"]',
       'ha-entity-picker[data-kind="generic-marker-entity"]',
       'ha-entity-picker[data-kind="generic-marker-label-entity"]',
     ].forEach((selector) => {
@@ -4224,7 +4268,8 @@ ${this._renderFormattingSection({ type: 'card' })}
           'ha-entity-picker[data-kind="entity-override-min-entity-source"]',
           'ha-entity-picker[data-kind="entity-override-max-entity-source"]',
           'ha-entity-picker[data-kind="entity-baseline-entity-source"]',
-          'ha-entity-picker[data-kind="generic-marker-entity"]',
+          'ha-entity-picker[data-kind="overlay-entity"]',
+      'ha-entity-picker[data-kind="generic-marker-entity"]',
           'ha-entity-picker[data-kind="generic-marker-label-entity"]',
         ].forEach((selector) => {
           this.shadowRoot?.querySelectorAll(selector).forEach(syncPicker);
@@ -4599,6 +4644,7 @@ ${this._renderFormattingSection({ type: 'card' })}
       return;
     }
 
+    if (this._overlaysSection.handleField({ target, kind, value })) return;
     if (field === 'title') return void this._setTitle(value);
     if (handleFormattingField(this._createSectionContext(), { field, value })) return;
     if (field === 'layout-label-position') return void this._setLayoutLabelPosition(value);

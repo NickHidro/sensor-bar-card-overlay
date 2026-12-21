@@ -21,6 +21,7 @@ For focused, copyable configurations and visual comparisons, see the [Examples G
 - [Fill styles](#fill-styles-reference)
 - [Needle](#needle)
 - [Baseline](#baseline)
+- [Overlays (this fork's additions)](#overlays-this-forks-additions)
 - [Target](#target-marker)
 - [Peak](#peak-marker)
 - [Floor](#floor-marker)
@@ -1479,6 +1480,79 @@ entities:
   - entity: sensor.grid_power
     name: Grid
 ```
+
+## Overlays (this fork's additions)
+
+Three optional settings that Sensor Bar Card Plus doesn't have. Each can be set per entity, or on the card as a default for every entity; an entity inherits every property it doesn't set. `enabled: false` turns one off and keeps its settings. In the Visual Editor they are under **Overrides** on each entity, and under **Overlays** for the card.
+
+~~~yaml
+type: custom:sensor-bar-card-overlay
+layout:
+  label:
+    position: inside
+entities:
+  - entity: sensor.battery_charge
+    name: Battery
+    reserve:
+      amount:
+        entity: sensor.battery_reserve
+      style: hatch
+    allocation:
+      amount:
+        entity: sensor.car_share_of_battery
+      inset: 3
+      label:
+        show: true
+        text: Car
+        entity: sensor.car_energy_needed
+        precision: 1
+    extra_value:
+      entity: sensor.battery_free_space
+      text: free
+      precision: 1
+~~~
+
+An `amount` is a **size on the bar's scale**, not a position: 20 on a 0-100 scale is a fifth of the bar. It accepts a number, a percentage of the scale such as `"20%"`, or an `entity` with an optional `fixed` fallback, in the same forms as [Scale](#scale-and-dynamic-value-sources). Zero, negative and unavailable amounts draw nothing.
+
+### `reserve`
+
+Marks the start of the fill, up to `amount`, as a part that can't be used. It is never drawn past the current value.
+
+| Option | Default | Description |
+|---|---|---|
+| `amount` | required | Size of the reserve |
+| `style` | `hatch` | `hatch`: diagonal cross-hatching over the bar's own color. `solid`: one color |
+| `color` | `#424242` for `hatch`, `#d9776f` for `solid` | Color of the lines or of the solid part |
+
+### `allocation`
+
+A pill inside the end of the fill, extending back by `amount`. The part of it that crosses the reserve uses `overlap_color`. An amount larger than the current value fills the whole fill; an amount too small to see is drawn 8 px wide.
+
+| Option | Default | Description |
+|---|---|---|
+| `amount` | required | Size of the pill |
+| `inset` | `3` | Gap in pixels between the pill and the edges of the fill, on all sides |
+| `color` | `#2196f3` | Pill color |
+| `overlap_color` | `#9c27b0` | Color of the part that crosses the reserve |
+| `label.show` | `false` | Show text in the pill. It is hidden when the pill is too short for it |
+| `label.text` | none | Text before the value |
+| `label.entity` | the amount | Entity whose value is shown instead of the amount |
+| `label.show_value`, `label.show_unit` | `true` | Parts of the label to show |
+| `label.precision` | the row's decimals | Decimal places |
+
+With the `inside` label position, the name and value pills are drawn over the allocation pill and can cover it and its label.
+
+### `extra_value`
+
+A second value pill to the right of the main value. It needs the `inside` label position, and is hidden when the bar is too narrow for it.
+
+| Option | Default | Description |
+|---|---|---|
+| `entity` | required | Entity to show, with its own unit |
+| `text` | none | Text after the value |
+| `precision` | the row's decimals | Decimal places |
+
+`reserve` and `allocation` are not drawn on a bar with a Baseline or a Needle.
 
 ## Target Marker
 

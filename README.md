@@ -5,7 +5,13 @@
 
 A fork of [Sensor Bar Card Plus](https://github.com/cdelaet/sensor-bar-card-plus) by cdelaet, which itself builds on [Sensor Bar Card](https://github.com/TommySharpNZ/sensor-bar-card) by TommySharpNZ. It has its own card, editor and file names, so it installs beside the original. It is based on Sensor Bar Card Plus v1.11.3 and follows its configuration.
 
-This version is the original card under the fork's names. Planned additions, both drawn inside the filled part of a bar and sized from entities: shading for the part of a charge that can't be used, and an inset pill for an amount set aside for something else.
+It adds three things, all sized or filled from entities:
+
+- **`reserve`**: cross-hatching, or a solid color, over the part of the fill that can't be used.
+- **`allocation`**: an inset pill at the end of the fill for an amount set aside for something else, in a different color where it crosses the reserve.
+- **`extra_value`**: a second value pill inside the bar.
+
+See [Overlays](docs/configuration.md#overlays-this-forks-additions) for the options.
 
 The rest of this page is the original's documentation with the names changed.
 

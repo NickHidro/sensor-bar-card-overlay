@@ -3,6 +3,7 @@ import { getOverlayPaintDefaults } from './paint-defaults.js';
 import { canonicalizeHistoricalWindow, parseHistoricalWindow, isEligibleHistoricalWindow } from '../history/time-window.js';
 import { isSafeCssColorValue } from '../utils/css-values.js';
 import { normalizeSeasonalMode } from '../seasonal/modes.js';
+import { applyOverlayConfig } from './overlays.js';
 
 export const UNSUPPORTED_EXTREMA_ALIASES = Symbol.for('sensor-bar-card-overlay.unsupported-extrema-aliases');
 export const INVALID_PAINT_OPACITY = Symbol.for('sensor-bar-card-overlay.invalid-paint-opacity');
@@ -1342,6 +1343,7 @@ export function normalizeEntityConfig(entityConfig, cardConfig) {
     isCardScope: false,
   });
   normalizedEntity.baseline = normalizeBaselineConfig(entityConfig, cardConfig);
+  applyOverlayConfig(normalizedEntity, entityConfig, cardConfig);
   normalizedEntity.formatting = normalizeFormattingConfig(entityConfig, cardConfig);
   normalizedEntity.target_marker = normalizeTargetMarkerConfig(entityConfig, cardConfig);
   normalizedEntity.target_directions = normalizeDirectionalTargets(entityConfig, cardConfig);
@@ -1475,6 +1477,7 @@ export function normalizeCardConfig(rawConfig) {
     isCardScope: true,
   });
   normalizedCard.baseline = normalizeBaselineConfig(baseConfig, null);
+  applyOverlayConfig(normalizedCard, baseConfig, null);
   normalizedCard.formatting = normalizeFormattingConfig(baseConfig, null);
   normalizedCard.target_marker = normalizeTargetMarkerConfig(baseConfig, null);
   normalizedCard.target_directions = normalizeDirectionalTargets(rawConfig, null);

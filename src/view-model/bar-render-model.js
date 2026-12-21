@@ -1,3 +1,4 @@
+import { buildOverlayModel } from './overlay-model.js';
 import * as paintCompiler from './paint-compiler.js';
 import { safeCssColor } from '../utils/css-values.js';
 import { projectScaleInterval, projectScalePercent, toScalePct } from './scale-projection.js';
@@ -541,16 +542,19 @@ export function buildBarRenderModel(row, appearance, { height, color = getColor(
     || baselineAt?.fixed !== null && baselineAt?.fixed !== undefined
     || Number.isFinite(baselineAt?.percent)
   );
+  const fill = getFillRenderState(
+    row.numericValue === null
+      ? (Number.isFinite(baselinePercent) ? 0 : null)
+      : row.percent,
+    height, appearance, color, (Object.hasOwn(row, 'targetPaintPercent') ? row.targetPaintPercent : row.targetPercent), baselinePercent,
+    row.min, row.max, row.needle.show,
+    appearance.scale?.direction ?? 'normal', appearance.bar?.direction ?? 'normal', (Object.hasOwn(row, 'targetBelowPaintPercent') ? row.targetBelowPaintPercent : row.targetPercent),
+  );
+  const overlays = buildOverlayModel(row.overlays, appearance, fill.geometry, { needleActive: fill.needleMode });
   return {
     animated: appearance.bar.animated,
-    fill: getFillRenderState(
-      row.numericValue === null
-        ? (Number.isFinite(baselinePercent) ? 0 : null)
-        : row.percent,
-      height, appearance, color, (Object.hasOwn(row, 'targetPaintPercent') ? row.targetPaintPercent : row.targetPercent), baselinePercent,
-      row.min, row.max, row.needle.show,
-      appearance.scale?.direction ?? 'normal', appearance.bar?.direction ?? 'normal', (Object.hasOwn(row, 'targetBelowPaintPercent') ? row.targetBelowPaintPercent : row.targetPercent),
-    ),
+    fill,
+    ...(overlays ? { overlays } : {}),
     baseline: {
       configured: baselineConfigured,
       percent: baselinePositionPercent,
