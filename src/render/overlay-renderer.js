@@ -64,6 +64,8 @@ export const overlayStyles = `
           transition: width ${transition};
         }
         .bar-reserve-layer[data-style="hatch"] {
+          box-sizing: border-box;
+          border: 1px solid var(--sbco-reserve-color);
           background:
             repeating-linear-gradient(45deg, var(--sbco-reserve-color) 0 1.5px, transparent 1.5px 7px),
             repeating-linear-gradient(-45deg, var(--sbco-reserve-color) 0 1.5px, transparent 1.5px 7px);

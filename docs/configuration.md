@@ -1521,12 +1521,12 @@ Marks the start of the fill, up to `amount`, as a part that can't be used. It is
 | Option | Default | Description |
 |---|---|---|
 | `amount` | required | Size of the reserve |
-| `style` | `hatch` | `hatch`: diagonal cross-hatching over the bar's own color. `solid`: one color |
-| `color` | `#424242` for `hatch`, `#d9776f` for `solid` | Color of the lines or of the solid part |
+| `style` | `hatch` | `hatch`: diagonal cross-hatching with a thin border, over the bar's own color. `solid`: one color |
+| `color` | `#616161` for `hatch`, `#d9776f` for `solid` | Color of the lines or of the solid part |
 
 ### `allocation`
 
-A pill inside the end of the fill, extending back by `amount`. The part of it that crosses the reserve uses `overlap_color`. An amount larger than the current value fills the whole fill; an amount too small to see is drawn 8 px wide.
+A block inside the end of the fill, extending back by `amount`. Its corners follow the bar's, so the gap is even all the way round. The part of it that crosses the reserve uses `overlap_color`. An amount larger than the current value fills the whole fill; an amount too small to see is drawn 8 px wide.
 
 | Option | Default | Description |
 |---|---|---|

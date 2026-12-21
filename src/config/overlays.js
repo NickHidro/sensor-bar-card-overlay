@@ -5,7 +5,7 @@ import {
 } from './normalize.js';
 
 export const RESERVE_STYLES = Object.freeze(['hatch', 'solid']);
-export const RESERVE_DEFAULT_COLORS = Object.freeze({ hatch: '#424242', solid: '#d9776f' });
+export const RESERVE_DEFAULT_COLORS = Object.freeze({ hatch: '#616161', solid: '#d9776f' });
 export const ALLOCATION_DEFAULTS = Object.freeze({ inset: 3, color: '#2196f3', overlap_color: '#9c27b0' });
 export const OVERLAY_KEYS = Object.freeze(['reserve', 'allocation', 'extra_value']);
 

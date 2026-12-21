@@ -6,6 +6,8 @@ import { createMarkerLabelPresentation } from '../utils/format.js';
 import { safeCssColor } from '../utils/css-values.js';
 
 const MIN_PILL_WIDTH = 8;
+// The fill's own corner radius (.bar-track and getRevealCornerRadii).
+const BAR_RADIUS = 6;
 const round = value => Number(value.toFixed(4));
 
 /** An amount is a size on the scale, not a position: min and direction don't matter. */
@@ -63,11 +65,15 @@ export function buildOverlayModel(overlays, config, geometry, { needleActive = f
   if (config.reserve?.enabled) {
     const { style, color } = config.reserve;
     const fallback = RESERVE_DEFAULT_COLORS[style];
+    // Follow the fill's corners: only the outer end is round, or both ends when the reserve covers the fill.
+    const outer = `${BAR_RADIUS}px`;
+    const inner = reservePercent >= fill ? outer : '0';
+    const reserveRadius = reversed ? `${inner} ${outer} ${outer} ${inner}` : `${outer} ${inner} ${inner} ${outer}`;
     model.reserve = {
       style,
-      // The reveal layer clips this at the value, so it always lines up with the fill.
+      // Ends at the value when the reserve is larger, so its border closes there.
       css: reservePercent > 0
-        ? `${anchor}:0;width:${reservePercent}%;--sbco-reserve-color:${safeCssColor(color, fallback)};`
+        ? `${anchor}:0;width:${round(Math.min(fill, reservePercent))}%;border-radius:${reserveRadius};--sbco-reserve-color:${safeCssColor(color, fallback)};`
         : 'display:none;',
     };
   }
@@ -80,10 +86,12 @@ export function buildOverlayModel(overlays, config, geometry, { needleActive = f
     const startEdge = `max(${inset}px, min(calc(${start}% + ${inset}px), calc(${end}% - ${inset + MIN_PILL_WIDTH}px)))`;
     const endEdge = `calc(${round(100 - end)}% + ${inset}px)`;
     const vertical = `min(${inset}px, 40%)`;
+    // Concentric with the fill's corners, so the gap keeps one width around them.
+    const radius = `${Math.max(1, BAR_RADIUS - inset)}px`;
     const edges = reversed ? { right: startEdge, left: endEdge } : { right: endEdge, left: startEdge };
     model.allocation = {
       css: amount > 0
-        ? `clip-path:inset(${vertical} ${edges.right} ${vertical} ${edges.left} round 999px);background:${safeCssColor(color, ALLOCATION_DEFAULTS.color)};`
+        ? `clip-path:inset(${vertical} ${edges.right} ${vertical} ${edges.left} round ${radius});background:${safeCssColor(color, ALLOCATION_DEFAULTS.color)};`
         : 'display:none;',
       overlapCss: `${anchor}:0;${far}:auto;width:${reservePercent}%;background:${safeCssColor(overlapColor, ALLOCATION_DEFAULTS.overlap_color)};`,
       label: amount > 0 ? overlays.allocationLabel : '',

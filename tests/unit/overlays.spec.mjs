@@ -51,8 +51,8 @@ describe('overlay configuration', () => {
 describe('overlay geometry', () => {
   it('sizes the reserve from the start and the allocation back from the value', () => {
     const { bar } = model(entity());
-    expect(bar.overlays.reserve).toEqual({ style: 'hatch', css: 'left:0;width:19%;--sbco-reserve-color:#424242;' });
-    expect(bar.overlays.allocation.css).toBe('clip-path:inset(min(3px, 40%) calc(18% + 3px) min(3px, 40%) max(3px, min(calc(58% + 3px), calc(82% - 11px))) round 999px);background:#2196f3;');
+    expect(bar.overlays.reserve).toEqual({ style: 'hatch', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;' });
+    expect(bar.overlays.allocation.css).toBe('clip-path:inset(min(3px, 40%) calc(18% + 3px) min(3px, 40%) max(3px, min(calc(58% + 3px), calc(82% - 11px))) round 3px);background:#2196f3;');
     expect(bar.overlays.allocation.overlapCss).toBe('left:0;right:auto;width:19%;background:#9c27b0;');
   });
 
@@ -63,6 +63,15 @@ describe('overlay geometry', () => {
 
   it('clamps an allocation larger than the whole charge to the fill', () => {
     expect(model(entity(), { charge: 12 }).bar.overlays.allocation.css).toContain('min(calc(0% + 3px), calc(12% - 11px))');
+  });
+
+  it('ends the reserve at the value and rounds both ends when it covers the fill', () => {
+    expect(model(entity(), { charge: 12 }).bar.overlays.reserve.css).toContain('width:12%;border-radius:6px 6px 6px 6px;');
+  });
+
+  it('keeps the pill corners concentric with the bar for any gap', () => {
+    const radius = inset => model(entity({ allocation: { amount: 24, inset } })).bar.overlays.allocation.css.match(/round (\S+)\)/)[1];
+    expect([0, 2, 3, 5, 10].map(radius)).toEqual(['6px', '4px', '3px', '1px', '1px']);
   });
 
   it('mirrors on a reversed bar', () => {
