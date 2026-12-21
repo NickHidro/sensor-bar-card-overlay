@@ -40,8 +40,8 @@ describe('overlay configuration', () => {
   it('reports invalid settings and unsupported combinations', () => {
     const codes = row => validateNormalizedConfig(normalizeCardConfig({ entities: [row] })).warnings.map(issue => issue.code);
     expect(codes(entity())).toEqual([]);
-    expect(codes({ entity: 'sensor.x', reserve: { amount: 5, style: 'dots' }, allocation: { amount: 5, inset: -1 } }))
-      .toEqual(['reserve.invalid_style', 'allocation.invalid_inset']);
+    expect(codes({ entity: 'sensor.x', reserve: { amount: 5, style: 'dots', opacity: 140 }, allocation: { amount: 5, inset: -1 } }))
+      .toEqual(['reserve.invalid_style', 'reserve.invalid_opacity', 'allocation.invalid_inset']);
     expect(codes({ entity: 'sensor.x', reserve: {}, allocation: 5 })).toEqual(['reserve.missing_source', 'allocation.invalid_structure']);
     expect(codes(entity({ baseline: 0 }))).toContain('overlays.unsupported_mode');
     expect(codes({ entity: 'sensor.x', extra_value: { entity: 'sensor.y' } })).toEqual(['extra_value.needs_inside_label']);
@@ -51,7 +51,10 @@ describe('overlay configuration', () => {
 describe('overlay geometry', () => {
   it('sizes the reserve from the start and the allocation back from the value', () => {
     const { bar } = model(entity());
-    expect(bar.overlays.reserve).toEqual({ style: 'hatch', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;' });
+    expect(bar.overlays.reserve).toEqual({ style: 'shade', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;--sbco-reserve-opacity:60%;' });
+    const styled = reserve => model(entity({ reserve: { amount: 19, ...reserve } })).bar.overlays.reserve;
+    expect(styled({ opacity: 40 }).css).toContain('--sbco-reserve-opacity:40%;');
+    expect(styled({ style: 'hatch' })).toEqual({ style: 'hatch', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;' });
     expect(bar.overlays.allocation.css).toBe('clip-path:inset(min(3px, 40%) calc(18% + 3px) min(3px, 40%) max(3px, min(calc(58% + 3px), calc(82% - 11px))) round 3px);background:#2196f3;');
     expect(bar.overlays.allocation.overlapCss).toBe('left:0;right:auto;width:19%;background:#9c27b0;');
   });
@@ -136,6 +139,7 @@ describe('overlay editor', () => {
     edit('#entity-0-overlay-reserve-enabled', true);
     edit('[data-overlay="reserve"][data-prop="amount.entity"][data-index="0"]', 'sensor.reserve');
     edit('#entity-0-overlay-reserve-style', 'solid');
+    edit('#entity-0-overlay-reserve-opacity', '45');
     edit('[data-overlay="allocation"][data-prop="amount.entity"][data-index="0"]', 'sensor.need');
     edit('#entity-0-overlay-allocation-inset', '5');
     edit('#entity-0-overlay-allocation-overlap-color', '#112233');
@@ -145,7 +149,7 @@ describe('overlay editor', () => {
     edit('[data-overlay="extra_value"][data-prop="entity"][data-index="0"]', 'sensor.free');
     edit('#entity-0-overlay-extra-value-text', 'free');
     expect(latest().entities).toEqual([{ entity: 'sensor.charge', name: 'Charge',
-      reserve: { enabled: true, amount: { entity: 'sensor.reserve' }, style: 'solid' },
+      reserve: { enabled: true, amount: { entity: 'sensor.reserve' }, style: 'solid', opacity: 45 },
       allocation: { amount: { entity: 'sensor.need' }, inset: 5, overlap_color: '#112233', label: { show: true, text: 'TARS', precision: 1 } },
       extra_value: { entity: 'sensor.free', text: 'free' } }]);
   });

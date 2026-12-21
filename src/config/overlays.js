@@ -4,8 +4,9 @@ import {
   getFiniteNumber, normalizeDecimalPlaces, normalizeOptionalEnabled, normalizeStructuredResolvableValue,
 } from './normalize.js';
 
-export const RESERVE_STYLES = Object.freeze(['hatch', 'solid']);
-export const RESERVE_DEFAULT_COLORS = Object.freeze({ hatch: '#616161', solid: '#d9776f' });
+export const RESERVE_STYLES = Object.freeze(['shade', 'hatch', 'solid']);
+export const RESERVE_DEFAULT_COLORS = Object.freeze({ shade: '#616161', hatch: '#616161', solid: '#d9776f' });
+export const RESERVE_DEFAULT_OPACITY = 60;
 export const ALLOCATION_DEFAULTS = Object.freeze({ inset: 3, color: '#2196f3', overlap_color: '#9c27b0' });
 export const OVERLAY_KEYS = Object.freeze(['reserve', 'allocation', 'extra_value']);
 
@@ -48,14 +49,19 @@ export function normalizeReserveConfig(entityConfig, cardConfig) {
   const scope = scopes(entityConfig, cardConfig, 'reserve');
   if (!scope) return null;
   const { raw, inherited } = scope;
+  const opacity = getFiniteNumber(raw.opacity);
+  const opacityValid = !hasValue(raw.opacity) || Number.isFinite(opacity) && opacity >= 0 && opacity <= 100;
   const styleValid = !hasValue(raw.style) || RESERVE_STYLES.includes(raw.style);
   return {
     ...base(scope),
     amount: normalizeStructuredResolvableValue(raw.amount, inherited?.amount, null, { allowPercent: true }),
-    style: hasValue(raw.style) && styleValid ? raw.style : inherited?.style ?? 'hatch',
+    style: hasValue(raw.style) && styleValid ? raw.style : inherited?.style ?? 'shade',
     // null keeps the style's own default, so changing only the style also changes the color.
     color: pickColor(raw.color, inherited?.color),
+    // How strongly `shade` covers the bar's own color.
+    opacity: hasValue(raw.opacity) && opacityValid ? opacity : inherited?.opacity ?? RESERVE_DEFAULT_OPACITY,
     ...(styleValid ? {} : { style_invalid: true }),
+    ...(opacityValid ? {} : { opacity_invalid: true }),
   };
 }
 
@@ -139,7 +145,10 @@ export function validateOverlayConfig(config, path, entity, warn) {
     }
   }
   if (config?.reserve?.style_invalid) {
-    warn('reserve.invalid_style', 'Reserve style must be `hatch` or `solid`; using the inherited or default style.', `${path}.reserve.style`, entity);
+    warn('reserve.invalid_style', 'Reserve style must be `shade`, `hatch` or `solid`; using the inherited or default style.', `${path}.reserve.style`, entity);
+  }
+  if (config?.reserve?.opacity_invalid) {
+    warn('reserve.invalid_opacity', 'Reserve opacity must be from 0 to 100; using the inherited or default opacity.', `${path}.reserve.opacity`, entity);
   }
   if (config?.allocation?.inset_invalid) {
     warn('allocation.invalid_inset', 'Allocation inset must be 0 or more pixels; using the inherited or default inset.', `${path}.allocation.inset`, entity);

@@ -1496,7 +1496,7 @@ entities:
     reserve:
       amount:
         entity: sensor.battery_reserve
-      style: hatch
+      style: shade
     allocation:
       amount:
         entity: sensor.car_share_of_battery
@@ -1521,8 +1521,9 @@ Marks the start of the fill, up to `amount`, as a part that can't be used. It is
 | Option | Default | Description |
 |---|---|---|
 | `amount` | required | Size of the reserve |
-| `style` | `hatch` | `hatch`: diagonal lines with a thin border, over the bar's own color. `solid`: one color |
-| `color` | `#616161` for `hatch`, `#d9776f` for `solid` | Color of the lines or of the solid part |
+| `style` | `shade` | `shade`: greyed out, with the bar's own color showing through and a thin border. `hatch`: diagonal lines with a thin border, over the bar's own color. `solid`: one color |
+| `color` | `#616161` for `shade` and `hatch`, `#d9776f` for `solid` | Color of the grey, the lines or the solid part |
+| `opacity` | `60` | How strongly `shade` covers the bar's color, 0 to 100 |
 
 ### `allocation`
 

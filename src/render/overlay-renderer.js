@@ -71,9 +71,16 @@ export const overlayStyles = `
           background: var(--sbco-reserve-color);
           transition: width ${transition};
         }
+        .bar-reserve-layer[data-style="shade"],
         .bar-reserve-layer[data-style="hatch"] {
           box-sizing: border-box;
           border: 1px solid var(--sbco-reserve-color);
+        }
+        .bar-reserve-layer[data-style="shade"] {
+          background: color-mix(in srgb, var(--sbco-reserve-color) var(--sbco-reserve-opacity, 60%), transparent);
+          background-clip: padding-box;
+        }
+        .bar-reserve-layer[data-style="hatch"] {
           background: none;
         }
         .bar-reserve-layer[data-style="hatch"]::before {

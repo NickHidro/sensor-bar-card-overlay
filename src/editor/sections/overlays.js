@@ -6,7 +6,7 @@ import { deletePathValue, getPathValue, isObject, normalizeDecimalValue, normali
 import { escapeAttribute, normalizeEditorColorValue, renderColorInput, renderEntitySourceInput, syncColorInput } from '../shared/editor-controls.js';
 import { readResolvableSourceParts, updateResolvableSourceParts, writeResolvableSourceParts } from '../shared/resolvable-source.js';
 import { renderResolvableSourceControls } from '../shared/resolvable-source-controls.js';
-import { ALLOCATION_DEFAULTS, RESERVE_DEFAULT_COLORS } from '../../config/overlays.js';
+import { ALLOCATION_DEFAULTS, RESERVE_DEFAULT_COLORS, RESERVE_DEFAULT_OPACITY, RESERVE_STYLES } from '../../config/overlays.js';
 
 export const OVERLAY_GROUPS = Object.freeze([
   { key: 'reserve', title: 'Reserve (unusable part)', toggle: 'Show the reserve' },
@@ -48,7 +48,10 @@ export class OverlaysSection {
     return (this._value(scope, key, 'enabled') ?? true) !== false;
   }
 
-  _reserveStyle(scope) { return this._value(scope, 'reserve', 'style') === 'solid' ? 'solid' : 'hatch'; }
+  _reserveStyle(scope) {
+    const style = this._value(scope, 'reserve', 'style');
+    return RESERVE_STYLES.includes(style) ? style : 'shade';
+  }
 
   _defaultColor(scope, key, prop) {
     return key === 'reserve' ? RESERVE_DEFAULT_COLORS[this._reserveStyle(scope)] : ALLOCATION_DEFAULTS[prop];
@@ -93,6 +96,9 @@ export class OverlaysSection {
       this._set(scope, key, prop, String(value ?? '').trim() || undefined);
     } else if (PRECISION_PROPS.has(prop)) {
       this._set(scope, key, prop, normalizeDecimalValue(value) ?? undefined);
+    } else if (prop === 'opacity') {
+      const opacity = normalizeNumberValue(value);
+      this._set(scope, key, prop, opacity === null ? undefined : Math.min(100, Math.max(0, opacity)));
     } else if (prop === 'inset') {
       const inset = normalizeNumberValue(value);
       this._set(scope, key, prop, inset === null ? undefined : Math.max(0, inset));
@@ -164,10 +170,12 @@ export class OverlaysSection {
       ${amount('Reserve amount')}
       <div class="field-row"><label for="${id('style')}">Style</label>
         <select id="${id('style')}" ${route('select', 'style')}>
+          <option value="shade"${style === 'shade' ? ' selected' : ''}>Greyed out, bar color shows through</option>
           <option value="hatch"${style === 'hatch' ? ' selected' : ''}>Diagonal lines over the bar color</option>
           <option value="solid"${style === 'solid' ? ' selected' : ''}>Solid color</option>
         </select></div>
-      ${color('color', 'Reserve color')}`;
+      ${color('color', 'Reserve color')}
+      ${input('number', 'opacity', 'Strength of the greyed-out style (%)', 'type="number" min="0" max="100" step="5"', String(RESERVE_DEFAULT_OPACITY))}`;
     }
     if (key === 'allocation') return `${head}
       <div class="section-note">A pill at the end of the fill, sized by this amount. The part that crosses the reserve uses the overlap color.</div>

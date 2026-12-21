@@ -63,7 +63,7 @@ export function buildOverlayModel(overlays, config, geometry, { needleActive = f
   const reservePercent = drawable ? round(Math.min(100, overlays.reservePercent)) : 0;
   const model = {};
   if (config.reserve?.enabled) {
-    const { style, color } = config.reserve;
+    const { style, color, opacity } = config.reserve;
     const fallback = RESERVE_DEFAULT_COLORS[style];
     // Follow the fill's corners: only the outer end is round, or both ends when the reserve covers the fill.
     const outer = `${BAR_RADIUS}px`;
@@ -73,7 +73,7 @@ export function buildOverlayModel(overlays, config, geometry, { needleActive = f
       style,
       // Ends at the value when the reserve is larger, so its border closes there.
       css: reservePercent > 0
-        ? `${anchor}:0;width:${round(Math.min(fill, reservePercent))}%;border-radius:${reserveRadius};--sbco-reserve-color:${safeCssColor(color, fallback)};`
+        ? `${anchor}:0;width:${round(Math.min(fill, reservePercent))}%;border-radius:${reserveRadius};--sbco-reserve-color:${safeCssColor(color, fallback)};${style === 'shade' ? `--sbco-reserve-opacity:${opacity}%;` : ''}`
         : 'display:none;',
     };
   }
