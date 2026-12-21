@@ -9,5 +9,7 @@ module.exports = {
     environment: 'node',
     reporters: 'default',
     maxWorkers: 2,
+    // Editor tests mount the whole editor in jsdom, which can pass 5 s on a CI runner.
+    testTimeout: 30_000,
   },
 };
