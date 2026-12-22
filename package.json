@@ -1,6 +1,6 @@
 {
   "name": "sensor-bar-card-overlay",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Sensor Bar Card Plus with extra layers drawn inside the bar. A fork of cdelaet/sensor-bar-card-plus.",
   "main": "index.js",
   "directories": {
