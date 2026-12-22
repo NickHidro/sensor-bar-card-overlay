@@ -157,6 +157,18 @@ describe('overlay editor', () => {
       extra_value: { entity: 'sensor.free', text: 'free' } }]);
   });
 
+  it('says which card-wide settings an entity overrides, and keeps that current', async () => {
+    const { editor, edit } = await open({ type: 'custom:sensor-bar-card-overlay', allocation: { inset: 5 },
+      entities: [{ entity: 'sensor.charge', name: 'Charge <1>', allocation: { amount: 10, inset: 3 } }, { entity: 'sensor.other', reserve: null }] });
+    const note = key => editor.shadowRoot.querySelector(`#overlay-${key}-override-note`);
+    expect(note('allocation').textContent).toBe("Charge <1> sets its own amount and gap under Overrides, so changes here don't affect those.");
+    expect(note('allocation').hidden).toBe(false);
+    expect(note('reserve').textContent).toBe('sensor.other turns this off under Overrides.');
+    expect(note('extra-value').hidden).toBe(true);
+    edit('#entity-0-overlay-allocation-inset', '');
+    expect(note('allocation').textContent).toBe("Charge <1> sets its own amount under Overrides, so changes here don't affect that.");
+  });
+
   it('shows inherited values, and inheriting again removes the override', async () => {
     const { editor, edit, latest } = await open({ type: 'custom:sensor-bar-card-overlay',
       allocation: { amount: 10, inset: 7 }, entities: [{ entity: 'sensor.charge' }] });

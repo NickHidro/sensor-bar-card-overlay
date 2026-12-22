@@ -1483,7 +1483,7 @@ entities:
 
 ## Overlays (this fork's additions)
 
-Three optional settings that Sensor Bar Card Plus doesn't have. Each can be set per entity, or on the card as a default for every entity; an entity inherits every property it doesn't set. `enabled: false` turns one off and keeps its settings. In the Visual Editor they are under **Overrides** on each entity, and under **Overlays** for the card.
+Three optional settings that Sensor Bar Card Plus doesn't have. Each can be set per entity, or on the card as a default for every entity; an entity inherits every property it doesn't set. `enabled: false` turns one off and keeps its settings. In the Visual Editor they are under **Overrides** on each entity, and under **Overlays** for the card. A value set on an entity wins over the card's; the **Overlays** section says which settings an entity has set for itself.
 
 ~~~yaml
 type: custom:sensor-bar-card-overlay

@@ -14,6 +14,13 @@ export const OVERLAY_GROUPS = Object.freeze([
   { key: 'extra_value', title: 'Second value', toggle: 'Show a second value in the bar' },
 ]);
 
+// Names used in the note about entities that override the card-wide settings.
+const SETTING_NAMES = Object.freeze({
+  reserve: { enabled: 'on/off switch', amount: 'amount', style: 'style', color: 'color', opacity: 'strength', border: 'border' },
+  allocation: { enabled: 'on/off switch', amount: 'amount', inset: 'gap', color: 'color', overlap_color: 'overlap color', label: 'label' },
+  extra_value: { enabled: 'on/off switch', entity: 'entity', text: 'text', precision: 'decimals' },
+});
+
 const TEXT_PROPS = new Set(['text', 'label.text']);
 const PRECISION_PROPS = new Set(['precision', 'label.precision']);
 const COLOR_PROPS = new Set(['color', 'overlap_color']);
@@ -46,6 +53,20 @@ export class OverlaysSection {
     if (raw === undefined) return scope.type === 'entity' ? this.isEnabled({ type: 'card' }, key) : false;
     if (!isObject(raw)) return false;
     return (this._value(scope, key, 'enabled') ?? true) !== false;
+  }
+
+  /** Entity values win over the card's, so say which ones the card-wide controls can't change. */
+  getOverrideNote(key) {
+    const rows = this.context.read({ type: 'card' }, ['entities']);
+    return (Array.isArray(rows) ? rows : []).map(row => {
+      if (!isObject(row) || row[key] === undefined) return '';
+      const name = row.name || row.entity || 'An entity';
+      if (!isObject(row[key])) return `${name} turns this off under Overrides.`;
+      const own = Object.entries(SETTING_NAMES[key]).filter(([prop]) => row[key][prop] !== undefined).map(([, label]) => label);
+      if (!own.length) return '';
+      const list = own.length > 1 ? `${own.slice(0, -1).join(', ')} and ${own.at(-1)}` : own[0];
+      return `${name} sets its own ${list} under Overrides, so changes here don't affect ${own.length > 1 ? 'those' : 'that'}.`;
+    }).filter(Boolean).join(' ');
   }
 
   _reserveStyle(scope) {
@@ -129,6 +150,13 @@ export class OverlaysSection {
       setText?.(summaryId, this.getSummary(scope, key));
       setChecked?.(this._id(scope, key, 'enabled'), this.isEnabled(scope, key));
       if (scope.type === 'entity') setChecked?.(this._id(scope, key, 'inherit'), !this.hasOverride(scope, key));
+      else {
+        const note = root?.getElementById?.(this._id(scope, key, 'override-note'));
+        if (note) {
+          note.textContent = this.getOverrideNote(key);
+          note.hidden = !note.textContent;
+        }
+      }
     }
     for (const [key, prop] of [['reserve', 'color'], ['allocation', 'color'], ['allocation', 'overlap_color']]) {
       const text = root?.getElementById?.(`${this._id(scope, key, prop)}-text-fallback`);
@@ -161,7 +189,9 @@ export class OverlaysSection {
       entity: { kind: 'overlay-entity', index, extraDataset: extraDataset('amount.entity') },
       labels: { value: `${label} (fixed or fallback)`, entity: `${label} entity` } });
     const flag = (prop, fallback) => this._value(scope, key, prop) ?? fallback;
-    const head = `${scope.type === 'entity' ? check('inherit', 'Inherit card settings', !this.hasOverride(scope, key)) : ''}
+    const note = scope.type === 'entity' ? '' : this.getOverrideNote(key);
+    const head = `${scope.type === 'entity' ? check('inherit', 'Inherit card settings', !this.hasOverride(scope, key))
+      : `<div id="${id('override-note')}" class="section-note"${note ? '' : ' hidden'}>${escapeAttribute(note)}</div>`}
       ${check('enabled', OVERLAY_GROUPS.find(group => group.key === key).toggle, this.isEnabled(scope, key))}`;
     if (key === 'reserve') {
       const style = this._reserveStyle(scope);
