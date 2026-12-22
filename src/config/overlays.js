@@ -58,6 +58,7 @@ export function normalizeReserveConfig(entityConfig, cardConfig) {
     style: hasValue(raw.style) && styleValid ? raw.style : inherited?.style ?? 'shade',
     // null keeps the style's own default, so changing only the style also changes the color.
     color: pickColor(raw.color, inherited?.color),
+    border: typeof raw.border === 'boolean' ? raw.border : inherited?.border ?? true,
     // How strongly `shade` covers the bar's own color.
     opacity: hasValue(raw.opacity) && opacityValid ? opacity : inherited?.opacity ?? RESERVE_DEFAULT_OPACITY,
     ...(styleValid ? {} : { style_invalid: true }),

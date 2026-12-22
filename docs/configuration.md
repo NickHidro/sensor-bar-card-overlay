@@ -1524,6 +1524,7 @@ Marks the start of the fill, up to `amount`, as a part that can't be used. It is
 | `style` | `shade` | `shade`: greyed out, with the bar's own color showing through and a thin border. `hatch`: diagonal lines with a thin border, over the bar's own color. `solid`: one color |
 | `color` | `#616161` for `shade` and `hatch`, `#d9776f` for `solid` | Color of the grey, the lines or the solid part |
 | `opacity` | `60` | How strongly `shade` covers the bar's color, 0 to 100 |
+| `border` | `true` | Thin border around the reserve, for `shade` and `hatch` |
 
 ### `allocation`
 

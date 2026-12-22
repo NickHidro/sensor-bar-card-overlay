@@ -175,7 +175,8 @@ export class OverlaysSection {
           <option value="solid"${style === 'solid' ? ' selected' : ''}>Solid color</option>
         </select></div>
       ${color('color', 'Reserve color')}
-      ${input('number', 'opacity', 'Strength of the greyed-out style (%)', 'type="number" min="0" max="100" step="5"', String(RESERVE_DEFAULT_OPACITY))}`;
+      ${input('number', 'opacity', 'Strength of the greyed-out style (%)', 'type="number" min="0" max="100" step="5"', String(RESERVE_DEFAULT_OPACITY))}
+      ${check('border', 'Show border (greyed-out and diagonal line styles)', this._value(scope, key, 'border') ?? true)}`;
     }
     if (key === 'allocation') return `${head}
       <div class="section-note">A pill at the end of the fill, sized by this amount. The part that crosses the reserve uses the overlap color.</div>

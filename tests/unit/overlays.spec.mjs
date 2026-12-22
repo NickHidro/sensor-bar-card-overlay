@@ -54,6 +54,8 @@ describe('overlay geometry', () => {
     expect(bar.overlays.reserve).toEqual({ style: 'shade', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;--sbco-reserve-opacity:60%;' });
     const styled = reserve => model(entity({ reserve: { amount: 19, ...reserve } })).bar.overlays.reserve;
     expect(styled({ opacity: 40 }).css).toContain('--sbco-reserve-opacity:40%;');
+    expect(styled({}).css).not.toContain('border:0;');
+    expect(styled({ border: false }).css).toMatch(/border:0;$/);
     expect(styled({ style: 'hatch' })).toEqual({ style: 'hatch', css: 'left:0;width:19%;border-radius:6px 0 0 6px;--sbco-reserve-color:#616161;' });
     expect(bar.overlays.allocation.css).toBe('clip-path:inset(min(3px, 40%) calc(18% + 3px) min(3px, 40%) max(3px, min(calc(58% + 3px), calc(82% - 11px))) round 3px);background:#2196f3;');
     expect(bar.overlays.allocation.overlapCss).toBe('left:0;right:auto;width:19%;background:#9c27b0;');
@@ -140,6 +142,7 @@ describe('overlay editor', () => {
     edit('[data-overlay="reserve"][data-prop="amount.entity"][data-index="0"]', 'sensor.reserve');
     edit('#entity-0-overlay-reserve-style', 'solid');
     edit('#entity-0-overlay-reserve-opacity', '45');
+    edit('#entity-0-overlay-reserve-border', false);
     edit('[data-overlay="allocation"][data-prop="amount.entity"][data-index="0"]', 'sensor.need');
     edit('#entity-0-overlay-allocation-inset', '5');
     edit('#entity-0-overlay-allocation-overlap-color', '#112233');
@@ -149,7 +152,7 @@ describe('overlay editor', () => {
     edit('[data-overlay="extra_value"][data-prop="entity"][data-index="0"]', 'sensor.free');
     edit('#entity-0-overlay-extra-value-text', 'free');
     expect(latest().entities).toEqual([{ entity: 'sensor.charge', name: 'Charge',
-      reserve: { enabled: true, amount: { entity: 'sensor.reserve' }, style: 'solid', opacity: 45 },
+      reserve: { enabled: true, amount: { entity: 'sensor.reserve' }, style: 'solid', opacity: 45, border: false },
       allocation: { amount: { entity: 'sensor.need' }, inset: 5, overlap_color: '#112233', label: { show: true, text: 'TARS', precision: 1 } },
       extra_value: { entity: 'sensor.free', text: 'free' } }]);
   });

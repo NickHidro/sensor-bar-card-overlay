@@ -1606,7 +1606,7 @@ export class SensorBarCardPlusEditor extends HTMLElement {
       case 'baseline':
         return ['enabled', 'at', 'above', 'below'];
       case 'reserve':
-        return ['enabled', 'amount', 'style', 'color'];
+        return ['enabled', 'amount', 'style', 'color', 'opacity', 'border'];
       case 'allocation':
         return ['enabled', 'amount', 'inset', 'color', 'overlap_color', 'label'];
       case 'extra_value':
